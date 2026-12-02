@@ -35,22 +35,19 @@ static const char *b2Path = B2_PATH_OWN;
 typedef struct { u16 species; u8 form, flags; u32 off, size, pad; } B2Dir;
 
 static int b2Cfg = -1;
-int P3DS_B2Cfg(void) { if (b2Cfg < 0) { b2Cfg = P3DS_CfgInt("b2_sprites", 0) != 0; PSPNativeMemLog("[B2] b2_sprites=%d (Black 2 battle sprites, hook 0298, default OFF)", b2Cfg); } return b2Cfg; }
-void P3DS_B2SetCfg(int on) { b2Cfg = on != 0; P3DS_CfgWrite("b2_sprites", b2Cfg); PSPNativeMemLog("[B2] b2_sprites=%d from settings (next battle)", b2Cfg); }
+int P3DS_B2Cfg(void) { if (b2Cfg < 0) { b2Cfg = P3DS_CfgInt("b2_sprites", 0); if (b2Cfg < 0 || b2Cfg > 3) b2Cfg = 1; PSPNativeMemLog("[B2] b2_sprites=%d (Black 2 battle sprites, hook 0298, default OFF)", b2Cfg); } return b2Cfg; }
+void P3DS_B2SetCfg(int on) { b2Cfg = on < 0 || on > 3 ? 1 : on; P3DS_CfgWrite("b2_sprites", b2Cfg); PSPNativeMemLog("[B2] b2_sprites=%d from settings (next battle)", b2Cfg); }
 
 /* 2026-12-01 (Discord: "Turtwig is very small", own Pokemon small and flickering): Black 2 draws the player's back sprites
    at twice their size in battle (they are made at half resolution), and the front sprites 1:1. The port drew both 1:1, so
-   your own Pokemon looked half size. b2_back_scale (config only, percent, default 200; 100 = the old 1:1 look). */
-static int backSc = -1;
+   your own Pokemon looked half size. 2026-12-02 (Discord: "almost seems too big"; Nathan: sizes in a menu): the Settings row
+   picks it: b2_sprites 1 = ON (2x, Black 2's size), 2 = ON BACK 1.5X, 3 = ON BACK 1X (the old look). */
 static int b2BackScale256(void) {
-    if (backSc < 0) {
-        int v = P3DS_CfgInt("b2_back_scale", 200);
-        if (v < 100) v = 100;
-        if (v > 300) v = 300;
-        backSc = v * 256 / 100;
-        PSPNativeMemLog("[B2] b2_back_scale=%d (battle back sprites, Black 2 size = 200)", v);
-    }
-    return backSc;
+    static int lastV = -1;
+    const int v = P3DS_B2Cfg();
+    const int sc = v == 3 ? 256 : v == 2 ? 384 : 512;
+    if (v != lastV) { lastV = v; PSPNativeMemLog("[B2] battle back sprites at %d%% (b2_sprites=%d)", sc * 100 / 256, v); }
+    return sc;
 }
 
 /* ---- pack directory ---- */
@@ -581,6 +578,10 @@ void *SS3DS_B2VramCopy(int type, u32 dst, void *src, u32 size) {
                 pendingCopy = i;
                 break;
             }
+        if (pendingCopy < 0) { /* all 8 taken: copies are never let go (Sprite_Delete wrap not linked?), this one shows the game's art */
+            static unsigned full;
+            if (full++ < 3) PSPNativeMemLog("[B2] move effect copy: all 8 copy slots in use, copy keeps the game's picture");
+        }
     }
     return src;
 }
@@ -604,6 +605,7 @@ void __wrap_PaletteData_LoadBufferFromFileStart(void *data, int narcId, int memb
 }
 extern void __real_Sprite_Delete(void *sprite);
 void __wrap_Sprite_Delete(void *sprite) {
+    { static int seen; if (!seen && P3DS_InBattle) { seen = 1; PSPNativeMemLog("[B2] Sprite_Delete wrap active (move effect copies are let go)"); } }
     for (int i = 0; i < 8; i++) if (b2Copies[i].used && b2Copies[i].spr == sprite) b2Copies[i].used = 0;
     __real_Sprite_Delete(sprite);
 }

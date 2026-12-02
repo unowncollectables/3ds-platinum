@@ -264,7 +264,7 @@ static const CfgEnt cfgTab[] = {
     { "lower_menu", NODEF, 0 }, { "frame_pacing", NODEF, 0 }, { "gc_atlas16", NODEF, 0 }, { "rng_info", NODEF, 0 }, { "wide_gpu", NODEF, 0 }, { "wide_early", NODEF, 0 },
     { "wide_stereo", NODEF, 0 }, { "wide_split", NODEF, 0 }, { "battle_log", NODEF, 0 }, { "text_hold_b", NODEF, 0 }, { "text_auto", NODEF, 0 }, { "exp_share_all", NODEF, 0 },
     { "catch_swap", NODEF, 0 }, { "ach_toasts", NODEF, 0 }, { "stereo_depth", NODEF, 0 }, { "save_export", NODEF, 0 }, { "slot2", NODEF, 0 }, { "slot2_pak", NODEF, 0 },
-    { "mobile_pc", NODEF, 0 }, { "mobile_pc_dev", NODEF, 0 }, { "b2_sprites", NODEF, 0 }, { "b2_back_scale", 200, 0 }, { "event_any_mon", NODEF, 0 }, { "gts_picker", NODEF, 0 },
+    { "mobile_pc", NODEF, 0 }, { "mobile_pc_dev", NODEF, 0 }, { "b2_sprites", NODEF, 0 }, { "event_any_mon", NODEF, 0 }, { "gts_picker", NODEF, 0 },
 };
 #define NCFG ((int)(sizeof cfgTab / sizeof cfgTab[0]))
 void P3DS_LogConfigHeader(const char *version) {
