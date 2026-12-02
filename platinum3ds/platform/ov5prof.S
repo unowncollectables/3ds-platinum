@@ -635,812 +635,805 @@
 .Lpt630: .asciz "MotionBlur_Delete"
 .Lpt631: .asciz "MotionBlur_New"
 .Lpt632: .asciz "MovementAction_TurnActionTowardsDir"
-.Lpt633: .asciz "NARC_AllocAndReadWholeMember"
-.Lpt634: .asciz "NARC_AllocAndReadWholeMemberByIndexPair"
-.Lpt635: .asciz "NARC_AllocAtEndAndReadFromMemberByIndexPair"
-.Lpt636: .asciz "NARC_AllocAtEndAndReadWholeMemberByIndexPair"
-.Lpt637: .asciz "NARC_GetFileCount"
-.Lpt638: .asciz "NARC_GetMemberSize"
-.Lpt639: .asciz "NARC_ReadFile"
-.Lpt640: .asciz "NARC_ReadFromMember"
-.Lpt641: .asciz "NARC_ReadWholeMember"
-.Lpt642: .asciz "NARC_ReadWholeMemberByIndexPair"
-.Lpt643: .asciz "NARC_Seek"
-.Lpt644: .asciz "NARC_ctor"
-.Lpt645: .asciz "NARC_dtor"
-.Lpt646: .asciz "NNS_G2dGetImagePaletteLocation"
-.Lpt647: .asciz "NNS_G2dGetUnpackedPaletteData"
-.Lpt648: .asciz "NNS_G2dGetUnpackedScreenData"
-.Lpt649: .asciz "NNS_G2dInitOamManagerModule"
-.Lpt650: .asciz "NNS_G3dAllocAnmObj"
-.Lpt651: .asciz "NNS_G3dAnmObjInit"
-.Lpt652: .asciz "NNS_G3dDraw1Mat1Shp"
-.Lpt653: .asciz "NNS_G3dFreeAnmObj"
-.Lpt654: .asciz "NNS_G3dGetAnmByIdx"
-.Lpt655: .asciz "NNS_G3dGetMdlSet"
-.Lpt656: .asciz "NNS_G3dGetTex"
-.Lpt657: .asciz "NNS_G3dGlbFlushP"
-.Lpt658: .asciz "NNS_G3dGlbGetInvV"
-.Lpt659: .asciz "NNS_G3dGlbLightColor"
-.Lpt660: .asciz "NNS_G3dGlbLightVector"
-.Lpt661: .asciz "NNS_G3dGlbMaterialColorDiffAmb"
-.Lpt662: .asciz "NNS_G3dGlbMaterialColorSpecEmi"
-.Lpt663: .asciz "NNS_G3dGlbPolygonAttr"
-.Lpt664: .asciz "NNS_G3dGlbSetBaseScale"
-.Lpt665: .asciz "NNS_G3dGlbSetBaseTrans"
-.Lpt666: .asciz "NNS_G3dMdlSetMdl1DotAll"
-.Lpt667: .asciz "NNS_G3dMdlSetMdlAlphaAll"
-.Lpt668: .asciz "NNS_G3dMdlSetMdlAmbAll"
-.Lpt669: .asciz "NNS_G3dMdlSetMdlCullModeAll"
-.Lpt670: .asciz "NNS_G3dMdlSetMdlDepthTestCondAll"
-.Lpt671: .asciz "NNS_G3dMdlSetMdlDiffAll"
-.Lpt672: .asciz "NNS_G3dMdlSetMdlEmiAll"
-.Lpt673: .asciz "NNS_G3dMdlSetMdlFarClipAll"
-.Lpt674: .asciz "NNS_G3dMdlSetMdlFogEnableFlagAll"
-.Lpt675: .asciz "NNS_G3dMdlSetMdlLightEnableFlagAll"
-.Lpt676: .asciz "NNS_G3dMdlSetMdlPolygonIDAll"
-.Lpt677: .asciz "NNS_G3dMdlSetMdlPolygonModeAll"
-.Lpt678: .asciz "NNS_G3dMdlSetMdlSpecAll"
-.Lpt679: .asciz "NNS_G3dMdlSetMdlXLDepthUpdateAll"
-.Lpt680: .asciz "NNS_G3dRenderObjAddAnmObj"
-.Lpt681: .asciz "NNS_G3dRenderObjInit"
-.Lpt682: .asciz "NNS_G3dRenderObjRemoveAnmObj"
-.Lpt683: .asciz "NNS_GfdResetLnkPlttVramState"
-.Lpt684: .asciz "NNS_GfdResetLnkTexVramState"
-.Lpt685: .asciz "NNSi_G3dModifyMatFlag"
-.Lpt686: .asciz "NNSi_G3dModifyPolygonAttrMask"
-.Lpt687: .asciz "Options_Frame"
-.Lpt688: .asciz "Options_TextFrameDelay"
-.Lpt689: .asciz "Overlay_LoadByID"
-.Lpt690: .asciz "Overlay_UnloadByID"
-.Lpt691: .asciz "OverworldAnimManagerList_FinishAndFree"
-.Lpt692: .asciz "OverworldAnimManagerList_InitManager"
-.Lpt693: .asciz "OverworldAnimManagerList_New"
-.Lpt694: .asciz "OverworldAnimManagerList_Render"
-.Lpt695: .asciz "OverworldAnimManager_CallTickFunc"
-.Lpt696: .asciz "OverworldAnimManager_Finish"
-.Lpt697: .asciz "OverworldAnimManager_GetFuncsContext"
-.Lpt698: .asciz "OverworldAnimManager_GetPosition"
-.Lpt699: .asciz "OverworldAnimManager_GetUserData"
-.Lpt700: .asciz "OverworldAnimManager_GetUserInt"
-.Lpt701: .asciz "OverworldAnimManager_SetPosition"
-.Lpt702: .asciz "OverworldMapHistory_Push"
-.Lpt703: .asciz "ParticleSystem_CreateEmitter"
-.Lpt704: .asciz "ParticleSystem_DrawAll"
-.Lpt705: .asciz "ParticleSystem_Free"
-.Lpt706: .asciz "ParticleSystem_FreeAll"
-.Lpt707: .asciz "ParticleSystem_GetActiveEmitterCount"
-.Lpt708: .asciz "ParticleSystem_GetCamera"
-.Lpt709: .asciz "ParticleSystem_New"
-.Lpt710: .asciz "ParticleSystem_SetCameraProjection"
-.Lpt711: .asciz "ParticleSystem_SetResource"
-.Lpt712: .asciz "ParticleSystem_UpdateAll"
-.Lpt713: .asciz "ParticleSystem_ZeroAll"
-.Lpt714: .asciz "Party_AddPokemon"
-.Lpt715: .asciz "Party_FindFirstEligibleBattler"
-.Lpt716: .asciz "Party_GetCurrentCount"
-.Lpt717: .asciz "Party_GetPokemonBySlotIndex"
-.Lpt718: .asciz "Party_HasMonWithMove"
-.Lpt719: .asciz "Party_HasSpecies"
-.Lpt720: .asciz "Party_HasTwoAliveMons"
-.Lpt721: .asciz "Party_RemovePokemonBySlotIndex"
-.Lpt722: .asciz "Party_ResetMonMoveSlot"
-.Lpt723: .asciz "PersistedMapFeatures_GetBuffer"
-.Lpt724: .asciz "PersistedMapFeatures_GetID"
-.Lpt725: .asciz "PersistedMapFeatures_IsCurrentDynamicMap"
-.Lpt726: .asciz "PlayTime_GetHours"
-.Lpt727: .asciz "PlayTime_GetMinutes"
-.Lpt728: .asciz "PlayerAvatar_CalcFaceDirection"
-.Lpt729: .asciz "PlayerAvatar_CanUseRockClimb"
-.Lpt730: .asciz "PlayerAvatar_CanUseSurf"
-.Lpt731: .asciz "PlayerAvatar_CheckCollision"
-.Lpt732: .asciz "PlayerAvatar_CheckDistortionCollision"
-.Lpt733: .asciz "PlayerAvatar_CheckEscapedFromDeepMud"
-.Lpt734: .asciz "PlayerAvatar_CheckForceStopMovement"
-.Lpt735: .asciz "PlayerAvatar_CheckForcedMovement"
-.Lpt736: .asciz "PlayerAvatar_CheckStartMove"
-.Lpt737: .asciz "PlayerAvatar_ClearMoveState"
-.Lpt738: .asciz "PlayerAvatar_ClearSpeed"
-.Lpt739: .asciz "PlayerAvatar_DistortionGravityChanged"
-.Lpt740: .asciz "PlayerAvatar_DistortionStateOnFloor"
-.Lpt741: .asciz "PlayerAvatar_ForceStopMovement"
-.Lpt742: .asciz "PlayerAvatar_GetDistortionCurrTileBehaviour"
-.Lpt743: .asciz "PlayerAvatar_GetDistortionDir"
-.Lpt744: .asciz "PlayerAvatar_GetDistortionFacingTileBehaviour"
-.Lpt745: .asciz "PlayerAvatar_GetFacingDir"
-.Lpt746: .asciz "PlayerAvatar_GetFacingDistortionWorldPos"
-.Lpt747: .asciz "PlayerAvatar_GetGender"
-.Lpt748: .asciz "PlayerAvatar_GetMapObject"
-.Lpt749: .asciz "PlayerAvatar_GetMoveState"
-.Lpt750: .asciz "PlayerAvatar_GetMoveStateFromPlayerAvatarState"
-.Lpt751: .asciz "PlayerAvatar_GetMovingDir"
-.Lpt752: .asciz "PlayerAvatar_GetPlayerMoveState"
-.Lpt753: .asciz "PlayerAvatar_GetPlayerState"
-.Lpt754: .asciz "PlayerAvatar_GetPos"
-.Lpt755: .asciz "PlayerAvatar_GetRequestStateFlag"
-.Lpt756: .asciz "PlayerAvatar_GetSpeed"
-.Lpt757: .asciz "PlayerAvatar_GetStepDistortionWorldPos"
-.Lpt758: .asciz "PlayerAvatar_GetSurfMountAnimManager"
-.Lpt759: .asciz "PlayerAvatar_GetTileBehaviorFromDir"
-.Lpt760: .asciz "PlayerAvatar_GetXPos"
-.Lpt761: .asciz "PlayerAvatar_GetZPos"
-.Lpt762: .asciz "PlayerAvatar_InitMapFeatures"
-.Lpt763: .asciz "PlayerAvatar_IsAnimationSetOrWalkOnSpotSlow"
-.Lpt764: .asciz "PlayerAvatar_IsMapObjectAnimationSet"
-.Lpt765: .asciz "PlayerAvatar_MapDistortionState"
-.Lpt766: .asciz "PlayerAvatar_RequestChangeState"
-.Lpt767: .asciz "PlayerAvatar_SetEscapedFromDeepMud"
-.Lpt768: .asciz "PlayerAvatar_SetIgnoreTileBehavior"
-.Lpt769: .asciz "PlayerAvatar_SetMapObjMovement"
-.Lpt770: .asciz "PlayerAvatar_SetPlayerState"
-.Lpt771: .asciz "PlayerAvatar_SetRequestStateFlag"
-.Lpt772: .asciz "PlayerAvatar_SetSurfMountAnimManager"
-.Lpt773: .asciz "PlayerAvatar_SetTransitionState"
-.Lpt774: .asciz "PlayerAvatar_TryFace"
-.Lpt775: .asciz "PlayerAvatar_TurnOnRequestStateBit"
-.Lpt776: .asciz "Player_ConvertStateToTransition"
-.Lpt777: .asciz "Player_GetSpriteFromStateAndGender"
-.Lpt778: .asciz "PlttTransfer_Clear"
-.Lpt779: .asciz "PlttTransfer_Free"
-.Lpt780: .asciz "PlttTransfer_Init"
-.Lpt781: .asciz "PokeRadar_ClearIfAllOutOfView"
-.Lpt782: .asciz "Pokedex_Capture"
-.Lpt783: .asciz "Pokedex_CountSeen"
-.Lpt784: .asciz "Pokedex_HasSeenSpecies"
-.Lpt785: .asciz "Pokedex_HeightWeightData"
-.Lpt786: .asciz "Pokedex_HeightWeightData_Free"
-.Lpt787: .asciz "Pokedex_HeightWeightData_Height"
-.Lpt788: .asciz "Pokedex_HeightWeightData_Load"
-.Lpt789: .asciz "Pokedex_HeightWeightData_Release"
-.Lpt790: .asciz "Pokedex_IsObtained"
-.Lpt791: .asciz "Pokemon_AddMove"
-.Lpt792: .asciz "Pokemon_CalcLevelAndStats"
-.Lpt793: .asciz "Pokemon_Copy"
-.Lpt794: .asciz "Pokemon_DoPoisonDamage"
-.Lpt795: .asciz "Pokemon_FromBoxPokemon"
-.Lpt796: .asciz "Pokemon_GetBaseSpeciesFromPersonalData"
-.Lpt797: .asciz "Pokemon_GetBoxPokemon"
-.Lpt798: .asciz "Pokemon_GetGenderOf"
-.Lpt799: .asciz "Pokemon_GetNatureOf"
-.Lpt800: .asciz "Pokemon_GetValue"
-.Lpt801: .asciz "Pokemon_InitWith"
-.Lpt802: .asciz "Pokemon_IsPersonalityShiny"
-.Lpt803: .asciz "Pokemon_LevelUpMove"
-.Lpt804: .asciz "Pokemon_LoadLevelUpMoveIdsOf"
-.Lpt805: .asciz "Pokemon_New"
-.Lpt806: .asciz "Pokemon_ReplaceMove"
-.Lpt807: .asciz "Pokemon_SetGiratinaFormByHeldItem"
-.Lpt808: .asciz "Pokemon_SetRotomForm"
-.Lpt809: .asciz "Pokemon_SetShayminForm"
-.Lpt810: .asciz "Pokemon_SetValue"
-.Lpt811: .asciz "Pokemon_ShouldLevelUp"
-.Lpt812: .asciz "Pokemon_UpdateFriendship"
-.Lpt813: .asciz "PoketchSystem_Create"
-.Lpt814: .asciz "PoketchSystem_IsSystemShutdown"
-.Lpt815: .asciz "PoketchSystem_SendEvent"
-.Lpt816: .asciz "PoketchSystem_StartShutdown"
-.Lpt817: .asciz "PoketchUnavailableScreen_Exit"
-.Lpt818: .asciz "PoketchUnavailableScreen_Init"
-.Lpt819: .asciz "PoketchUnavailableScreen_IsDone"
-.Lpt820: .asciz "Poketch_Enable"
-.Lpt821: .asciz "Poketch_IsEnabled"
-.Lpt822: .asciz "QuadraticInterpolationTaskFX32_Init"
-.Lpt823: .asciz "QuadraticInterpolationTaskFX32_Update"
-.Lpt824: .asciz "RadarChain_Clear"
-.Lpt825: .asciz "RadarChargeStep"
-.Lpt826: .asciz "ReadFileToHeap"
-.Lpt827: .asciz "RenderOam_Free"
-.Lpt828: .asciz "RenderOam_GetScreenOam"
-.Lpt829: .asciz "RenderOam_Init"
-.Lpt830: .asciz "RenderOam_InitSurface"
-.Lpt831: .asciz "RenderOam_Transfer"
-.Lpt832: .asciz "Repel_UpdateSteps"
-.Lpt833: .asciz "ResetVisibleHardwareWindows"
-.Lpt834: .asciz "ResourceHeap_Free"
-.Lpt835: .asciz "ResourceHeap_FreeItem"
-.Lpt836: .asciz "ResourceHeap_GetItemData"
-.Lpt837: .asciz "ResourceHeap_HasItem"
-.Lpt838: .asciz "ResourceHeap_LoadMemberFromNARC"
-.Lpt839: .asciz "ResourceHeap_New"
-.Lpt840: .asciz "SaveData_GetBag"
-.Lpt841: .asciz "SaveData_GetBattleFrontier"
-.Lpt842: .asciz "SaveData_GetChatotCry"
-.Lpt843: .asciz "SaveData_GetCoins"
-.Lpt844: .asciz "SaveData_GetDaycare"
-.Lpt845: .asciz "SaveData_GetFieldOverworldState"
-.Lpt846: .asciz "SaveData_GetGameRecords"
-.Lpt847: .asciz "SaveData_GetOptions"
-.Lpt848: .asciz "SaveData_GetParty"
-.Lpt849: .asciz "SaveData_GetPlayTime"
-.Lpt850: .asciz "SaveData_GetPokedex"
-.Lpt851: .asciz "SaveData_GetPoketch"
-.Lpt852: .asciz "SaveData_GetSpecialEncounters"
-.Lpt853: .asciz "SaveData_GetTrainerInfo"
-.Lpt854: .asciz "SaveData_GetVarsFlags"
-.Lpt855: .asciz "SaveData_GetWiFiList"
-.Lpt856: .asciz "SaveData_GetWifiBattleTowerRecord"
-.Lpt857: .asciz "SaveData_MiscSaveBlock"
-.Lpt858: .asciz "SaveData_Save"
-.Lpt859: .asciz "SaveData_WiFiHistory"
-.Lpt860: .asciz "ScreenScrollManager_Delete"
-.Lpt861: .asciz "ScreenScrollManager_GetWriteBuffer"
-.Lpt862: .asciz "ScreenScrollManager_New"
-.Lpt863: .asciz "ScreenScrollManager_RestartDMA"
-.Lpt864: .asciz "ScreenScrollManager_ScrollX"
-.Lpt865: .asciz "ScreenScrollManager_Stop"
-.Lpt866: .asciz "ScreenScrollManager_SwapBuffers"
-.Lpt867: .asciz "ScreenSliceEffect_Delete"
-.Lpt868: .asciz "ScreenSliceEffect_Modify"
-.Lpt869: .asciz "ScreenSliceEffect_New"
-.Lpt870: .asciz "ScreenSplitEffect_Delete"
-.Lpt871: .asciz "ScreenSplitEffect_New"
-.Lpt872: .asciz "ScriptContext_Pause"
-.Lpt873: .asciz "ScriptContext_ReadHalfWord"
-.Lpt874: .asciz "ScriptManager_Set"
-.Lpt875: .asciz "ScriptManager_Start"
-.Lpt876: .asciz "Script_GetTrainerID"
-.Lpt877: .asciz "Script_IsTrainerDefeated"
-.Lpt878: .asciz "Script_IsTrainerDoubleBattle"
-.Lpt879: .asciz "SecretBase_GetGoodIDAtIndex"
-.Lpt880: .asciz "SecretBase_GetGoodXCoordAtIndex"
-.Lpt881: .asciz "SecretBase_GetGoodZCoordAtIndex"
-.Lpt882: .asciz "SecretBase_LoadProps"
-.Lpt883: .asciz "SetAllGraphicsModes"
-.Lpt884: .asciz "SetColorBrightness"
-.Lpt885: .asciz "SetHBlankCallback"
-.Lpt886: .asciz "SetScreenColorBrightness"
-.Lpt887: .asciz "SetVBlankCallback"
-.Lpt888: .asciz "Signpost_DoCurrentCommand"
-.Lpt889: .asciz "Signpost_Free"
-.Lpt890: .asciz "Signpost_Init"
-.Lpt891: .asciz "Simple3D_ApplyAnimCopyToModel"
-.Lpt892: .asciz "Simple3D_BindAnimToRenderObj"
-.Lpt893: .asciz "Simple3D_CreateRenderObject"
-.Lpt894: .asciz "Simple3D_CreateRenderObjectWithAnim"
-.Lpt895: .asciz "Simple3D_DrawRenderObj"
-.Lpt896: .asciz "Simple3D_DrawRenderObjRotationAngles"
-.Lpt897: .asciz "Simple3D_DrawRenderObjSimple"
-.Lpt898: .asciz "Simple3D_DrawRenderObjWithPos"
-.Lpt899: .asciz "Simple3D_DrawRenderObjWithPosAndRotationAngles"
-.Lpt900: .asciz "Simple3D_FreeAnimObject"
-.Lpt901: .asciz "Simple3D_FreeAnimation"
-.Lpt902: .asciz "Simple3D_FreeModel"
-.Lpt903: .asciz "Simple3D_HasAnimationReachedEnd"
-.Lpt904: .asciz "Simple3D_LoadAnimFromOpenNARC"
-.Lpt905: .asciz "Simple3D_LoadModelFromSet"
-.Lpt906: .asciz "Simple3D_ScheduleBindModelTexture"
-.Lpt907: .asciz "Simple3D_UpdateAnim"
-.Lpt908: .asciz "Simple3D_ZeroOutAnimation"
-.Lpt909: .asciz "Sound_IsEffectPlaying"
-.Lpt910: .asciz "Sound_PlayEffect"
-.Lpt911: .asciz "Sound_SetPlayerVolume"
-.Lpt912: .asciz "Sound_StopEffect"
-.Lpt913: .asciz "SpecialEncounter_GetHoneyTree"
-.Lpt914: .asciz "SpecialEncounter_GetLastSlatheredTreeId"
-.Lpt915: .asciz "SpecialEncounter_GetPlayerHoneyTreeStates"
-.Lpt916: .asciz "SpecialEncounter_SetLastSlatheredTreeId"
-.Lpt917: .asciz "SpecialMetLoc_GetId"
-.Lpt918: .asciz "SpeciesData_GetSpeciesValue"
-.Lpt919: .asciz "SpriteList_Add"
-.Lpt920: .asciz "SpriteList_AddAffine"
-.Lpt921: .asciz "SpriteList_Delete"
-.Lpt922: .asciz "SpriteList_InitRendering"
-.Lpt923: .asciz "SpriteList_New"
-.Lpt924: .asciz "SpriteList_Update"
-.Lpt925: .asciz "SpriteResourceCollection_Add"
-.Lpt926: .asciz "SpriteResourceCollection_AddFrom"
-.Lpt927: .asciz "SpriteResourceCollection_AddPalette"
-.Lpt928: .asciz "SpriteResourceCollection_AddPaletteFrom"
-.Lpt929: .asciz "SpriteResourceCollection_AddPaletteFromEx"
-.Lpt930: .asciz "SpriteResourceCollection_AddTiles"
-.Lpt931: .asciz "SpriteResourceCollection_AddTilesFrom"
-.Lpt932: .asciz "SpriteResourceCollection_AddTilesFromEx"
-.Lpt933: .asciz "SpriteResourceCollection_Delete"
-.Lpt934: .asciz "SpriteResourceCollection_Extend"
-.Lpt935: .asciz "SpriteResourceCollection_IsIDUnused"
-.Lpt936: .asciz "SpriteResourceCollection_New"
-.Lpt937: .asciz "SpriteResourceCollection_Remove"
-.Lpt938: .asciz "SpriteResourceList_Delete"
-.Lpt939: .asciz "SpriteResourceList_New"
-.Lpt940: .asciz "SpriteResourceTable_Clear"
-.Lpt941: .asciz "SpriteResourceTable_GetArrayElement"
-.Lpt942: .asciz "SpriteResourceTable_GetCount"
-.Lpt943: .asciz "SpriteResourceTable_GetEntryID"
-.Lpt944: .asciz "SpriteResourceTable_GetEntryVRAMType"
-.Lpt945: .asciz "SpriteResourceTable_GetNARCEntryMemberIndex"
-.Lpt946: .asciz "SpriteResourceTable_GetPaletteIndex"
-.Lpt947: .asciz "SpriteResourceTable_IsNARCEntryCompressed"
-.Lpt948: .asciz "SpriteResourceTable_LoadFromBinary"
-.Lpt949: .asciz "SpriteResourceTable_Size"
-.Lpt950: .asciz "SpriteResource_GetID"
-.Lpt951: .asciz "SpriteResource_ReleaseData"
-.Lpt952: .asciz "SpriteResourcesHeaderList_Free"
-.Lpt953: .asciz "SpriteResourcesHeaderList_NewFromResdat"
-.Lpt954: .asciz "SpriteResourcesHeader_Init"
-.Lpt955: .asciz "SpriteSystem_SetTrainerClassGraphicsIndex"
-.Lpt956: .asciz "SpriteTransfer_GetPlttOffset"
-.Lpt957: .asciz "SpriteTransfer_RequestCharAtEnd"
-.Lpt958: .asciz "SpriteTransfer_RequestCharListAtEnd"
-.Lpt959: .asciz "SpriteTransfer_RequestPlttFreeSpace"
-.Lpt960: .asciz "SpriteTransfer_RequestPlttFreeSpaceList"
-.Lpt961: .asciz "SpriteTransfer_ResetCharTransfer"
-.Lpt962: .asciz "SpriteTransfer_ResetCharTransferList"
-.Lpt963: .asciz "SpriteTransfer_ResetPlttTransfer"
-.Lpt964: .asciz "SpriteTransfer_ResetPlttTransferList"
-.Lpt965: .asciz "Sprite_Delete"
-.Lpt966: .asciz "Sprite_GetExplicitPalette"
-.Lpt967: .asciz "Sprite_GetPaletteProxy"
-.Lpt968: .asciz "Sprite_GetPosition"
-.Lpt969: .asciz "Sprite_SetAffineOverwriteMode"
-.Lpt970: .asciz "Sprite_SetAffineScale"
-.Lpt971: .asciz "Sprite_SetAffineScaleEx"
-.Lpt972: .asciz "Sprite_SetAffineZRotation"
-.Lpt973: .asciz "Sprite_SetAnim"
-.Lpt974: .asciz "Sprite_SetAnimFrame"
-.Lpt975: .asciz "Sprite_SetAnimSpeed"
-.Lpt976: .asciz "Sprite_SetAnimateFlag"
-.Lpt977: .asciz "Sprite_SetDrawFlag"
-.Lpt978: .asciz "Sprite_SetExplicitOAMMode"
-.Lpt979: .asciz "Sprite_SetExplicitPalette"
-.Lpt980: .asciz "Sprite_SetExplicitPaletteWithOffset"
-.Lpt981: .asciz "Sprite_SetExplicitPriority"
-.Lpt982: .asciz "Sprite_SetPosition"
-.Lpt983: .asciz "Sprite_SetPriority"
-.Lpt984: .asciz "StartMenu_Open"
-.Lpt985: .asciz "StartMenu_OpenColosseum"
-.Lpt986: .asciz "StartMenu_OpenUnionRoom"
-.Lpt987: .asciz "StartScreenFade"
-.Lpt988: .asciz "StringList_AddFromMessageBank"
-.Lpt989: .asciz "StringList_AddFromString"
-.Lpt990: .asciz "StringList_Free"
-.Lpt991: .asciz "StringList_New"
-.Lpt992: .asciz "StringTemplate_Default"
-.Lpt993: .asciz "StringTemplate_Format"
-.Lpt994: .asciz "StringTemplate_Free"
-.Lpt995: .asciz "StringTemplate_New"
-.Lpt996: .asciz "StringTemplate_SetGenderMarker"
-.Lpt997: .asciz "StringTemplate_SetLocationName"
-.Lpt998: .asciz "StringTemplate_SetNickname"
-.Lpt999: .asciz "StringTemplate_SetNumber"
-.Lpt1000: .asciz "StringTemplate_SetOTName"
-.Lpt1001: .asciz "StringTemplate_SetPlayerName"
-.Lpt1002: .asciz "StringTemplate_SetTrainerName"
-.Lpt1003: .asciz "String_Copy"
-.Lpt1004: .asciz "String_CopyChars"
-.Lpt1005: .asciz "String_Free"
-.Lpt1006: .asciz "String_Init"
-.Lpt1007: .asciz "SurfMountRenderer_Free"
-.Lpt1008: .asciz "SurfMountRenderer_HandleSurfBegin"
-.Lpt1009: .asciz "SurfMountRenderer_New"
-.Lpt1010: .asciz "SurfMountRenderer_SetSyncPos"
-.Lpt1011: .asciz "SysTaskManager_AddTask"
-.Lpt1012: .asciz "SysTaskManager_ExecuteTasks"
-.Lpt1013: .asciz "SysTaskManager_GetRequiredSize"
-.Lpt1014: .asciz "SysTaskManager_Init"
-.Lpt1015: .asciz "SysTask_Done"
-.Lpt1016: .asciz "SysTask_ExecuteAfterVBlank"
-.Lpt1017: .asciz "SysTask_ExecuteOnVBlank"
-.Lpt1018: .asciz "SysTask_FinishAndFreeParam"
-.Lpt1019: .asciz "SysTask_GetParam"
-.Lpt1020: .asciz "SysTask_Start"
-.Lpt1021: .asciz "SysTask_StartAndAllocateParam"
-.Lpt1022: .asciz "SystemFlag_CheckHasPartner"
-.Lpt1023: .asciz "SystemFlag_CheckInPalPark"
-.Lpt1024: .asciz "SystemFlag_CheckPoketchHidden"
-.Lpt1025: .asciz "SystemFlag_CheckSafariGameActive"
-.Lpt1026: .asciz "SystemFlag_CheckUnlockedVsSeekerLevel"
-.Lpt1027: .asciz "SystemFlag_CheckVsSeekerUsed"
-.Lpt1028: .asciz "SystemFlag_ClearStep"
-.Lpt1029: .asciz "SystemFlag_HandleOwnsVillaFurniture"
-.Lpt1030: .asciz "SystemFlag_HandleStrengthActive"
-.Lpt1031: .asciz "SystemFlag_SetVsSeekerUsed"
-.Lpt1032: .asciz "SystemVars_GetBattleArcadePrintState"
-.Lpt1033: .asciz "SystemVars_GetBattleCastlePrintState"
-.Lpt1034: .asciz "SystemVars_GetBattleFactoryPrintState"
-.Lpt1035: .asciz "SystemVars_GetBattleHallPrintState"
-.Lpt1036: .asciz "SystemVars_GetBattleTowerPrintState"
-.Lpt1037: .asciz "SystemVars_GetFriendshipStepCount"
-.Lpt1038: .asciz "SystemVars_GetSizeContestRecord"
-.Lpt1039: .asciz "SystemVars_GetVsSeekerBattery"
-.Lpt1040: .asciz "SystemVars_GetVsSeekerStepCount"
-.Lpt1041: .asciz "SystemVars_IncrementAmitySquareStepCount"
-.Lpt1042: .asciz "SystemVars_ResetVsSeeker"
-.Lpt1043: .asciz "SystemVars_SetFriendshipStepCount"
-.Lpt1044: .asciz "SystemVars_SetSizeContestRecord"
-.Lpt1045: .asciz "SystemVars_SetVsSeekerBattery"
-.Lpt1046: .asciz "SystemVars_SetVsSeekerStepCount"
-.Lpt1047: .asciz "TerrainCollisionHitbox_Init"
-.Lpt1048: .asciz "TerrainCollisionManager_CheckCollision"
-.Lpt1049: .asciz "TerrainCollisionManager_GetTileBehavior"
-.Lpt1050: .asciz "Text_AddPrinterWithParams"
-.Lpt1051: .asciz "Text_AddPrinterWithParamsAndColor"
-.Lpt1052: .asciz "Text_IsPrinterActive"
-.Lpt1053: .asciz "TextureResourceManager_AddTextureAndAllocVRam"
-.Lpt1054: .asciz "TextureResourceManager_Create"
-.Lpt1055: .asciz "TextureResourceManager_Delete"
-.Lpt1056: .asciz "TextureResourceManager_Destroy"
-.Lpt1057: .asciz "TextureResourceManager_DiscardTextureData"
-.Lpt1058: .asciz "TextureResourceManager_FindTextureResource"
-.Lpt1059: .asciz "TextureResourceManager_Free"
-.Lpt1060: .asciz "TextureResourceManager_FreeAllSlots"
-.Lpt1061: .asciz "TextureResourceManager_IsIDUnused"
-.Lpt1062: .asciz "TextureResourceManager_LoadTexture"
-.Lpt1063: .asciz "TextureResourceManager_New"
-.Lpt1064: .asciz "TextureResourceManager_RemoveTextureWithID"
-.Lpt1065: .asciz "TextureResourceManager_UploadResourceToVRam"
-.Lpt1066: .asciz "TextureResource_GetPaletteKey"
-.Lpt1067: .asciz "TextureResource_GetTex4x4Key"
-.Lpt1068: .asciz "TextureResource_GetTexKey"
-.Lpt1069: .asciz "TextureResource_GetUnderlyingResource"
-.Lpt1070: .asciz "TileBehavior_IsBikeParking"
-.Lpt1071: .asciz "TileBehavior_IsBikeSlopeBottom"
-.Lpt1072: .asciz "TileBehavior_IsBikeSlopeTop"
-.Lpt1073: .asciz "TileBehavior_IsBookshelf1"
-.Lpt1074: .asciz "TileBehavior_IsBookshelf2"
-.Lpt1075: .asciz "TileBehavior_IsBridge"
-.Lpt1076: .asciz "TileBehavior_IsBridgeStart"
-.Lpt1077: .asciz "TileBehavior_IsDeepMud"
-.Lpt1078: .asciz "TileBehavior_IsDeepMudWithGrass"
-.Lpt1079: .asciz "TileBehavior_IsDoor"
-.Lpt1080: .asciz "TileBehavior_IsEscalator"
-.Lpt1081: .asciz "TileBehavior_IsEscalatorFlipFace"
-.Lpt1082: .asciz "TileBehavior_IsMartShelf1"
-.Lpt1083: .asciz "TileBehavior_IsMartShelf2"
-.Lpt1084: .asciz "TileBehavior_IsMartShelf3"
-.Lpt1085: .asciz "TileBehavior_IsPC"
-.Lpt1086: .asciz "TileBehavior_IsPuddle"
-.Lpt1087: .asciz "TileBehavior_IsReflective"
-.Lpt1088: .asciz "TileBehavior_IsRockClimbEastWest"
-.Lpt1089: .asciz "TileBehavior_IsRockClimbNorthSouth"
-.Lpt1090: .asciz "TileBehavior_IsSlideEastward"
-.Lpt1091: .asciz "TileBehavior_IsSlideNorthward"
-.Lpt1092: .asciz "TileBehavior_IsSlideSouthward"
-.Lpt1093: .asciz "TileBehavior_IsSlideWestward"
-.Lpt1094: .asciz "TileBehavior_IsSmallBookshelf1"
-.Lpt1095: .asciz "TileBehavior_IsSmallBookshelf2"
-.Lpt1096: .asciz "TileBehavior_IsSurfable"
-.Lpt1097: .asciz "TileBehavior_IsTV"
-.Lpt1098: .asciz "TileBehavior_IsTownMap"
-.Lpt1099: .asciz "TileBehavior_IsTrashCan"
-.Lpt1100: .asciz "TileBehavior_IsWarpEast"
-.Lpt1101: .asciz "TileBehavior_IsWarpEntranceEast"
-.Lpt1102: .asciz "TileBehavior_IsWarpEntranceNorth"
-.Lpt1103: .asciz "TileBehavior_IsWarpEntranceSouth"
-.Lpt1104: .asciz "TileBehavior_IsWarpEntranceWest"
-.Lpt1105: .asciz "TileBehavior_IsWarpNorth"
-.Lpt1106: .asciz "TileBehavior_IsWarpPanel"
-.Lpt1107: .asciz "TileBehavior_IsWarpSouth"
-.Lpt1108: .asciz "TileBehavior_IsWarpStairsEast"
-.Lpt1109: .asciz "TileBehavior_IsWarpStairsWest"
-.Lpt1110: .asciz "TileBehavior_IsWarpWest"
-.Lpt1111: .asciz "TileBehavior_IsWaterfall"
-.Lpt1112: .asciz "TrainerInfo_BadgeCount"
-.Lpt1113: .asciz "TrainerInfo_Gender"
-.Lpt1114: .asciz "TrainerInfo_HasBadge"
-.Lpt1115: .asciz "TrainerInfo_ID"
-.Lpt1116: .asciz "TrainerInfo_Money"
-.Lpt1117: .asciz "TrainerInfo_Name"
-.Lpt1118: .asciz "TrainerInfo_NameNewString"
-.Lpt1119: .asciz "TrainerInfo_New"
-.Lpt1120: .asciz "TrainerInfo_SetName"
-.Lpt1121: .asciz "UndergroundMan_CheckForTouchInput"
-.Lpt1122: .asciz "UndergroundMan_GetSecretBaseXCoordinate"
-.Lpt1123: .asciz "UndergroundMan_GetSecretBaseZCoordinate"
-.Lpt1124: .asciz "UndergroundMan_OpenMenu"
-.Lpt1125: .asciz "UndergroundMan_ProcessInteract"
-.Lpt1126: .asciz "UndergroundMan_ProgressInteractCooldown"
-.Lpt1127: .asciz "UpdateMonStatusAndTrainerInfo"
-.Lpt1128: .asciz "VecFx32_FromXYZ"
-.Lpt1129: .asciz "VecFx32_SetPosFromMapCoords"
-.Lpt1130: .asciz "VeilstoneGymObjectRenderer_Free"
-.Lpt1131: .asciz "VeilstoneGymObjectRenderer_New"
-.Lpt1132: .asciz "VeilstoneGym_HitPunchingBag"
-.Lpt1133: .asciz "VramTransfer_Free"
-.Lpt1134: .asciz "VramTransfer_New"
-.Lpt1135: .asciz "VsSeeker_UpdateStepCount"
-.Lpt1136: .asciz "WiFiHistory_FlagGeonetLinkInfo"
-.Lpt1137: .asciz "WiFiList_GetValidFriendsCount"
-.Lpt1138: .asciz "WiFiList_IsValidFriendData"
-.Lpt1139: .asciz "WifiBattleTowerRecord_UpdateBattlePoints"
-.Lpt1140: .asciz "WildEncounters_TileHasEncounterRate"
-.Lpt1141: .asciz "WildEncounters_TryFishingEncounter"
-.Lpt1142: .asciz "WildEncounters_TryMudEncounter"
-.Lpt1143: .asciz "WildEncounters_TrySweetScentEncounter"
-.Lpt1144: .asciz "WildEncounters_TryWildEncounter"
-.Lpt1145: .asciz "Window_Add"
-.Lpt1146: .asciz "Window_BlitBitmapRect"
-.Lpt1147: .asciz "Window_ClearAndCopyToVRAM"
-.Lpt1148: .asciz "Window_CopyToVRAM"
-.Lpt1149: .asciz "Window_DrawStandardFrame"
-.Lpt1150: .asciz "Window_EraseMessageBox"
-.Lpt1151: .asciz "Window_EraseStandardFrame"
-.Lpt1152: .asciz "Window_FillRectWithColor"
-.Lpt1153: .asciz "Window_FillTilemap"
-.Lpt1154: .asciz "Window_IsInUse"
-.Lpt1155: .asciz "Window_New"
-.Lpt1156: .asciz "Window_Remove"
-.Lpt1157: .asciz "Window_ScheduleCopyToVRAM"
-.Lpt1158: .asciz "Windows_Delete"
-.Lpt1159: .asciz "WirelessManager_GetConnectedBitmap"
-.Lpt1160: .asciz "ov56_02256410"
-.Lpt1161: .asciz "ov56_02256468"
-.Lpt1162: .asciz "ov5_021D1434"
-.Lpt1163: .asciz "ov5_021D143C"
-.Lpt1164: .asciz "ov5_021D16F4"
-.Lpt1165: .asciz "ov5_021D1718"
-.Lpt1166: .asciz "ov5_021D1A94"
-.Lpt1167: .asciz "ov5_021D1AE4"
-.Lpt1168: .asciz "ov5_021D1B18"
-.Lpt1169: .asciz "ov5_021D1B6C"
-.Lpt1170: .asciz "ov5_021D1BEC"
-.Lpt1171: .asciz "ov5_021D1C2C"
-.Lpt1172: .asciz "ov5_021D4D78"
-.Lpt1173: .asciz "ov5_021D5EB8"
-.Lpt1174: .asciz "ov5_021D5EF8"
-.Lpt1175: .asciz "ov5_021D5F24"
-.Lpt1176: .asciz "ov5_021D5F7C"
-.Lpt1177: .asciz "ov5_021D5FE0"
-.Lpt1178: .asciz "ov5_021DE3D0"
-.Lpt1179: .asciz "ov5_021DE4AC"
-.Lpt1180: .asciz "ov5_021DE4CC"
-.Lpt1181: .asciz "ov5_021DE5A4"
-.Lpt1182: .asciz "ov5_021DE62C"
-.Lpt1183: .asciz "ov5_021DE6A4"
-.Lpt1184: .asciz "ov5_021DE6BC"
-.Lpt1185: .asciz "ov5_021DE6C4"
-.Lpt1186: .asciz "ov5_021DE71C"
-.Lpt1187: .asciz "ov5_021DE8F8"
-.Lpt1188: .asciz "ov5_021DE928"
-.Lpt1189: .asciz "ov5_021DE948"
-.Lpt1190: .asciz "ov5_021DE988"
-.Lpt1191: .asciz "ov5_021DEBEC"
-.Lpt1192: .asciz "ov5_021DEC18"
-.Lpt1193: .asciz "ov5_021DEC38"
-.Lpt1194: .asciz "ov5_021DECB8"
-.Lpt1195: .asciz "ov5_021DECEC"
-.Lpt1196: .asciz "ov5_021DED04"
-.Lpt1197: .asciz "ov5_021DED20"
-.Lpt1198: .asciz "ov5_021DEF8C"
-.Lpt1199: .asciz "ov5_021DEFA0"
-.Lpt1200: .asciz "ov5_021DF038"
-.Lpt1201: .asciz "ov5_021DF054"
-.Lpt1202: .asciz "ov5_021DF070"
-.Lpt1203: .asciz "ov5_021DF084"
-.Lpt1204: .asciz "ov5_021DF0CC"
-.Lpt1205: .asciz "ov5_021DF17C"
-.Lpt1206: .asciz "ov5_021DF1CC"
-.Lpt1207: .asciz "ov5_021DF208"
-.Lpt1208: .asciz "ov5_021DF224"
-.Lpt1209: .asciz "ov5_021DF488"
-.Lpt1210: .asciz "ov5_021DF7F8"
-.Lpt1211: .asciz "ov5_021DF84C"
-.Lpt1212: .asciz "ov5_021DF864"
-.Lpt1213: .asciz "ov5_021DF9D4"
-.Lpt1214: .asciz "ov5_021DF9E0"
-.Lpt1215: .asciz "ov5_021DF9FC"
-.Lpt1216: .asciz "ov5_021DFA08"
-.Lpt1217: .asciz "ov5_021DFA14"
-.Lpt1218: .asciz "ov5_021DFA30"
-.Lpt1219: .asciz "ov5_021DFA3C"
-.Lpt1220: .asciz "ov5_021DFA7C"
-.Lpt1221: .asciz "ov5_021DFDE0"
-.Lpt1222: .asciz "ov5_021E1154"
-.Lpt1223: .asciz "ov5_021EA728"
-.Lpt1224: .asciz "ov5_021EA790"
-.Lpt1225: .asciz "ov5_021EA7CC"
-.Lpt1226: .asciz "ov5_021EA830"
-.Lpt1227: .asciz "ov5_021EA848"
-.Lpt1228: .asciz "ov5_021EA854"
-.Lpt1229: .asciz "ov5_021EB1A0"
-.Lpt1230: .asciz "ov5_021EB2EC"
-.Lpt1231: .asciz "ov5_021EB314"
-.Lpt1232: .asciz "ov5_021EB328"
-.Lpt1233: .asciz "ov5_021EB354"
-.Lpt1234: .asciz "ov5_021EB398"
-.Lpt1235: .asciz "ov5_021EB40C"
-.Lpt1236: .asciz "ov5_021EB438"
-.Lpt1237: .asciz "ov5_021EB720"
-.Lpt1238: .asciz "ov5_021EB7F8"
-.Lpt1239: .asciz "ov5_021EB834"
-.Lpt1240: .asciz "ov5_021EB848"
-.Lpt1241: .asciz "ov5_021EB874"
-.Lpt1242: .asciz "ov5_021EB8B8"
-.Lpt1243: .asciz "ov5_021EB944"
-.Lpt1244: .asciz "ov5_021EBA0C"
-.Lpt1245: .asciz "ov5_021EBA34"
-.Lpt1246: .asciz "ov5_021EBA60"
-.Lpt1247: .asciz "ov5_021EBA8C"
-.Lpt1248: .asciz "ov5_021EBAD0"
-.Lpt1249: .asciz "ov5_021EBF50"
-.Lpt1250: .asciz "ov5_021EC15C"
-.Lpt1251: .asciz "ov5_021EC3F0"
-.Lpt1252: .asciz "ov5_021EC454"
-.Lpt1253: .asciz "ov5_021EC4BC"
-.Lpt1254: .asciz "ov5_021EC554"
-.Lpt1255: .asciz "ov5_021EC5C0"
-.Lpt1256: .asciz "ov5_021EC734"
-.Lpt1257: .asciz "ov5_021EC75C"
-.Lpt1258: .asciz "ov5_021EC760"
-.Lpt1259: .asciz "ov5_021EC778"
-.Lpt1260: .asciz "ov5_021EC790"
-.Lpt1261: .asciz "ov5_021EC7B8"
-.Lpt1262: .asciz "ov5_021EC7D0"
-.Lpt1263: .asciz "ov5_021EC7F0"
-.Lpt1264: .asciz "ov5_021EC824"
-.Lpt1265: .asciz "ov5_021EC858"
-.Lpt1266: .asciz "ov5_021EC86C"
-.Lpt1267: .asciz "ov5_021EC898"
-.Lpt1268: .asciz "ov5_021EC8EC"
-.Lpt1269: .asciz "ov5_021EC938"
-.Lpt1270: .asciz "ov5_021EC95C"
-.Lpt1271: .asciz "ov5_021EC970"
-.Lpt1272: .asciz "ov5_021EC9A0"
-.Lpt1273: .asciz "ov5_021EC9E8"
-.Lpt1274: .asciz "ov5_021ECA70"
-.Lpt1275: .asciz "ov5_021ECA90"
-.Lpt1276: .asciz "ov5_021ECABC"
-.Lpt1277: .asciz "ov5_021ECAC4"
-.Lpt1278: .asciz "ov5_021ECAF0"
-.Lpt1279: .asciz "ov5_021ECB34"
-.Lpt1280: .asciz "ov5_021ECB58"
-.Lpt1281: .asciz "ov5_021ECB78"
-.Lpt1282: .asciz "ov5_021ECB80"
-.Lpt1283: .asciz "ov5_021ECC20"
-.Lpt1284: .asciz "ov5_021ECC78"
-.Lpt1285: .asciz "ov5_021ECD04"
-.Lpt1286: .asciz "ov5_021ECD38"
-.Lpt1287: .asciz "ov5_021ECD68"
-.Lpt1288: .asciz "ov5_021ECDA0"
-.Lpt1289: .asciz "ov5_021ECE18"
-.Lpt1290: .asciz "ov5_021ECE30"
-.Lpt1291: .asciz "ov5_021ECE34"
-.Lpt1292: .asciz "ov5_021ECE38"
-.Lpt1293: .asciz "ov5_021ECE3C"
-.Lpt1294: .asciz "ov5_021ECE40"
-.Lpt1295: .asciz "ov5_021ECE94"
-.Lpt1296: .asciz "ov5_021ECF04"
-.Lpt1297: .asciz "ov5_021ECFA4"
-.Lpt1298: .asciz "ov5_021ED01C"
-.Lpt1299: .asciz "ov5_021ED03C"
-.Lpt1300: .asciz "ov5_021ED150"
-.Lpt1301: .asciz "ov5_021EDC8C"
-.Lpt1302: .asciz "ov5_021EDD94"
-.Lpt1303: .asciz "ov5_021EDEB4"
-.Lpt1304: .asciz "ov5_021EDF18"
-.Lpt1305: .asciz "ov5_021EDF24"
-.Lpt1306: .asciz "ov5_021EDF30"
-.Lpt1307: .asciz "ov5_021EE3FC"
-.Lpt1308: .asciz "ov5_021EE7C0"
-.Lpt1309: .asciz "ov5_021EF4BC"
-.Lpt1310: .asciz "ov5_021EF4F8"
-.Lpt1311: .asciz "ov5_021F0030"
-.Lpt1312: .asciz "ov5_021F0484"
-.Lpt1313: .asciz "ov5_021F0488"
-.Lpt1314: .asciz "ov5_021F10E8"
-.Lpt1315: .asciz "ov5_021F10FC"
-.Lpt1316: .asciz "ov5_021F121C"
-.Lpt1317: .asciz "ov5_021F134C"
-.Lpt1318: .asciz "ov5_021F1370"
-.Lpt1319: .asciz "ov5_021F17B8"
-.Lpt1320: .asciz "ov5_021F17D4"
-.Lpt1321: .asciz "ov5_021F1BA4"
-.Lpt1322: .asciz "ov5_021F1CC8"
-.Lpt1323: .asciz "ov5_021F1CE8"
-.Lpt1324: .asciz "ov5_021F23D0"
-.Lpt1325: .asciz "ov5_021F23EC"
-.Lpt1326: .asciz "ov5_021F2438"
-.Lpt1327: .asciz "ov5_021F247C"
-.Lpt1328: .asciz "ov5_021F2850"
-.Lpt1329: .asciz "ov5_021F2864"
-.Lpt1330: .asciz "ov5_021F28F4"
-.Lpt1331: .asciz "ov5_021F2974"
-.Lpt1332: .asciz "ov5_021F2A7C"
-.Lpt1333: .asciz "ov5_021F2A98"
-.Lpt1334: .asciz "ov5_021F2BD0"
-.Lpt1335: .asciz "ov5_021F2BEC"
-.Lpt1336: .asciz "ov5_021F2D20"
-.Lpt1337: .asciz "ov5_021F2D3C"
-.Lpt1338: .asciz "ov5_021F3284"
-.Lpt1339: .asciz "ov5_021F32A0"
-.Lpt1340: .asciz "ov5_021F348C"
-.Lpt1341: .asciz "ov5_021F34A8"
-.Lpt1342: .asciz "ov5_021F37A8"
-.Lpt1343: .asciz "ov5_021F37C4"
-.Lpt1344: .asciz "ov5_021F3A50"
-.Lpt1345: .asciz "ov5_021F3A6C"
-.Lpt1346: .asciz "ov5_021F3D00"
-.Lpt1347: .asciz "ov5_021F3D1C"
-.Lpt1348: .asciz "ov5_021F3E74"
-.Lpt1349: .asciz "ov5_021F3E90"
-.Lpt1350: .asciz "ov5_021F4018"
-.Lpt1351: .asciz "ov5_021F4034"
-.Lpt1352: .asciz "ov5_021F47B0"
-.Lpt1353: .asciz "ov5_021F47CC"
-.Lpt1354: .asciz "ov5_021F4DAC"
-.Lpt1355: .asciz "ov5_021F4DC8"
-.Lpt1356: .asciz "ov5_021F4E08"
-.Lpt1357: .asciz "ov5_021F4E28"
-.Lpt1358: .asciz "ov5_021F5060"
-.Lpt1359: .asciz "ov5_021F507C"
-.Lpt1360: .asciz "ov5_021F50BC"
-.Lpt1361: .asciz "ov5_021F50D8"
-.Lpt1362: .asciz "ov5_021F5284"
-.Lpt1363: .asciz "ov5_021F52A0"
-.Lpt1364: .asciz "ov5_021F5428"
-.Lpt1365: .asciz "ov5_021F5444"
-.Lpt1366: .asciz "ov5_021F55CC"
-.Lpt1367: .asciz "ov5_021F55E8"
-.Lpt1368: .asciz "ov5_021F575C"
-.Lpt1369: .asciz "ov5_021F5778"
-.Lpt1370: .asciz "ov5_021F5894"
-.Lpt1371: .asciz "ov5_021F58B0"
-.Lpt1372: .asciz "ov5_021F5A10"
-.Lpt1373: .asciz "ov5_021F5A24"
-.Lpt1374: .asciz "ov5_021F5C58"
-.Lpt1375: .asciz "ov5_021F5D8C"
-.Lpt1376: .asciz "ov5_021F600C"
-.Lpt1377: .asciz "ov5_021F6028"
-.Lpt1378: .asciz "ov5_021F61BC"
-.Lpt1379: .asciz "ov5_021F61D8"
-.Lpt1380: .asciz "ov6_022485F4"
-.Lpt1381: .asciz "ov6_02248608"
-.Lpt1382: .asciz "ov6_0224892C"
-.Lpt1383: .asciz "ov6_02248940"
-.Lpt1384: .asciz "sprintf"
-.Lpt1385: .asciz "sub_0202AED8"
-.Lpt1386: .asciz "sub_0202AEF0"
-.Lpt1387: .asciz "sub_0202AFD4"
-.Lpt1388: .asciz "sub_020363A0"
-.Lpt1389: .asciz "sub_020391DC"
-.Lpt1390: .asciz "sub_02039298"
-.Lpt1391: .asciz "sub_0203A418"
-.Lpt1392: .asciz "sub_0203CA40"
-.Lpt1393: .asciz "sub_0203CBE0"
-.Lpt1394: .asciz "sub_0203CC14"
-.Lpt1395: .asciz "sub_020545EC"
-.Lpt1396: .asciz "sub_020559DC"
-.Lpt1397: .asciz "sub_02056B30"
-.Lpt1398: .asciz "sub_02056BDC"
-.Lpt1399: .asciz "sub_02056C18"
-.Lpt1400: .asciz "sub_0205B2D4"
-.Lpt1401: .asciz "sub_0205BEA8"
-.Lpt1402: .asciz "sub_0206184C"
-.Lpt1403: .asciz "sub_02061AB4"
-.Lpt1404: .asciz "sub_02061B48"
-.Lpt1405: .asciz "sub_02061BF0"
-.Lpt1406: .asciz "sub_02061C48"
-.Lpt1407: .asciz "sub_02062764"
-.Lpt1408: .asciz "sub_020627B4"
-.Lpt1409: .asciz "sub_0206285C"
-.Lpt1410: .asciz "sub_02062880"
-.Lpt1411: .asciz "sub_02062A0C"
-.Lpt1412: .asciz "sub_02062A14"
-.Lpt1413: .asciz "sub_02062ACC"
-.Lpt1414: .asciz "sub_02062AF0"
-.Lpt1415: .asciz "sub_02062B68"
-.Lpt1416: .asciz "sub_02062BA4"
-.Lpt1417: .asciz "sub_02062C18"
-.Lpt1418: .asciz "sub_02062C3C"
-.Lpt1419: .asciz "sub_02062CF8"
-.Lpt1420: .asciz "sub_02062D4C"
-.Lpt1421: .asciz "sub_02062DFC"
-.Lpt1422: .asciz "sub_02062E94"
-.Lpt1423: .asciz "sub_02062EC8"
-.Lpt1424: .asciz "sub_02062F64"
-.Lpt1425: .asciz "sub_02062F7C"
-.Lpt1426: .asciz "sub_0206326C"
-.Lpt1427: .asciz "sub_02063E18"
-.Lpt1428: .asciz "sub_02063EBC"
-.Lpt1429: .asciz "sub_020656AC"
-.Lpt1430: .asciz "sub_02069238"
-.Lpt1431: .asciz "sub_0206A218"
-.Lpt1432: .asciz "sub_0206DC6C"
-.Lpt1433: .asciz "NNS_FndFreeToExpHeap"
-.Lpt1434: .asciz "NNS_FndAllocFromExpHeapEx"
-.Lpt1435: .asciz "MI_CpuFill8"
-.Lpt1436: .asciz "MI_CpuCopy8"
-.Lpt1437: .asciz "MI_UncompressLZ8"
-.Lpt1438: .asciz "MapMatrix_Load"
+.Lpt633: .asciz "NARC_AllocAtEndAndReadFromMemberByIndexPair"
+.Lpt634: .asciz "NARC_AllocAtEndAndReadWholeMemberByIndexPair"
+.Lpt635: .asciz "NARC_GetFileCount"
+.Lpt636: .asciz "NARC_GetMemberSize"
+.Lpt637: .asciz "NARC_ReadFile"
+.Lpt638: .asciz "NARC_ReadFromMember"
+.Lpt639: .asciz "NARC_Seek"
+.Lpt640: .asciz "NARC_dtor"
+.Lpt641: .asciz "NNS_G2dGetImagePaletteLocation"
+.Lpt642: .asciz "NNS_G2dGetUnpackedPaletteData"
+.Lpt643: .asciz "NNS_G2dGetUnpackedScreenData"
+.Lpt644: .asciz "NNS_G2dInitOamManagerModule"
+.Lpt645: .asciz "NNS_G3dAllocAnmObj"
+.Lpt646: .asciz "NNS_G3dAnmObjInit"
+.Lpt647: .asciz "NNS_G3dDraw1Mat1Shp"
+.Lpt648: .asciz "NNS_G3dFreeAnmObj"
+.Lpt649: .asciz "NNS_G3dGetAnmByIdx"
+.Lpt650: .asciz "NNS_G3dGetMdlSet"
+.Lpt651: .asciz "NNS_G3dGetTex"
+.Lpt652: .asciz "NNS_G3dGlbFlushP"
+.Lpt653: .asciz "NNS_G3dGlbGetInvV"
+.Lpt654: .asciz "NNS_G3dGlbLightColor"
+.Lpt655: .asciz "NNS_G3dGlbLightVector"
+.Lpt656: .asciz "NNS_G3dGlbMaterialColorDiffAmb"
+.Lpt657: .asciz "NNS_G3dGlbMaterialColorSpecEmi"
+.Lpt658: .asciz "NNS_G3dGlbPolygonAttr"
+.Lpt659: .asciz "NNS_G3dGlbSetBaseScale"
+.Lpt660: .asciz "NNS_G3dGlbSetBaseTrans"
+.Lpt661: .asciz "NNS_G3dMdlSetMdl1DotAll"
+.Lpt662: .asciz "NNS_G3dMdlSetMdlAlphaAll"
+.Lpt663: .asciz "NNS_G3dMdlSetMdlAmbAll"
+.Lpt664: .asciz "NNS_G3dMdlSetMdlCullModeAll"
+.Lpt665: .asciz "NNS_G3dMdlSetMdlDepthTestCondAll"
+.Lpt666: .asciz "NNS_G3dMdlSetMdlDiffAll"
+.Lpt667: .asciz "NNS_G3dMdlSetMdlEmiAll"
+.Lpt668: .asciz "NNS_G3dMdlSetMdlFarClipAll"
+.Lpt669: .asciz "NNS_G3dMdlSetMdlFogEnableFlagAll"
+.Lpt670: .asciz "NNS_G3dMdlSetMdlLightEnableFlagAll"
+.Lpt671: .asciz "NNS_G3dMdlSetMdlPolygonIDAll"
+.Lpt672: .asciz "NNS_G3dMdlSetMdlPolygonModeAll"
+.Lpt673: .asciz "NNS_G3dMdlSetMdlSpecAll"
+.Lpt674: .asciz "NNS_G3dMdlSetMdlXLDepthUpdateAll"
+.Lpt675: .asciz "NNS_G3dRenderObjAddAnmObj"
+.Lpt676: .asciz "NNS_G3dRenderObjInit"
+.Lpt677: .asciz "NNS_G3dRenderObjRemoveAnmObj"
+.Lpt678: .asciz "NNS_GfdResetLnkPlttVramState"
+.Lpt679: .asciz "NNS_GfdResetLnkTexVramState"
+.Lpt680: .asciz "NNSi_G3dModifyMatFlag"
+.Lpt681: .asciz "NNSi_G3dModifyPolygonAttrMask"
+.Lpt682: .asciz "Options_Frame"
+.Lpt683: .asciz "Options_TextFrameDelay"
+.Lpt684: .asciz "Overlay_LoadByID"
+.Lpt685: .asciz "Overlay_UnloadByID"
+.Lpt686: .asciz "OverworldAnimManagerList_FinishAndFree"
+.Lpt687: .asciz "OverworldAnimManagerList_InitManager"
+.Lpt688: .asciz "OverworldAnimManagerList_New"
+.Lpt689: .asciz "OverworldAnimManagerList_Render"
+.Lpt690: .asciz "OverworldAnimManager_CallTickFunc"
+.Lpt691: .asciz "OverworldAnimManager_Finish"
+.Lpt692: .asciz "OverworldAnimManager_GetFuncsContext"
+.Lpt693: .asciz "OverworldAnimManager_GetPosition"
+.Lpt694: .asciz "OverworldAnimManager_GetUserData"
+.Lpt695: .asciz "OverworldAnimManager_GetUserInt"
+.Lpt696: .asciz "OverworldAnimManager_SetPosition"
+.Lpt697: .asciz "OverworldMapHistory_Push"
+.Lpt698: .asciz "ParticleSystem_CreateEmitter"
+.Lpt699: .asciz "ParticleSystem_DrawAll"
+.Lpt700: .asciz "ParticleSystem_Free"
+.Lpt701: .asciz "ParticleSystem_FreeAll"
+.Lpt702: .asciz "ParticleSystem_GetActiveEmitterCount"
+.Lpt703: .asciz "ParticleSystem_GetCamera"
+.Lpt704: .asciz "ParticleSystem_New"
+.Lpt705: .asciz "ParticleSystem_SetCameraProjection"
+.Lpt706: .asciz "ParticleSystem_SetResource"
+.Lpt707: .asciz "ParticleSystem_UpdateAll"
+.Lpt708: .asciz "ParticleSystem_ZeroAll"
+.Lpt709: .asciz "Party_AddPokemon"
+.Lpt710: .asciz "Party_FindFirstEligibleBattler"
+.Lpt711: .asciz "Party_GetCurrentCount"
+.Lpt712: .asciz "Party_GetPokemonBySlotIndex"
+.Lpt713: .asciz "Party_HasMonWithMove"
+.Lpt714: .asciz "Party_HasSpecies"
+.Lpt715: .asciz "Party_HasTwoAliveMons"
+.Lpt716: .asciz "Party_RemovePokemonBySlotIndex"
+.Lpt717: .asciz "Party_ResetMonMoveSlot"
+.Lpt718: .asciz "PersistedMapFeatures_GetBuffer"
+.Lpt719: .asciz "PersistedMapFeatures_GetID"
+.Lpt720: .asciz "PersistedMapFeatures_IsCurrentDynamicMap"
+.Lpt721: .asciz "PlayTime_GetHours"
+.Lpt722: .asciz "PlayTime_GetMinutes"
+.Lpt723: .asciz "PlayerAvatar_CalcFaceDirection"
+.Lpt724: .asciz "PlayerAvatar_CanUseRockClimb"
+.Lpt725: .asciz "PlayerAvatar_CanUseSurf"
+.Lpt726: .asciz "PlayerAvatar_CheckCollision"
+.Lpt727: .asciz "PlayerAvatar_CheckDistortionCollision"
+.Lpt728: .asciz "PlayerAvatar_CheckEscapedFromDeepMud"
+.Lpt729: .asciz "PlayerAvatar_CheckForceStopMovement"
+.Lpt730: .asciz "PlayerAvatar_CheckForcedMovement"
+.Lpt731: .asciz "PlayerAvatar_CheckStartMove"
+.Lpt732: .asciz "PlayerAvatar_ClearMoveState"
+.Lpt733: .asciz "PlayerAvatar_ClearSpeed"
+.Lpt734: .asciz "PlayerAvatar_DistortionGravityChanged"
+.Lpt735: .asciz "PlayerAvatar_DistortionStateOnFloor"
+.Lpt736: .asciz "PlayerAvatar_ForceStopMovement"
+.Lpt737: .asciz "PlayerAvatar_GetDistortionCurrTileBehaviour"
+.Lpt738: .asciz "PlayerAvatar_GetDistortionDir"
+.Lpt739: .asciz "PlayerAvatar_GetDistortionFacingTileBehaviour"
+.Lpt740: .asciz "PlayerAvatar_GetFacingDir"
+.Lpt741: .asciz "PlayerAvatar_GetFacingDistortionWorldPos"
+.Lpt742: .asciz "PlayerAvatar_GetGender"
+.Lpt743: .asciz "PlayerAvatar_GetMapObject"
+.Lpt744: .asciz "PlayerAvatar_GetMoveState"
+.Lpt745: .asciz "PlayerAvatar_GetMoveStateFromPlayerAvatarState"
+.Lpt746: .asciz "PlayerAvatar_GetMovingDir"
+.Lpt747: .asciz "PlayerAvatar_GetPlayerMoveState"
+.Lpt748: .asciz "PlayerAvatar_GetPlayerState"
+.Lpt749: .asciz "PlayerAvatar_GetPos"
+.Lpt750: .asciz "PlayerAvatar_GetRequestStateFlag"
+.Lpt751: .asciz "PlayerAvatar_GetSpeed"
+.Lpt752: .asciz "PlayerAvatar_GetStepDistortionWorldPos"
+.Lpt753: .asciz "PlayerAvatar_GetSurfMountAnimManager"
+.Lpt754: .asciz "PlayerAvatar_GetTileBehaviorFromDir"
+.Lpt755: .asciz "PlayerAvatar_GetXPos"
+.Lpt756: .asciz "PlayerAvatar_GetZPos"
+.Lpt757: .asciz "PlayerAvatar_InitMapFeatures"
+.Lpt758: .asciz "PlayerAvatar_IsAnimationSetOrWalkOnSpotSlow"
+.Lpt759: .asciz "PlayerAvatar_IsMapObjectAnimationSet"
+.Lpt760: .asciz "PlayerAvatar_MapDistortionState"
+.Lpt761: .asciz "PlayerAvatar_RequestChangeState"
+.Lpt762: .asciz "PlayerAvatar_SetEscapedFromDeepMud"
+.Lpt763: .asciz "PlayerAvatar_SetIgnoreTileBehavior"
+.Lpt764: .asciz "PlayerAvatar_SetMapObjMovement"
+.Lpt765: .asciz "PlayerAvatar_SetPlayerState"
+.Lpt766: .asciz "PlayerAvatar_SetRequestStateFlag"
+.Lpt767: .asciz "PlayerAvatar_SetSurfMountAnimManager"
+.Lpt768: .asciz "PlayerAvatar_SetTransitionState"
+.Lpt769: .asciz "PlayerAvatar_TryFace"
+.Lpt770: .asciz "PlayerAvatar_TurnOnRequestStateBit"
+.Lpt771: .asciz "Player_ConvertStateToTransition"
+.Lpt772: .asciz "Player_GetSpriteFromStateAndGender"
+.Lpt773: .asciz "PlttTransfer_Clear"
+.Lpt774: .asciz "PlttTransfer_Free"
+.Lpt775: .asciz "PlttTransfer_Init"
+.Lpt776: .asciz "PokeRadar_ClearIfAllOutOfView"
+.Lpt777: .asciz "Pokedex_Capture"
+.Lpt778: .asciz "Pokedex_CountSeen"
+.Lpt779: .asciz "Pokedex_HasSeenSpecies"
+.Lpt780: .asciz "Pokedex_HeightWeightData"
+.Lpt781: .asciz "Pokedex_HeightWeightData_Free"
+.Lpt782: .asciz "Pokedex_HeightWeightData_Height"
+.Lpt783: .asciz "Pokedex_HeightWeightData_Load"
+.Lpt784: .asciz "Pokedex_HeightWeightData_Release"
+.Lpt785: .asciz "Pokedex_IsObtained"
+.Lpt786: .asciz "Pokemon_AddMove"
+.Lpt787: .asciz "Pokemon_CalcLevelAndStats"
+.Lpt788: .asciz "Pokemon_Copy"
+.Lpt789: .asciz "Pokemon_DoPoisonDamage"
+.Lpt790: .asciz "Pokemon_FromBoxPokemon"
+.Lpt791: .asciz "Pokemon_GetBaseSpeciesFromPersonalData"
+.Lpt792: .asciz "Pokemon_GetBoxPokemon"
+.Lpt793: .asciz "Pokemon_GetGenderOf"
+.Lpt794: .asciz "Pokemon_GetNatureOf"
+.Lpt795: .asciz "Pokemon_GetValue"
+.Lpt796: .asciz "Pokemon_InitWith"
+.Lpt797: .asciz "Pokemon_IsPersonalityShiny"
+.Lpt798: .asciz "Pokemon_LevelUpMove"
+.Lpt799: .asciz "Pokemon_LoadLevelUpMoveIdsOf"
+.Lpt800: .asciz "Pokemon_New"
+.Lpt801: .asciz "Pokemon_ReplaceMove"
+.Lpt802: .asciz "Pokemon_SetGiratinaFormByHeldItem"
+.Lpt803: .asciz "Pokemon_SetRotomForm"
+.Lpt804: .asciz "Pokemon_SetShayminForm"
+.Lpt805: .asciz "Pokemon_SetValue"
+.Lpt806: .asciz "Pokemon_ShouldLevelUp"
+.Lpt807: .asciz "Pokemon_UpdateFriendship"
+.Lpt808: .asciz "PoketchSystem_Create"
+.Lpt809: .asciz "PoketchSystem_IsSystemShutdown"
+.Lpt810: .asciz "PoketchSystem_SendEvent"
+.Lpt811: .asciz "PoketchSystem_StartShutdown"
+.Lpt812: .asciz "PoketchUnavailableScreen_Exit"
+.Lpt813: .asciz "PoketchUnavailableScreen_Init"
+.Lpt814: .asciz "PoketchUnavailableScreen_IsDone"
+.Lpt815: .asciz "Poketch_Enable"
+.Lpt816: .asciz "Poketch_IsEnabled"
+.Lpt817: .asciz "QuadraticInterpolationTaskFX32_Init"
+.Lpt818: .asciz "QuadraticInterpolationTaskFX32_Update"
+.Lpt819: .asciz "RadarChain_Clear"
+.Lpt820: .asciz "RadarChargeStep"
+.Lpt821: .asciz "ReadFileToHeap"
+.Lpt822: .asciz "RenderOam_Free"
+.Lpt823: .asciz "RenderOam_GetScreenOam"
+.Lpt824: .asciz "RenderOam_Init"
+.Lpt825: .asciz "RenderOam_InitSurface"
+.Lpt826: .asciz "RenderOam_Transfer"
+.Lpt827: .asciz "Repel_UpdateSteps"
+.Lpt828: .asciz "ResetVisibleHardwareWindows"
+.Lpt829: .asciz "ResourceHeap_Free"
+.Lpt830: .asciz "ResourceHeap_FreeItem"
+.Lpt831: .asciz "ResourceHeap_GetItemData"
+.Lpt832: .asciz "ResourceHeap_HasItem"
+.Lpt833: .asciz "ResourceHeap_LoadMemberFromNARC"
+.Lpt834: .asciz "ResourceHeap_New"
+.Lpt835: .asciz "SaveData_GetBag"
+.Lpt836: .asciz "SaveData_GetBattleFrontier"
+.Lpt837: .asciz "SaveData_GetChatotCry"
+.Lpt838: .asciz "SaveData_GetCoins"
+.Lpt839: .asciz "SaveData_GetDaycare"
+.Lpt840: .asciz "SaveData_GetFieldOverworldState"
+.Lpt841: .asciz "SaveData_GetGameRecords"
+.Lpt842: .asciz "SaveData_GetOptions"
+.Lpt843: .asciz "SaveData_GetParty"
+.Lpt844: .asciz "SaveData_GetPlayTime"
+.Lpt845: .asciz "SaveData_GetPokedex"
+.Lpt846: .asciz "SaveData_GetPoketch"
+.Lpt847: .asciz "SaveData_GetSpecialEncounters"
+.Lpt848: .asciz "SaveData_GetTrainerInfo"
+.Lpt849: .asciz "SaveData_GetVarsFlags"
+.Lpt850: .asciz "SaveData_GetWiFiList"
+.Lpt851: .asciz "SaveData_GetWifiBattleTowerRecord"
+.Lpt852: .asciz "SaveData_MiscSaveBlock"
+.Lpt853: .asciz "SaveData_Save"
+.Lpt854: .asciz "SaveData_WiFiHistory"
+.Lpt855: .asciz "ScreenScrollManager_Delete"
+.Lpt856: .asciz "ScreenScrollManager_GetWriteBuffer"
+.Lpt857: .asciz "ScreenScrollManager_New"
+.Lpt858: .asciz "ScreenScrollManager_RestartDMA"
+.Lpt859: .asciz "ScreenScrollManager_ScrollX"
+.Lpt860: .asciz "ScreenScrollManager_Stop"
+.Lpt861: .asciz "ScreenScrollManager_SwapBuffers"
+.Lpt862: .asciz "ScreenSliceEffect_Delete"
+.Lpt863: .asciz "ScreenSliceEffect_Modify"
+.Lpt864: .asciz "ScreenSliceEffect_New"
+.Lpt865: .asciz "ScreenSplitEffect_Delete"
+.Lpt866: .asciz "ScreenSplitEffect_New"
+.Lpt867: .asciz "ScriptContext_Pause"
+.Lpt868: .asciz "ScriptContext_ReadHalfWord"
+.Lpt869: .asciz "ScriptManager_Set"
+.Lpt870: .asciz "ScriptManager_Start"
+.Lpt871: .asciz "Script_GetTrainerID"
+.Lpt872: .asciz "Script_IsTrainerDefeated"
+.Lpt873: .asciz "Script_IsTrainerDoubleBattle"
+.Lpt874: .asciz "SecretBase_GetGoodIDAtIndex"
+.Lpt875: .asciz "SecretBase_GetGoodXCoordAtIndex"
+.Lpt876: .asciz "SecretBase_GetGoodZCoordAtIndex"
+.Lpt877: .asciz "SecretBase_LoadProps"
+.Lpt878: .asciz "SetAllGraphicsModes"
+.Lpt879: .asciz "SetColorBrightness"
+.Lpt880: .asciz "SetHBlankCallback"
+.Lpt881: .asciz "SetScreenColorBrightness"
+.Lpt882: .asciz "SetVBlankCallback"
+.Lpt883: .asciz "Signpost_DoCurrentCommand"
+.Lpt884: .asciz "Signpost_Free"
+.Lpt885: .asciz "Signpost_Init"
+.Lpt886: .asciz "Simple3D_ApplyAnimCopyToModel"
+.Lpt887: .asciz "Simple3D_BindAnimToRenderObj"
+.Lpt888: .asciz "Simple3D_CreateRenderObject"
+.Lpt889: .asciz "Simple3D_CreateRenderObjectWithAnim"
+.Lpt890: .asciz "Simple3D_DrawRenderObj"
+.Lpt891: .asciz "Simple3D_DrawRenderObjRotationAngles"
+.Lpt892: .asciz "Simple3D_DrawRenderObjSimple"
+.Lpt893: .asciz "Simple3D_DrawRenderObjWithPos"
+.Lpt894: .asciz "Simple3D_DrawRenderObjWithPosAndRotationAngles"
+.Lpt895: .asciz "Simple3D_FreeAnimObject"
+.Lpt896: .asciz "Simple3D_FreeAnimation"
+.Lpt897: .asciz "Simple3D_FreeModel"
+.Lpt898: .asciz "Simple3D_HasAnimationReachedEnd"
+.Lpt899: .asciz "Simple3D_LoadAnimFromOpenNARC"
+.Lpt900: .asciz "Simple3D_LoadModelFromSet"
+.Lpt901: .asciz "Simple3D_ScheduleBindModelTexture"
+.Lpt902: .asciz "Simple3D_UpdateAnim"
+.Lpt903: .asciz "Simple3D_ZeroOutAnimation"
+.Lpt904: .asciz "Sound_IsEffectPlaying"
+.Lpt905: .asciz "Sound_PlayEffect"
+.Lpt906: .asciz "Sound_SetPlayerVolume"
+.Lpt907: .asciz "Sound_StopEffect"
+.Lpt908: .asciz "SpecialEncounter_GetHoneyTree"
+.Lpt909: .asciz "SpecialEncounter_GetLastSlatheredTreeId"
+.Lpt910: .asciz "SpecialEncounter_GetPlayerHoneyTreeStates"
+.Lpt911: .asciz "SpecialEncounter_SetLastSlatheredTreeId"
+.Lpt912: .asciz "SpecialMetLoc_GetId"
+.Lpt913: .asciz "SpeciesData_GetSpeciesValue"
+.Lpt914: .asciz "SpriteList_Add"
+.Lpt915: .asciz "SpriteList_AddAffine"
+.Lpt916: .asciz "SpriteList_InitRendering"
+.Lpt917: .asciz "SpriteList_New"
+.Lpt918: .asciz "SpriteList_Update"
+.Lpt919: .asciz "SpriteResourceCollection_Add"
+.Lpt920: .asciz "SpriteResourceCollection_AddFrom"
+.Lpt921: .asciz "SpriteResourceCollection_AddPalette"
+.Lpt922: .asciz "SpriteResourceCollection_AddPaletteFrom"
+.Lpt923: .asciz "SpriteResourceCollection_AddPaletteFromEx"
+.Lpt924: .asciz "SpriteResourceCollection_AddTiles"
+.Lpt925: .asciz "SpriteResourceCollection_AddTilesFrom"
+.Lpt926: .asciz "SpriteResourceCollection_AddTilesFromEx"
+.Lpt927: .asciz "SpriteResourceCollection_Delete"
+.Lpt928: .asciz "SpriteResourceCollection_Extend"
+.Lpt929: .asciz "SpriteResourceCollection_IsIDUnused"
+.Lpt930: .asciz "SpriteResourceCollection_New"
+.Lpt931: .asciz "SpriteResourceCollection_Remove"
+.Lpt932: .asciz "SpriteResourceList_Delete"
+.Lpt933: .asciz "SpriteResourceList_New"
+.Lpt934: .asciz "SpriteResourceTable_Clear"
+.Lpt935: .asciz "SpriteResourceTable_GetArrayElement"
+.Lpt936: .asciz "SpriteResourceTable_GetCount"
+.Lpt937: .asciz "SpriteResourceTable_GetEntryID"
+.Lpt938: .asciz "SpriteResourceTable_GetEntryVRAMType"
+.Lpt939: .asciz "SpriteResourceTable_GetNARCEntryMemberIndex"
+.Lpt940: .asciz "SpriteResourceTable_GetPaletteIndex"
+.Lpt941: .asciz "SpriteResourceTable_IsNARCEntryCompressed"
+.Lpt942: .asciz "SpriteResourceTable_LoadFromBinary"
+.Lpt943: .asciz "SpriteResourceTable_Size"
+.Lpt944: .asciz "SpriteResource_GetID"
+.Lpt945: .asciz "SpriteResource_ReleaseData"
+.Lpt946: .asciz "SpriteResourcesHeaderList_Free"
+.Lpt947: .asciz "SpriteResourcesHeaderList_NewFromResdat"
+.Lpt948: .asciz "SpriteResourcesHeader_Init"
+.Lpt949: .asciz "SpriteSystem_SetTrainerClassGraphicsIndex"
+.Lpt950: .asciz "SpriteTransfer_GetPlttOffset"
+.Lpt951: .asciz "SpriteTransfer_RequestCharAtEnd"
+.Lpt952: .asciz "SpriteTransfer_RequestCharListAtEnd"
+.Lpt953: .asciz "SpriteTransfer_RequestPlttFreeSpace"
+.Lpt954: .asciz "SpriteTransfer_RequestPlttFreeSpaceList"
+.Lpt955: .asciz "SpriteTransfer_ResetCharTransfer"
+.Lpt956: .asciz "SpriteTransfer_ResetCharTransferList"
+.Lpt957: .asciz "SpriteTransfer_ResetPlttTransfer"
+.Lpt958: .asciz "SpriteTransfer_ResetPlttTransferList"
+.Lpt959: .asciz "Sprite_GetExplicitPalette"
+.Lpt960: .asciz "Sprite_GetPaletteProxy"
+.Lpt961: .asciz "Sprite_GetPosition"
+.Lpt962: .asciz "Sprite_SetAffineOverwriteMode"
+.Lpt963: .asciz "Sprite_SetAffineScale"
+.Lpt964: .asciz "Sprite_SetAffineScaleEx"
+.Lpt965: .asciz "Sprite_SetAffineZRotation"
+.Lpt966: .asciz "Sprite_SetAnim"
+.Lpt967: .asciz "Sprite_SetAnimFrame"
+.Lpt968: .asciz "Sprite_SetAnimSpeed"
+.Lpt969: .asciz "Sprite_SetAnimateFlag"
+.Lpt970: .asciz "Sprite_SetDrawFlag"
+.Lpt971: .asciz "Sprite_SetExplicitOAMMode"
+.Lpt972: .asciz "Sprite_SetExplicitPalette"
+.Lpt973: .asciz "Sprite_SetExplicitPaletteWithOffset"
+.Lpt974: .asciz "Sprite_SetExplicitPriority"
+.Lpt975: .asciz "Sprite_SetPosition"
+.Lpt976: .asciz "Sprite_SetPriority"
+.Lpt977: .asciz "StartMenu_Open"
+.Lpt978: .asciz "StartMenu_OpenColosseum"
+.Lpt979: .asciz "StartMenu_OpenUnionRoom"
+.Lpt980: .asciz "StartScreenFade"
+.Lpt981: .asciz "StringList_AddFromMessageBank"
+.Lpt982: .asciz "StringList_AddFromString"
+.Lpt983: .asciz "StringList_Free"
+.Lpt984: .asciz "StringList_New"
+.Lpt985: .asciz "StringTemplate_Default"
+.Lpt986: .asciz "StringTemplate_Format"
+.Lpt987: .asciz "StringTemplate_Free"
+.Lpt988: .asciz "StringTemplate_New"
+.Lpt989: .asciz "StringTemplate_SetGenderMarker"
+.Lpt990: .asciz "StringTemplate_SetLocationName"
+.Lpt991: .asciz "StringTemplate_SetNickname"
+.Lpt992: .asciz "StringTemplate_SetNumber"
+.Lpt993: .asciz "StringTemplate_SetOTName"
+.Lpt994: .asciz "StringTemplate_SetPlayerName"
+.Lpt995: .asciz "StringTemplate_SetTrainerName"
+.Lpt996: .asciz "String_Copy"
+.Lpt997: .asciz "String_CopyChars"
+.Lpt998: .asciz "String_Free"
+.Lpt999: .asciz "String_Init"
+.Lpt1000: .asciz "SurfMountRenderer_Free"
+.Lpt1001: .asciz "SurfMountRenderer_HandleSurfBegin"
+.Lpt1002: .asciz "SurfMountRenderer_New"
+.Lpt1003: .asciz "SurfMountRenderer_SetSyncPos"
+.Lpt1004: .asciz "SysTaskManager_AddTask"
+.Lpt1005: .asciz "SysTaskManager_ExecuteTasks"
+.Lpt1006: .asciz "SysTaskManager_GetRequiredSize"
+.Lpt1007: .asciz "SysTaskManager_Init"
+.Lpt1008: .asciz "SysTask_Done"
+.Lpt1009: .asciz "SysTask_ExecuteAfterVBlank"
+.Lpt1010: .asciz "SysTask_ExecuteOnVBlank"
+.Lpt1011: .asciz "SysTask_FinishAndFreeParam"
+.Lpt1012: .asciz "SysTask_GetParam"
+.Lpt1013: .asciz "SysTask_Start"
+.Lpt1014: .asciz "SysTask_StartAndAllocateParam"
+.Lpt1015: .asciz "SystemFlag_CheckHasPartner"
+.Lpt1016: .asciz "SystemFlag_CheckInPalPark"
+.Lpt1017: .asciz "SystemFlag_CheckPoketchHidden"
+.Lpt1018: .asciz "SystemFlag_CheckSafariGameActive"
+.Lpt1019: .asciz "SystemFlag_CheckUnlockedVsSeekerLevel"
+.Lpt1020: .asciz "SystemFlag_CheckVsSeekerUsed"
+.Lpt1021: .asciz "SystemFlag_ClearStep"
+.Lpt1022: .asciz "SystemFlag_HandleOwnsVillaFurniture"
+.Lpt1023: .asciz "SystemFlag_HandleStrengthActive"
+.Lpt1024: .asciz "SystemFlag_SetVsSeekerUsed"
+.Lpt1025: .asciz "SystemVars_GetBattleArcadePrintState"
+.Lpt1026: .asciz "SystemVars_GetBattleCastlePrintState"
+.Lpt1027: .asciz "SystemVars_GetBattleFactoryPrintState"
+.Lpt1028: .asciz "SystemVars_GetBattleHallPrintState"
+.Lpt1029: .asciz "SystemVars_GetBattleTowerPrintState"
+.Lpt1030: .asciz "SystemVars_GetFriendshipStepCount"
+.Lpt1031: .asciz "SystemVars_GetSizeContestRecord"
+.Lpt1032: .asciz "SystemVars_GetVsSeekerBattery"
+.Lpt1033: .asciz "SystemVars_GetVsSeekerStepCount"
+.Lpt1034: .asciz "SystemVars_IncrementAmitySquareStepCount"
+.Lpt1035: .asciz "SystemVars_ResetVsSeeker"
+.Lpt1036: .asciz "SystemVars_SetFriendshipStepCount"
+.Lpt1037: .asciz "SystemVars_SetSizeContestRecord"
+.Lpt1038: .asciz "SystemVars_SetVsSeekerBattery"
+.Lpt1039: .asciz "SystemVars_SetVsSeekerStepCount"
+.Lpt1040: .asciz "TerrainCollisionHitbox_Init"
+.Lpt1041: .asciz "TerrainCollisionManager_CheckCollision"
+.Lpt1042: .asciz "TerrainCollisionManager_GetTileBehavior"
+.Lpt1043: .asciz "Text_AddPrinterWithParams"
+.Lpt1044: .asciz "Text_AddPrinterWithParamsAndColor"
+.Lpt1045: .asciz "Text_IsPrinterActive"
+.Lpt1046: .asciz "TextureResourceManager_AddTextureAndAllocVRam"
+.Lpt1047: .asciz "TextureResourceManager_Create"
+.Lpt1048: .asciz "TextureResourceManager_Delete"
+.Lpt1049: .asciz "TextureResourceManager_Destroy"
+.Lpt1050: .asciz "TextureResourceManager_DiscardTextureData"
+.Lpt1051: .asciz "TextureResourceManager_FindTextureResource"
+.Lpt1052: .asciz "TextureResourceManager_Free"
+.Lpt1053: .asciz "TextureResourceManager_FreeAllSlots"
+.Lpt1054: .asciz "TextureResourceManager_IsIDUnused"
+.Lpt1055: .asciz "TextureResourceManager_LoadTexture"
+.Lpt1056: .asciz "TextureResourceManager_New"
+.Lpt1057: .asciz "TextureResourceManager_RemoveTextureWithID"
+.Lpt1058: .asciz "TextureResourceManager_UploadResourceToVRam"
+.Lpt1059: .asciz "TextureResource_GetPaletteKey"
+.Lpt1060: .asciz "TextureResource_GetTex4x4Key"
+.Lpt1061: .asciz "TextureResource_GetTexKey"
+.Lpt1062: .asciz "TextureResource_GetUnderlyingResource"
+.Lpt1063: .asciz "TileBehavior_IsBikeParking"
+.Lpt1064: .asciz "TileBehavior_IsBikeSlopeBottom"
+.Lpt1065: .asciz "TileBehavior_IsBikeSlopeTop"
+.Lpt1066: .asciz "TileBehavior_IsBookshelf1"
+.Lpt1067: .asciz "TileBehavior_IsBookshelf2"
+.Lpt1068: .asciz "TileBehavior_IsBridge"
+.Lpt1069: .asciz "TileBehavior_IsBridgeStart"
+.Lpt1070: .asciz "TileBehavior_IsDeepMud"
+.Lpt1071: .asciz "TileBehavior_IsDeepMudWithGrass"
+.Lpt1072: .asciz "TileBehavior_IsDoor"
+.Lpt1073: .asciz "TileBehavior_IsEscalator"
+.Lpt1074: .asciz "TileBehavior_IsEscalatorFlipFace"
+.Lpt1075: .asciz "TileBehavior_IsMartShelf1"
+.Lpt1076: .asciz "TileBehavior_IsMartShelf2"
+.Lpt1077: .asciz "TileBehavior_IsMartShelf3"
+.Lpt1078: .asciz "TileBehavior_IsPC"
+.Lpt1079: .asciz "TileBehavior_IsPuddle"
+.Lpt1080: .asciz "TileBehavior_IsReflective"
+.Lpt1081: .asciz "TileBehavior_IsRockClimbEastWest"
+.Lpt1082: .asciz "TileBehavior_IsRockClimbNorthSouth"
+.Lpt1083: .asciz "TileBehavior_IsSlideEastward"
+.Lpt1084: .asciz "TileBehavior_IsSlideNorthward"
+.Lpt1085: .asciz "TileBehavior_IsSlideSouthward"
+.Lpt1086: .asciz "TileBehavior_IsSlideWestward"
+.Lpt1087: .asciz "TileBehavior_IsSmallBookshelf1"
+.Lpt1088: .asciz "TileBehavior_IsSmallBookshelf2"
+.Lpt1089: .asciz "TileBehavior_IsSurfable"
+.Lpt1090: .asciz "TileBehavior_IsTV"
+.Lpt1091: .asciz "TileBehavior_IsTownMap"
+.Lpt1092: .asciz "TileBehavior_IsTrashCan"
+.Lpt1093: .asciz "TileBehavior_IsWarpEast"
+.Lpt1094: .asciz "TileBehavior_IsWarpEntranceEast"
+.Lpt1095: .asciz "TileBehavior_IsWarpEntranceNorth"
+.Lpt1096: .asciz "TileBehavior_IsWarpEntranceSouth"
+.Lpt1097: .asciz "TileBehavior_IsWarpEntranceWest"
+.Lpt1098: .asciz "TileBehavior_IsWarpNorth"
+.Lpt1099: .asciz "TileBehavior_IsWarpPanel"
+.Lpt1100: .asciz "TileBehavior_IsWarpSouth"
+.Lpt1101: .asciz "TileBehavior_IsWarpStairsEast"
+.Lpt1102: .asciz "TileBehavior_IsWarpStairsWest"
+.Lpt1103: .asciz "TileBehavior_IsWarpWest"
+.Lpt1104: .asciz "TileBehavior_IsWaterfall"
+.Lpt1105: .asciz "TrainerInfo_BadgeCount"
+.Lpt1106: .asciz "TrainerInfo_Gender"
+.Lpt1107: .asciz "TrainerInfo_HasBadge"
+.Lpt1108: .asciz "TrainerInfo_ID"
+.Lpt1109: .asciz "TrainerInfo_Money"
+.Lpt1110: .asciz "TrainerInfo_Name"
+.Lpt1111: .asciz "TrainerInfo_NameNewString"
+.Lpt1112: .asciz "TrainerInfo_New"
+.Lpt1113: .asciz "TrainerInfo_SetName"
+.Lpt1114: .asciz "UndergroundMan_CheckForTouchInput"
+.Lpt1115: .asciz "UndergroundMan_GetSecretBaseXCoordinate"
+.Lpt1116: .asciz "UndergroundMan_GetSecretBaseZCoordinate"
+.Lpt1117: .asciz "UndergroundMan_OpenMenu"
+.Lpt1118: .asciz "UndergroundMan_ProcessInteract"
+.Lpt1119: .asciz "UndergroundMan_ProgressInteractCooldown"
+.Lpt1120: .asciz "UpdateMonStatusAndTrainerInfo"
+.Lpt1121: .asciz "VecFx32_FromXYZ"
+.Lpt1122: .asciz "VecFx32_SetPosFromMapCoords"
+.Lpt1123: .asciz "VeilstoneGymObjectRenderer_Free"
+.Lpt1124: .asciz "VeilstoneGymObjectRenderer_New"
+.Lpt1125: .asciz "VeilstoneGym_HitPunchingBag"
+.Lpt1126: .asciz "VramTransfer_Free"
+.Lpt1127: .asciz "VramTransfer_New"
+.Lpt1128: .asciz "VsSeeker_UpdateStepCount"
+.Lpt1129: .asciz "WiFiHistory_FlagGeonetLinkInfo"
+.Lpt1130: .asciz "WiFiList_GetValidFriendsCount"
+.Lpt1131: .asciz "WiFiList_IsValidFriendData"
+.Lpt1132: .asciz "WifiBattleTowerRecord_UpdateBattlePoints"
+.Lpt1133: .asciz "WildEncounters_TileHasEncounterRate"
+.Lpt1134: .asciz "WildEncounters_TryFishingEncounter"
+.Lpt1135: .asciz "WildEncounters_TryMudEncounter"
+.Lpt1136: .asciz "WildEncounters_TrySweetScentEncounter"
+.Lpt1137: .asciz "WildEncounters_TryWildEncounter"
+.Lpt1138: .asciz "Window_Add"
+.Lpt1139: .asciz "Window_BlitBitmapRect"
+.Lpt1140: .asciz "Window_ClearAndCopyToVRAM"
+.Lpt1141: .asciz "Window_CopyToVRAM"
+.Lpt1142: .asciz "Window_DrawStandardFrame"
+.Lpt1143: .asciz "Window_EraseMessageBox"
+.Lpt1144: .asciz "Window_EraseStandardFrame"
+.Lpt1145: .asciz "Window_FillRectWithColor"
+.Lpt1146: .asciz "Window_FillTilemap"
+.Lpt1147: .asciz "Window_IsInUse"
+.Lpt1148: .asciz "Window_New"
+.Lpt1149: .asciz "Window_Remove"
+.Lpt1150: .asciz "Window_ScheduleCopyToVRAM"
+.Lpt1151: .asciz "Windows_Delete"
+.Lpt1152: .asciz "WirelessManager_GetConnectedBitmap"
+.Lpt1153: .asciz "ov56_02256410"
+.Lpt1154: .asciz "ov56_02256468"
+.Lpt1155: .asciz "ov5_021D1434"
+.Lpt1156: .asciz "ov5_021D143C"
+.Lpt1157: .asciz "ov5_021D16F4"
+.Lpt1158: .asciz "ov5_021D1718"
+.Lpt1159: .asciz "ov5_021D1A94"
+.Lpt1160: .asciz "ov5_021D1AE4"
+.Lpt1161: .asciz "ov5_021D1B18"
+.Lpt1162: .asciz "ov5_021D1B6C"
+.Lpt1163: .asciz "ov5_021D1BEC"
+.Lpt1164: .asciz "ov5_021D1C2C"
+.Lpt1165: .asciz "ov5_021D4D78"
+.Lpt1166: .asciz "ov5_021D5EB8"
+.Lpt1167: .asciz "ov5_021D5EF8"
+.Lpt1168: .asciz "ov5_021D5F24"
+.Lpt1169: .asciz "ov5_021D5F7C"
+.Lpt1170: .asciz "ov5_021D5FE0"
+.Lpt1171: .asciz "ov5_021DE3D0"
+.Lpt1172: .asciz "ov5_021DE4AC"
+.Lpt1173: .asciz "ov5_021DE4CC"
+.Lpt1174: .asciz "ov5_021DE5A4"
+.Lpt1175: .asciz "ov5_021DE62C"
+.Lpt1176: .asciz "ov5_021DE6A4"
+.Lpt1177: .asciz "ov5_021DE6BC"
+.Lpt1178: .asciz "ov5_021DE6C4"
+.Lpt1179: .asciz "ov5_021DE71C"
+.Lpt1180: .asciz "ov5_021DE8F8"
+.Lpt1181: .asciz "ov5_021DE928"
+.Lpt1182: .asciz "ov5_021DE948"
+.Lpt1183: .asciz "ov5_021DE988"
+.Lpt1184: .asciz "ov5_021DEBEC"
+.Lpt1185: .asciz "ov5_021DEC18"
+.Lpt1186: .asciz "ov5_021DEC38"
+.Lpt1187: .asciz "ov5_021DECB8"
+.Lpt1188: .asciz "ov5_021DECEC"
+.Lpt1189: .asciz "ov5_021DED04"
+.Lpt1190: .asciz "ov5_021DED20"
+.Lpt1191: .asciz "ov5_021DEF8C"
+.Lpt1192: .asciz "ov5_021DEFA0"
+.Lpt1193: .asciz "ov5_021DF038"
+.Lpt1194: .asciz "ov5_021DF054"
+.Lpt1195: .asciz "ov5_021DF070"
+.Lpt1196: .asciz "ov5_021DF084"
+.Lpt1197: .asciz "ov5_021DF0CC"
+.Lpt1198: .asciz "ov5_021DF17C"
+.Lpt1199: .asciz "ov5_021DF1CC"
+.Lpt1200: .asciz "ov5_021DF208"
+.Lpt1201: .asciz "ov5_021DF224"
+.Lpt1202: .asciz "ov5_021DF488"
+.Lpt1203: .asciz "ov5_021DF7F8"
+.Lpt1204: .asciz "ov5_021DF84C"
+.Lpt1205: .asciz "ov5_021DF864"
+.Lpt1206: .asciz "ov5_021DF9D4"
+.Lpt1207: .asciz "ov5_021DF9E0"
+.Lpt1208: .asciz "ov5_021DF9FC"
+.Lpt1209: .asciz "ov5_021DFA08"
+.Lpt1210: .asciz "ov5_021DFA14"
+.Lpt1211: .asciz "ov5_021DFA30"
+.Lpt1212: .asciz "ov5_021DFA3C"
+.Lpt1213: .asciz "ov5_021DFA7C"
+.Lpt1214: .asciz "ov5_021DFDE0"
+.Lpt1215: .asciz "ov5_021E1154"
+.Lpt1216: .asciz "ov5_021EA728"
+.Lpt1217: .asciz "ov5_021EA790"
+.Lpt1218: .asciz "ov5_021EA7CC"
+.Lpt1219: .asciz "ov5_021EA830"
+.Lpt1220: .asciz "ov5_021EA848"
+.Lpt1221: .asciz "ov5_021EA854"
+.Lpt1222: .asciz "ov5_021EB1A0"
+.Lpt1223: .asciz "ov5_021EB2EC"
+.Lpt1224: .asciz "ov5_021EB314"
+.Lpt1225: .asciz "ov5_021EB328"
+.Lpt1226: .asciz "ov5_021EB354"
+.Lpt1227: .asciz "ov5_021EB398"
+.Lpt1228: .asciz "ov5_021EB40C"
+.Lpt1229: .asciz "ov5_021EB438"
+.Lpt1230: .asciz "ov5_021EB720"
+.Lpt1231: .asciz "ov5_021EB7F8"
+.Lpt1232: .asciz "ov5_021EB834"
+.Lpt1233: .asciz "ov5_021EB848"
+.Lpt1234: .asciz "ov5_021EB874"
+.Lpt1235: .asciz "ov5_021EB8B8"
+.Lpt1236: .asciz "ov5_021EB944"
+.Lpt1237: .asciz "ov5_021EBA0C"
+.Lpt1238: .asciz "ov5_021EBA34"
+.Lpt1239: .asciz "ov5_021EBA60"
+.Lpt1240: .asciz "ov5_021EBA8C"
+.Lpt1241: .asciz "ov5_021EBAD0"
+.Lpt1242: .asciz "ov5_021EBF50"
+.Lpt1243: .asciz "ov5_021EC15C"
+.Lpt1244: .asciz "ov5_021EC3F0"
+.Lpt1245: .asciz "ov5_021EC454"
+.Lpt1246: .asciz "ov5_021EC4BC"
+.Lpt1247: .asciz "ov5_021EC554"
+.Lpt1248: .asciz "ov5_021EC5C0"
+.Lpt1249: .asciz "ov5_021EC734"
+.Lpt1250: .asciz "ov5_021EC75C"
+.Lpt1251: .asciz "ov5_021EC760"
+.Lpt1252: .asciz "ov5_021EC778"
+.Lpt1253: .asciz "ov5_021EC790"
+.Lpt1254: .asciz "ov5_021EC7B8"
+.Lpt1255: .asciz "ov5_021EC7D0"
+.Lpt1256: .asciz "ov5_021EC7F0"
+.Lpt1257: .asciz "ov5_021EC824"
+.Lpt1258: .asciz "ov5_021EC858"
+.Lpt1259: .asciz "ov5_021EC86C"
+.Lpt1260: .asciz "ov5_021EC898"
+.Lpt1261: .asciz "ov5_021EC8EC"
+.Lpt1262: .asciz "ov5_021EC938"
+.Lpt1263: .asciz "ov5_021EC95C"
+.Lpt1264: .asciz "ov5_021EC970"
+.Lpt1265: .asciz "ov5_021EC9A0"
+.Lpt1266: .asciz "ov5_021EC9E8"
+.Lpt1267: .asciz "ov5_021ECA70"
+.Lpt1268: .asciz "ov5_021ECA90"
+.Lpt1269: .asciz "ov5_021ECABC"
+.Lpt1270: .asciz "ov5_021ECAC4"
+.Lpt1271: .asciz "ov5_021ECAF0"
+.Lpt1272: .asciz "ov5_021ECB34"
+.Lpt1273: .asciz "ov5_021ECB58"
+.Lpt1274: .asciz "ov5_021ECB78"
+.Lpt1275: .asciz "ov5_021ECB80"
+.Lpt1276: .asciz "ov5_021ECC20"
+.Lpt1277: .asciz "ov5_021ECC78"
+.Lpt1278: .asciz "ov5_021ECD04"
+.Lpt1279: .asciz "ov5_021ECD38"
+.Lpt1280: .asciz "ov5_021ECD68"
+.Lpt1281: .asciz "ov5_021ECDA0"
+.Lpt1282: .asciz "ov5_021ECE18"
+.Lpt1283: .asciz "ov5_021ECE30"
+.Lpt1284: .asciz "ov5_021ECE34"
+.Lpt1285: .asciz "ov5_021ECE38"
+.Lpt1286: .asciz "ov5_021ECE3C"
+.Lpt1287: .asciz "ov5_021ECE40"
+.Lpt1288: .asciz "ov5_021ECE94"
+.Lpt1289: .asciz "ov5_021ECF04"
+.Lpt1290: .asciz "ov5_021ECFA4"
+.Lpt1291: .asciz "ov5_021ED01C"
+.Lpt1292: .asciz "ov5_021ED03C"
+.Lpt1293: .asciz "ov5_021ED150"
+.Lpt1294: .asciz "ov5_021EDC8C"
+.Lpt1295: .asciz "ov5_021EDD94"
+.Lpt1296: .asciz "ov5_021EDEB4"
+.Lpt1297: .asciz "ov5_021EDF18"
+.Lpt1298: .asciz "ov5_021EDF24"
+.Lpt1299: .asciz "ov5_021EDF30"
+.Lpt1300: .asciz "ov5_021EE3FC"
+.Lpt1301: .asciz "ov5_021EE7C0"
+.Lpt1302: .asciz "ov5_021EF4BC"
+.Lpt1303: .asciz "ov5_021EF4F8"
+.Lpt1304: .asciz "ov5_021F0030"
+.Lpt1305: .asciz "ov5_021F0484"
+.Lpt1306: .asciz "ov5_021F0488"
+.Lpt1307: .asciz "ov5_021F10E8"
+.Lpt1308: .asciz "ov5_021F10FC"
+.Lpt1309: .asciz "ov5_021F121C"
+.Lpt1310: .asciz "ov5_021F134C"
+.Lpt1311: .asciz "ov5_021F1370"
+.Lpt1312: .asciz "ov5_021F17B8"
+.Lpt1313: .asciz "ov5_021F17D4"
+.Lpt1314: .asciz "ov5_021F1BA4"
+.Lpt1315: .asciz "ov5_021F1CC8"
+.Lpt1316: .asciz "ov5_021F1CE8"
+.Lpt1317: .asciz "ov5_021F23D0"
+.Lpt1318: .asciz "ov5_021F23EC"
+.Lpt1319: .asciz "ov5_021F2438"
+.Lpt1320: .asciz "ov5_021F247C"
+.Lpt1321: .asciz "ov5_021F2850"
+.Lpt1322: .asciz "ov5_021F2864"
+.Lpt1323: .asciz "ov5_021F28F4"
+.Lpt1324: .asciz "ov5_021F2974"
+.Lpt1325: .asciz "ov5_021F2A7C"
+.Lpt1326: .asciz "ov5_021F2A98"
+.Lpt1327: .asciz "ov5_021F2BD0"
+.Lpt1328: .asciz "ov5_021F2BEC"
+.Lpt1329: .asciz "ov5_021F2D20"
+.Lpt1330: .asciz "ov5_021F2D3C"
+.Lpt1331: .asciz "ov5_021F3284"
+.Lpt1332: .asciz "ov5_021F32A0"
+.Lpt1333: .asciz "ov5_021F348C"
+.Lpt1334: .asciz "ov5_021F34A8"
+.Lpt1335: .asciz "ov5_021F37A8"
+.Lpt1336: .asciz "ov5_021F37C4"
+.Lpt1337: .asciz "ov5_021F3A50"
+.Lpt1338: .asciz "ov5_021F3A6C"
+.Lpt1339: .asciz "ov5_021F3D00"
+.Lpt1340: .asciz "ov5_021F3D1C"
+.Lpt1341: .asciz "ov5_021F3E74"
+.Lpt1342: .asciz "ov5_021F3E90"
+.Lpt1343: .asciz "ov5_021F4018"
+.Lpt1344: .asciz "ov5_021F4034"
+.Lpt1345: .asciz "ov5_021F47B0"
+.Lpt1346: .asciz "ov5_021F47CC"
+.Lpt1347: .asciz "ov5_021F4DAC"
+.Lpt1348: .asciz "ov5_021F4DC8"
+.Lpt1349: .asciz "ov5_021F4E08"
+.Lpt1350: .asciz "ov5_021F4E28"
+.Lpt1351: .asciz "ov5_021F5060"
+.Lpt1352: .asciz "ov5_021F507C"
+.Lpt1353: .asciz "ov5_021F50BC"
+.Lpt1354: .asciz "ov5_021F50D8"
+.Lpt1355: .asciz "ov5_021F5284"
+.Lpt1356: .asciz "ov5_021F52A0"
+.Lpt1357: .asciz "ov5_021F5428"
+.Lpt1358: .asciz "ov5_021F5444"
+.Lpt1359: .asciz "ov5_021F55CC"
+.Lpt1360: .asciz "ov5_021F55E8"
+.Lpt1361: .asciz "ov5_021F575C"
+.Lpt1362: .asciz "ov5_021F5778"
+.Lpt1363: .asciz "ov5_021F5894"
+.Lpt1364: .asciz "ov5_021F58B0"
+.Lpt1365: .asciz "ov5_021F5A10"
+.Lpt1366: .asciz "ov5_021F5A24"
+.Lpt1367: .asciz "ov5_021F5C58"
+.Lpt1368: .asciz "ov5_021F5D8C"
+.Lpt1369: .asciz "ov5_021F600C"
+.Lpt1370: .asciz "ov5_021F6028"
+.Lpt1371: .asciz "ov5_021F61BC"
+.Lpt1372: .asciz "ov5_021F61D8"
+.Lpt1373: .asciz "ov6_022485F4"
+.Lpt1374: .asciz "ov6_02248608"
+.Lpt1375: .asciz "ov6_0224892C"
+.Lpt1376: .asciz "ov6_02248940"
+.Lpt1377: .asciz "sprintf"
+.Lpt1378: .asciz "sub_0202AED8"
+.Lpt1379: .asciz "sub_0202AEF0"
+.Lpt1380: .asciz "sub_0202AFD4"
+.Lpt1381: .asciz "sub_020363A0"
+.Lpt1382: .asciz "sub_020391DC"
+.Lpt1383: .asciz "sub_02039298"
+.Lpt1384: .asciz "sub_0203A418"
+.Lpt1385: .asciz "sub_0203CA40"
+.Lpt1386: .asciz "sub_0203CBE0"
+.Lpt1387: .asciz "sub_0203CC14"
+.Lpt1388: .asciz "sub_020545EC"
+.Lpt1389: .asciz "sub_020559DC"
+.Lpt1390: .asciz "sub_02056B30"
+.Lpt1391: .asciz "sub_02056BDC"
+.Lpt1392: .asciz "sub_02056C18"
+.Lpt1393: .asciz "sub_0205B2D4"
+.Lpt1394: .asciz "sub_0205BEA8"
+.Lpt1395: .asciz "sub_0206184C"
+.Lpt1396: .asciz "sub_02061AB4"
+.Lpt1397: .asciz "sub_02061B48"
+.Lpt1398: .asciz "sub_02061BF0"
+.Lpt1399: .asciz "sub_02061C48"
+.Lpt1400: .asciz "sub_02062764"
+.Lpt1401: .asciz "sub_020627B4"
+.Lpt1402: .asciz "sub_0206285C"
+.Lpt1403: .asciz "sub_02062880"
+.Lpt1404: .asciz "sub_02062A0C"
+.Lpt1405: .asciz "sub_02062A14"
+.Lpt1406: .asciz "sub_02062ACC"
+.Lpt1407: .asciz "sub_02062AF0"
+.Lpt1408: .asciz "sub_02062B68"
+.Lpt1409: .asciz "sub_02062BA4"
+.Lpt1410: .asciz "sub_02062C18"
+.Lpt1411: .asciz "sub_02062C3C"
+.Lpt1412: .asciz "sub_02062CF8"
+.Lpt1413: .asciz "sub_02062D4C"
+.Lpt1414: .asciz "sub_02062DFC"
+.Lpt1415: .asciz "sub_02062E94"
+.Lpt1416: .asciz "sub_02062EC8"
+.Lpt1417: .asciz "sub_02062F64"
+.Lpt1418: .asciz "sub_02062F7C"
+.Lpt1419: .asciz "sub_0206326C"
+.Lpt1420: .asciz "sub_02063E18"
+.Lpt1421: .asciz "sub_02063EBC"
+.Lpt1422: .asciz "sub_020656AC"
+.Lpt1423: .asciz "sub_02069238"
+.Lpt1424: .asciz "sub_0206A218"
+.Lpt1425: .asciz "sub_0206DC6C"
+.Lpt1426: .asciz "NNS_FndFreeToExpHeap"
+.Lpt1427: .asciz "NNS_FndAllocFromExpHeapEx"
+.Lpt1428: .asciz "MI_CpuFill8"
+.Lpt1429: .asciz "MI_CpuCopy8"
+.Lpt1430: .asciz "MI_UncompressLZ8"
+.Lpt1431: .asciz "MapMatrix_Load"
 .section .data.proftab,"aw"
 .global P3DS_ProfNames
 P3DS_ProfNames:
@@ -2876,15 +2869,8 @@ P3DS_ProfNames:
  .word .Lpt1429
  .word .Lpt1430
  .word .Lpt1431
- .word .Lpt1432
- .word .Lpt1433
- .word .Lpt1434
- .word .Lpt1435
- .word .Lpt1436
- .word .Lpt1437
- .word .Lpt1438
 .global P3DS_ProfCount
-P3DS_ProfCount: .word 1439
+P3DS_ProfCount: .word 1432
 .text
 .global P3DS_ProfRet
 .type P3DS_ProfRet,%function
@@ -13657,40 +13643,6 @@ __wrap_MovementAction_TurnActionTowardsDir:
  pop {r0-r5,r12,lr}
  b __real_MovementAction_TurnActionTowardsDir
  .ltorg
-.global __wrap_NARC_AllocAndReadWholeMember
-.type __wrap_NARC_AllocAndReadWholeMember,%function
-__wrap_NARC_AllocAndReadWholeMember:
- ldr r12,=P3DS_ProfOn
- ldr r12,[r12]
- cmp r12,#0
- beq __real_NARC_AllocAndReadWholeMember
- push {r0-r5,r12,lr}
- vpush {d0-d7}
- ldr r0,=633
- mov r1,lr
- bl P3DS_ProfEnter
- str r0,[sp,#92]
- vpop {d0-d7}
- pop {r0-r5,r12,lr}
- b __real_NARC_AllocAndReadWholeMember
- .ltorg
-.global __wrap_NARC_AllocAndReadWholeMemberByIndexPair
-.type __wrap_NARC_AllocAndReadWholeMemberByIndexPair,%function
-__wrap_NARC_AllocAndReadWholeMemberByIndexPair:
- ldr r12,=P3DS_ProfOn
- ldr r12,[r12]
- cmp r12,#0
- beq __real_NARC_AllocAndReadWholeMemberByIndexPair
- push {r0-r5,r12,lr}
- vpush {d0-d7}
- ldr r0,=634
- mov r1,lr
- bl P3DS_ProfEnter
- str r0,[sp,#92]
- vpop {d0-d7}
- pop {r0-r5,r12,lr}
- b __real_NARC_AllocAndReadWholeMemberByIndexPair
- .ltorg
 .global __wrap_NARC_AllocAtEndAndReadFromMemberByIndexPair
 .type __wrap_NARC_AllocAtEndAndReadFromMemberByIndexPair,%function
 __wrap_NARC_AllocAtEndAndReadFromMemberByIndexPair:
@@ -13700,7 +13652,7 @@ __wrap_NARC_AllocAtEndAndReadFromMemberByIndexPair:
  beq __real_NARC_AllocAtEndAndReadFromMemberByIndexPair
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=635
+ ldr r0,=633
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -13717,7 +13669,7 @@ __wrap_NARC_AllocAtEndAndReadWholeMemberByIndexPair:
  beq __real_NARC_AllocAtEndAndReadWholeMemberByIndexPair
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=636
+ ldr r0,=634
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -13734,7 +13686,7 @@ __wrap_NARC_GetFileCount:
  beq __real_NARC_GetFileCount
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=637
+ ldr r0,=635
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -13751,7 +13703,7 @@ __wrap_NARC_GetMemberSize:
  beq __real_NARC_GetMemberSize
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=638
+ ldr r0,=636
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -13768,7 +13720,7 @@ __wrap_NARC_ReadFile:
  beq __real_NARC_ReadFile
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=639
+ ldr r0,=637
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -13785,47 +13737,13 @@ __wrap_NARC_ReadFromMember:
  beq __real_NARC_ReadFromMember
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=640
+ ldr r0,=638
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
  vpop {d0-d7}
  pop {r0-r5,r12,lr}
  b __real_NARC_ReadFromMember
- .ltorg
-.global __wrap_NARC_ReadWholeMember
-.type __wrap_NARC_ReadWholeMember,%function
-__wrap_NARC_ReadWholeMember:
- ldr r12,=P3DS_ProfOn
- ldr r12,[r12]
- cmp r12,#0
- beq __real_NARC_ReadWholeMember
- push {r0-r5,r12,lr}
- vpush {d0-d7}
- ldr r0,=641
- mov r1,lr
- bl P3DS_ProfEnter
- str r0,[sp,#92]
- vpop {d0-d7}
- pop {r0-r5,r12,lr}
- b __real_NARC_ReadWholeMember
- .ltorg
-.global __wrap_NARC_ReadWholeMemberByIndexPair
-.type __wrap_NARC_ReadWholeMemberByIndexPair,%function
-__wrap_NARC_ReadWholeMemberByIndexPair:
- ldr r12,=P3DS_ProfOn
- ldr r12,[r12]
- cmp r12,#0
- beq __real_NARC_ReadWholeMemberByIndexPair
- push {r0-r5,r12,lr}
- vpush {d0-d7}
- ldr r0,=642
- mov r1,lr
- bl P3DS_ProfEnter
- str r0,[sp,#92]
- vpop {d0-d7}
- pop {r0-r5,r12,lr}
- b __real_NARC_ReadWholeMemberByIndexPair
  .ltorg
 .global __wrap_NARC_Seek
 .type __wrap_NARC_Seek,%function
@@ -13836,30 +13754,13 @@ __wrap_NARC_Seek:
  beq __real_NARC_Seek
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=643
+ ldr r0,=639
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
  vpop {d0-d7}
  pop {r0-r5,r12,lr}
  b __real_NARC_Seek
- .ltorg
-.global __wrap_NARC_ctor
-.type __wrap_NARC_ctor,%function
-__wrap_NARC_ctor:
- ldr r12,=P3DS_ProfOn
- ldr r12,[r12]
- cmp r12,#0
- beq __real_NARC_ctor
- push {r0-r5,r12,lr}
- vpush {d0-d7}
- ldr r0,=644
- mov r1,lr
- bl P3DS_ProfEnter
- str r0,[sp,#92]
- vpop {d0-d7}
- pop {r0-r5,r12,lr}
- b __real_NARC_ctor
  .ltorg
 .global __wrap_NARC_dtor
 .type __wrap_NARC_dtor,%function
@@ -13870,7 +13771,7 @@ __wrap_NARC_dtor:
  beq __real_NARC_dtor
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=645
+ ldr r0,=640
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -13887,7 +13788,7 @@ __wrap_NNS_G2dGetImagePaletteLocation:
  beq __real_NNS_G2dGetImagePaletteLocation
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=646
+ ldr r0,=641
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -13904,7 +13805,7 @@ __wrap_NNS_G2dGetUnpackedPaletteData:
  beq __real_NNS_G2dGetUnpackedPaletteData
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=647
+ ldr r0,=642
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -13921,7 +13822,7 @@ __wrap_NNS_G2dGetUnpackedScreenData:
  beq __real_NNS_G2dGetUnpackedScreenData
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=648
+ ldr r0,=643
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -13938,7 +13839,7 @@ __wrap_NNS_G2dInitOamManagerModule:
  beq __real_NNS_G2dInitOamManagerModule
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=649
+ ldr r0,=644
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -13955,7 +13856,7 @@ __wrap_NNS_G3dAllocAnmObj:
  beq __real_NNS_G3dAllocAnmObj
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=650
+ ldr r0,=645
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -13972,7 +13873,7 @@ __wrap_NNS_G3dAnmObjInit:
  beq __real_NNS_G3dAnmObjInit
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=651
+ ldr r0,=646
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -13989,7 +13890,7 @@ __wrap_NNS_G3dDraw1Mat1Shp:
  beq __real_NNS_G3dDraw1Mat1Shp
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=652
+ ldr r0,=647
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -14006,7 +13907,7 @@ __wrap_NNS_G3dFreeAnmObj:
  beq __real_NNS_G3dFreeAnmObj
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=653
+ ldr r0,=648
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -14023,7 +13924,7 @@ __wrap_NNS_G3dGetAnmByIdx:
  beq __real_NNS_G3dGetAnmByIdx
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=654
+ ldr r0,=649
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -14040,7 +13941,7 @@ __wrap_NNS_G3dGetMdlSet:
  beq __real_NNS_G3dGetMdlSet
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=655
+ ldr r0,=650
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -14057,7 +13958,7 @@ __wrap_NNS_G3dGetTex:
  beq __real_NNS_G3dGetTex
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=656
+ ldr r0,=651
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -14074,7 +13975,7 @@ __wrap_NNS_G3dGlbFlushP:
  beq __real_NNS_G3dGlbFlushP
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=657
+ ldr r0,=652
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -14091,7 +13992,7 @@ __wrap_NNS_G3dGlbGetInvV:
  beq __real_NNS_G3dGlbGetInvV
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=658
+ ldr r0,=653
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -14108,7 +14009,7 @@ __wrap_NNS_G3dGlbLightColor:
  beq __real_NNS_G3dGlbLightColor
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=659
+ ldr r0,=654
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -14125,7 +14026,7 @@ __wrap_NNS_G3dGlbLightVector:
  beq __real_NNS_G3dGlbLightVector
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=660
+ ldr r0,=655
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -14142,7 +14043,7 @@ __wrap_NNS_G3dGlbMaterialColorDiffAmb:
  beq __real_NNS_G3dGlbMaterialColorDiffAmb
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=661
+ ldr r0,=656
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -14159,7 +14060,7 @@ __wrap_NNS_G3dGlbMaterialColorSpecEmi:
  beq __real_NNS_G3dGlbMaterialColorSpecEmi
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=662
+ ldr r0,=657
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -14176,7 +14077,7 @@ __wrap_NNS_G3dGlbPolygonAttr:
  beq __real_NNS_G3dGlbPolygonAttr
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=663
+ ldr r0,=658
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -14193,7 +14094,7 @@ __wrap_NNS_G3dGlbSetBaseScale:
  beq __real_NNS_G3dGlbSetBaseScale
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=664
+ ldr r0,=659
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -14210,7 +14111,7 @@ __wrap_NNS_G3dGlbSetBaseTrans:
  beq __real_NNS_G3dGlbSetBaseTrans
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=665
+ ldr r0,=660
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -14227,7 +14128,7 @@ __wrap_NNS_G3dMdlSetMdl1DotAll:
  beq __real_NNS_G3dMdlSetMdl1DotAll
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=666
+ ldr r0,=661
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -14244,7 +14145,7 @@ __wrap_NNS_G3dMdlSetMdlAlphaAll:
  beq __real_NNS_G3dMdlSetMdlAlphaAll
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=667
+ ldr r0,=662
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -14261,7 +14162,7 @@ __wrap_NNS_G3dMdlSetMdlAmbAll:
  beq __real_NNS_G3dMdlSetMdlAmbAll
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=668
+ ldr r0,=663
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -14278,7 +14179,7 @@ __wrap_NNS_G3dMdlSetMdlCullModeAll:
  beq __real_NNS_G3dMdlSetMdlCullModeAll
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=669
+ ldr r0,=664
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -14295,7 +14196,7 @@ __wrap_NNS_G3dMdlSetMdlDepthTestCondAll:
  beq __real_NNS_G3dMdlSetMdlDepthTestCondAll
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=670
+ ldr r0,=665
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -14312,7 +14213,7 @@ __wrap_NNS_G3dMdlSetMdlDiffAll:
  beq __real_NNS_G3dMdlSetMdlDiffAll
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=671
+ ldr r0,=666
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -14329,7 +14230,7 @@ __wrap_NNS_G3dMdlSetMdlEmiAll:
  beq __real_NNS_G3dMdlSetMdlEmiAll
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=672
+ ldr r0,=667
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -14346,7 +14247,7 @@ __wrap_NNS_G3dMdlSetMdlFarClipAll:
  beq __real_NNS_G3dMdlSetMdlFarClipAll
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=673
+ ldr r0,=668
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -14363,7 +14264,7 @@ __wrap_NNS_G3dMdlSetMdlFogEnableFlagAll:
  beq __real_NNS_G3dMdlSetMdlFogEnableFlagAll
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=674
+ ldr r0,=669
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -14380,7 +14281,7 @@ __wrap_NNS_G3dMdlSetMdlLightEnableFlagAll:
  beq __real_NNS_G3dMdlSetMdlLightEnableFlagAll
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=675
+ ldr r0,=670
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -14397,7 +14298,7 @@ __wrap_NNS_G3dMdlSetMdlPolygonIDAll:
  beq __real_NNS_G3dMdlSetMdlPolygonIDAll
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=676
+ ldr r0,=671
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -14414,7 +14315,7 @@ __wrap_NNS_G3dMdlSetMdlPolygonModeAll:
  beq __real_NNS_G3dMdlSetMdlPolygonModeAll
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=677
+ ldr r0,=672
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -14431,7 +14332,7 @@ __wrap_NNS_G3dMdlSetMdlSpecAll:
  beq __real_NNS_G3dMdlSetMdlSpecAll
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=678
+ ldr r0,=673
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -14448,7 +14349,7 @@ __wrap_NNS_G3dMdlSetMdlXLDepthUpdateAll:
  beq __real_NNS_G3dMdlSetMdlXLDepthUpdateAll
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=679
+ ldr r0,=674
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -14465,7 +14366,7 @@ __wrap_NNS_G3dRenderObjAddAnmObj:
  beq __real_NNS_G3dRenderObjAddAnmObj
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=680
+ ldr r0,=675
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -14482,7 +14383,7 @@ __wrap_NNS_G3dRenderObjInit:
  beq __real_NNS_G3dRenderObjInit
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=681
+ ldr r0,=676
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -14499,7 +14400,7 @@ __wrap_NNS_G3dRenderObjRemoveAnmObj:
  beq __real_NNS_G3dRenderObjRemoveAnmObj
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=682
+ ldr r0,=677
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -14516,7 +14417,7 @@ __wrap_NNS_GfdResetLnkPlttVramState:
  beq __real_NNS_GfdResetLnkPlttVramState
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=683
+ ldr r0,=678
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -14533,7 +14434,7 @@ __wrap_NNS_GfdResetLnkTexVramState:
  beq __real_NNS_GfdResetLnkTexVramState
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=684
+ ldr r0,=679
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -14550,7 +14451,7 @@ __wrap_NNSi_G3dModifyMatFlag:
  beq __real_NNSi_G3dModifyMatFlag
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=685
+ ldr r0,=680
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -14567,7 +14468,7 @@ __wrap_NNSi_G3dModifyPolygonAttrMask:
  beq __real_NNSi_G3dModifyPolygonAttrMask
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=686
+ ldr r0,=681
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -14584,7 +14485,7 @@ __wrap_Options_Frame:
  beq __real_Options_Frame
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=687
+ ldr r0,=682
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -14601,7 +14502,7 @@ __wrap_Options_TextFrameDelay:
  beq __real_Options_TextFrameDelay
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=688
+ ldr r0,=683
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -14618,7 +14519,7 @@ __wrap_Overlay_LoadByID:
  beq __real_Overlay_LoadByID
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=689
+ ldr r0,=684
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -14635,7 +14536,7 @@ __wrap_Overlay_UnloadByID:
  beq __real_Overlay_UnloadByID
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=690
+ ldr r0,=685
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -14652,7 +14553,7 @@ __wrap_OverworldAnimManagerList_FinishAndFree:
  beq __real_OverworldAnimManagerList_FinishAndFree
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=691
+ ldr r0,=686
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -14669,7 +14570,7 @@ __wrap_OverworldAnimManagerList_InitManager:
  beq __real_OverworldAnimManagerList_InitManager
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=692
+ ldr r0,=687
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -14686,7 +14587,7 @@ __wrap_OverworldAnimManagerList_New:
  beq __real_OverworldAnimManagerList_New
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=693
+ ldr r0,=688
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -14703,7 +14604,7 @@ __wrap_OverworldAnimManagerList_Render:
  beq __real_OverworldAnimManagerList_Render
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=694
+ ldr r0,=689
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -14720,7 +14621,7 @@ __wrap_OverworldAnimManager_CallTickFunc:
  beq __real_OverworldAnimManager_CallTickFunc
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=695
+ ldr r0,=690
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -14737,7 +14638,7 @@ __wrap_OverworldAnimManager_Finish:
  beq __real_OverworldAnimManager_Finish
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=696
+ ldr r0,=691
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -14754,7 +14655,7 @@ __wrap_OverworldAnimManager_GetFuncsContext:
  beq __real_OverworldAnimManager_GetFuncsContext
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=697
+ ldr r0,=692
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -14771,7 +14672,7 @@ __wrap_OverworldAnimManager_GetPosition:
  beq __real_OverworldAnimManager_GetPosition
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=698
+ ldr r0,=693
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -14788,7 +14689,7 @@ __wrap_OverworldAnimManager_GetUserData:
  beq __real_OverworldAnimManager_GetUserData
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=699
+ ldr r0,=694
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -14805,7 +14706,7 @@ __wrap_OverworldAnimManager_GetUserInt:
  beq __real_OverworldAnimManager_GetUserInt
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=700
+ ldr r0,=695
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -14822,7 +14723,7 @@ __wrap_OverworldAnimManager_SetPosition:
  beq __real_OverworldAnimManager_SetPosition
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=701
+ ldr r0,=696
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -14839,7 +14740,7 @@ __wrap_OverworldMapHistory_Push:
  beq __real_OverworldMapHistory_Push
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=702
+ ldr r0,=697
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -14856,7 +14757,7 @@ __wrap_ParticleSystem_CreateEmitter:
  beq __real_ParticleSystem_CreateEmitter
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=703
+ ldr r0,=698
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -14873,7 +14774,7 @@ __wrap_ParticleSystem_DrawAll:
  beq __real_ParticleSystem_DrawAll
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=704
+ ldr r0,=699
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -14890,7 +14791,7 @@ __wrap_ParticleSystem_Free:
  beq __real_ParticleSystem_Free
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=705
+ ldr r0,=700
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -14907,7 +14808,7 @@ __wrap_ParticleSystem_FreeAll:
  beq __real_ParticleSystem_FreeAll
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=706
+ ldr r0,=701
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -14924,7 +14825,7 @@ __wrap_ParticleSystem_GetActiveEmitterCount:
  beq __real_ParticleSystem_GetActiveEmitterCount
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=707
+ ldr r0,=702
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -14941,7 +14842,7 @@ __wrap_ParticleSystem_GetCamera:
  beq __real_ParticleSystem_GetCamera
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=708
+ ldr r0,=703
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -14958,7 +14859,7 @@ __wrap_ParticleSystem_New:
  beq __real_ParticleSystem_New
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=709
+ ldr r0,=704
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -14975,7 +14876,7 @@ __wrap_ParticleSystem_SetCameraProjection:
  beq __real_ParticleSystem_SetCameraProjection
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=710
+ ldr r0,=705
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -14992,7 +14893,7 @@ __wrap_ParticleSystem_SetResource:
  beq __real_ParticleSystem_SetResource
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=711
+ ldr r0,=706
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -15009,7 +14910,7 @@ __wrap_ParticleSystem_UpdateAll:
  beq __real_ParticleSystem_UpdateAll
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=712
+ ldr r0,=707
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -15026,7 +14927,7 @@ __wrap_ParticleSystem_ZeroAll:
  beq __real_ParticleSystem_ZeroAll
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=713
+ ldr r0,=708
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -15043,7 +14944,7 @@ __wrap_Party_AddPokemon:
  beq __real_Party_AddPokemon
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=714
+ ldr r0,=709
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -15060,7 +14961,7 @@ __wrap_Party_FindFirstEligibleBattler:
  beq __real_Party_FindFirstEligibleBattler
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=715
+ ldr r0,=710
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -15077,7 +14978,7 @@ __wrap_Party_GetCurrentCount:
  beq __real_Party_GetCurrentCount
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=716
+ ldr r0,=711
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -15094,7 +14995,7 @@ __wrap_Party_GetPokemonBySlotIndex:
  beq __real_Party_GetPokemonBySlotIndex
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=717
+ ldr r0,=712
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -15111,7 +15012,7 @@ __wrap_Party_HasMonWithMove:
  beq __real_Party_HasMonWithMove
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=718
+ ldr r0,=713
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -15128,7 +15029,7 @@ __wrap_Party_HasSpecies:
  beq __real_Party_HasSpecies
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=719
+ ldr r0,=714
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -15145,7 +15046,7 @@ __wrap_Party_HasTwoAliveMons:
  beq __real_Party_HasTwoAliveMons
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=720
+ ldr r0,=715
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -15162,7 +15063,7 @@ __wrap_Party_RemovePokemonBySlotIndex:
  beq __real_Party_RemovePokemonBySlotIndex
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=721
+ ldr r0,=716
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -15179,7 +15080,7 @@ __wrap_Party_ResetMonMoveSlot:
  beq __real_Party_ResetMonMoveSlot
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=722
+ ldr r0,=717
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -15196,7 +15097,7 @@ __wrap_PersistedMapFeatures_GetBuffer:
  beq __real_PersistedMapFeatures_GetBuffer
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=723
+ ldr r0,=718
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -15213,7 +15114,7 @@ __wrap_PersistedMapFeatures_GetID:
  beq __real_PersistedMapFeatures_GetID
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=724
+ ldr r0,=719
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -15230,7 +15131,7 @@ __wrap_PersistedMapFeatures_IsCurrentDynamicMap:
  beq __real_PersistedMapFeatures_IsCurrentDynamicMap
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=725
+ ldr r0,=720
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -15247,7 +15148,7 @@ __wrap_PlayTime_GetHours:
  beq __real_PlayTime_GetHours
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=726
+ ldr r0,=721
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -15264,7 +15165,7 @@ __wrap_PlayTime_GetMinutes:
  beq __real_PlayTime_GetMinutes
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=727
+ ldr r0,=722
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -15281,7 +15182,7 @@ __wrap_PlayerAvatar_CalcFaceDirection:
  beq __real_PlayerAvatar_CalcFaceDirection
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=728
+ ldr r0,=723
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -15298,7 +15199,7 @@ __wrap_PlayerAvatar_CanUseRockClimb:
  beq __real_PlayerAvatar_CanUseRockClimb
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=729
+ ldr r0,=724
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -15315,7 +15216,7 @@ __wrap_PlayerAvatar_CanUseSurf:
  beq __real_PlayerAvatar_CanUseSurf
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=730
+ ldr r0,=725
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -15332,7 +15233,7 @@ __wrap_PlayerAvatar_CheckCollision:
  beq __real_PlayerAvatar_CheckCollision
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=731
+ ldr r0,=726
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -15349,7 +15250,7 @@ __wrap_PlayerAvatar_CheckDistortionCollision:
  beq __real_PlayerAvatar_CheckDistortionCollision
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=732
+ ldr r0,=727
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -15366,7 +15267,7 @@ __wrap_PlayerAvatar_CheckEscapedFromDeepMud:
  beq __real_PlayerAvatar_CheckEscapedFromDeepMud
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=733
+ ldr r0,=728
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -15383,7 +15284,7 @@ __wrap_PlayerAvatar_CheckForceStopMovement:
  beq __real_PlayerAvatar_CheckForceStopMovement
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=734
+ ldr r0,=729
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -15400,7 +15301,7 @@ __wrap_PlayerAvatar_CheckForcedMovement:
  beq __real_PlayerAvatar_CheckForcedMovement
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=735
+ ldr r0,=730
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -15417,7 +15318,7 @@ __wrap_PlayerAvatar_CheckStartMove:
  beq __real_PlayerAvatar_CheckStartMove
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=736
+ ldr r0,=731
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -15434,7 +15335,7 @@ __wrap_PlayerAvatar_ClearMoveState:
  beq __real_PlayerAvatar_ClearMoveState
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=737
+ ldr r0,=732
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -15451,7 +15352,7 @@ __wrap_PlayerAvatar_ClearSpeed:
  beq __real_PlayerAvatar_ClearSpeed
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=738
+ ldr r0,=733
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -15468,7 +15369,7 @@ __wrap_PlayerAvatar_DistortionGravityChanged:
  beq __real_PlayerAvatar_DistortionGravityChanged
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=739
+ ldr r0,=734
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -15485,7 +15386,7 @@ __wrap_PlayerAvatar_DistortionStateOnFloor:
  beq __real_PlayerAvatar_DistortionStateOnFloor
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=740
+ ldr r0,=735
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -15502,7 +15403,7 @@ __wrap_PlayerAvatar_ForceStopMovement:
  beq __real_PlayerAvatar_ForceStopMovement
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=741
+ ldr r0,=736
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -15519,7 +15420,7 @@ __wrap_PlayerAvatar_GetDistortionCurrTileBehaviour:
  beq __real_PlayerAvatar_GetDistortionCurrTileBehaviour
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=742
+ ldr r0,=737
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -15536,7 +15437,7 @@ __wrap_PlayerAvatar_GetDistortionDir:
  beq __real_PlayerAvatar_GetDistortionDir
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=743
+ ldr r0,=738
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -15553,7 +15454,7 @@ __wrap_PlayerAvatar_GetDistortionFacingTileBehaviour:
  beq __real_PlayerAvatar_GetDistortionFacingTileBehaviour
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=744
+ ldr r0,=739
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -15570,7 +15471,7 @@ __wrap_PlayerAvatar_GetFacingDir:
  beq __real_PlayerAvatar_GetFacingDir
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=745
+ ldr r0,=740
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -15587,7 +15488,7 @@ __wrap_PlayerAvatar_GetFacingDistortionWorldPos:
  beq __real_PlayerAvatar_GetFacingDistortionWorldPos
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=746
+ ldr r0,=741
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -15604,7 +15505,7 @@ __wrap_PlayerAvatar_GetGender:
  beq __real_PlayerAvatar_GetGender
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=747
+ ldr r0,=742
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -15621,7 +15522,7 @@ __wrap_PlayerAvatar_GetMapObject:
  beq __real_PlayerAvatar_GetMapObject
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=748
+ ldr r0,=743
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -15638,7 +15539,7 @@ __wrap_PlayerAvatar_GetMoveState:
  beq __real_PlayerAvatar_GetMoveState
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=749
+ ldr r0,=744
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -15655,7 +15556,7 @@ __wrap_PlayerAvatar_GetMoveStateFromPlayerAvatarState:
  beq __real_PlayerAvatar_GetMoveStateFromPlayerAvatarState
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=750
+ ldr r0,=745
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -15672,7 +15573,7 @@ __wrap_PlayerAvatar_GetMovingDir:
  beq __real_PlayerAvatar_GetMovingDir
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=751
+ ldr r0,=746
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -15689,7 +15590,7 @@ __wrap_PlayerAvatar_GetPlayerMoveState:
  beq __real_PlayerAvatar_GetPlayerMoveState
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=752
+ ldr r0,=747
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -15706,7 +15607,7 @@ __wrap_PlayerAvatar_GetPlayerState:
  beq __real_PlayerAvatar_GetPlayerState
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=753
+ ldr r0,=748
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -15723,7 +15624,7 @@ __wrap_PlayerAvatar_GetPos:
  beq __real_PlayerAvatar_GetPos
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=754
+ ldr r0,=749
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -15740,7 +15641,7 @@ __wrap_PlayerAvatar_GetRequestStateFlag:
  beq __real_PlayerAvatar_GetRequestStateFlag
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=755
+ ldr r0,=750
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -15757,7 +15658,7 @@ __wrap_PlayerAvatar_GetSpeed:
  beq __real_PlayerAvatar_GetSpeed
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=756
+ ldr r0,=751
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -15774,7 +15675,7 @@ __wrap_PlayerAvatar_GetStepDistortionWorldPos:
  beq __real_PlayerAvatar_GetStepDistortionWorldPos
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=757
+ ldr r0,=752
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -15791,7 +15692,7 @@ __wrap_PlayerAvatar_GetSurfMountAnimManager:
  beq __real_PlayerAvatar_GetSurfMountAnimManager
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=758
+ ldr r0,=753
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -15808,7 +15709,7 @@ __wrap_PlayerAvatar_GetTileBehaviorFromDir:
  beq __real_PlayerAvatar_GetTileBehaviorFromDir
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=759
+ ldr r0,=754
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -15825,7 +15726,7 @@ __wrap_PlayerAvatar_GetXPos:
  beq __real_PlayerAvatar_GetXPos
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=760
+ ldr r0,=755
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -15842,7 +15743,7 @@ __wrap_PlayerAvatar_GetZPos:
  beq __real_PlayerAvatar_GetZPos
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=761
+ ldr r0,=756
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -15859,7 +15760,7 @@ __wrap_PlayerAvatar_InitMapFeatures:
  beq __real_PlayerAvatar_InitMapFeatures
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=762
+ ldr r0,=757
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -15876,7 +15777,7 @@ __wrap_PlayerAvatar_IsAnimationSetOrWalkOnSpotSlow:
  beq __real_PlayerAvatar_IsAnimationSetOrWalkOnSpotSlow
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=763
+ ldr r0,=758
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -15893,7 +15794,7 @@ __wrap_PlayerAvatar_IsMapObjectAnimationSet:
  beq __real_PlayerAvatar_IsMapObjectAnimationSet
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=764
+ ldr r0,=759
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -15910,7 +15811,7 @@ __wrap_PlayerAvatar_MapDistortionState:
  beq __real_PlayerAvatar_MapDistortionState
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=765
+ ldr r0,=760
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -15927,7 +15828,7 @@ __wrap_PlayerAvatar_RequestChangeState:
  beq __real_PlayerAvatar_RequestChangeState
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=766
+ ldr r0,=761
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -15944,7 +15845,7 @@ __wrap_PlayerAvatar_SetEscapedFromDeepMud:
  beq __real_PlayerAvatar_SetEscapedFromDeepMud
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=767
+ ldr r0,=762
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -15961,7 +15862,7 @@ __wrap_PlayerAvatar_SetIgnoreTileBehavior:
  beq __real_PlayerAvatar_SetIgnoreTileBehavior
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=768
+ ldr r0,=763
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -15978,7 +15879,7 @@ __wrap_PlayerAvatar_SetMapObjMovement:
  beq __real_PlayerAvatar_SetMapObjMovement
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=769
+ ldr r0,=764
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -15995,7 +15896,7 @@ __wrap_PlayerAvatar_SetPlayerState:
  beq __real_PlayerAvatar_SetPlayerState
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=770
+ ldr r0,=765
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -16012,7 +15913,7 @@ __wrap_PlayerAvatar_SetRequestStateFlag:
  beq __real_PlayerAvatar_SetRequestStateFlag
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=771
+ ldr r0,=766
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -16029,7 +15930,7 @@ __wrap_PlayerAvatar_SetSurfMountAnimManager:
  beq __real_PlayerAvatar_SetSurfMountAnimManager
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=772
+ ldr r0,=767
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -16046,7 +15947,7 @@ __wrap_PlayerAvatar_SetTransitionState:
  beq __real_PlayerAvatar_SetTransitionState
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=773
+ ldr r0,=768
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -16063,7 +15964,7 @@ __wrap_PlayerAvatar_TryFace:
  beq __real_PlayerAvatar_TryFace
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=774
+ ldr r0,=769
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -16080,7 +15981,7 @@ __wrap_PlayerAvatar_TurnOnRequestStateBit:
  beq __real_PlayerAvatar_TurnOnRequestStateBit
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=775
+ ldr r0,=770
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -16097,7 +15998,7 @@ __wrap_Player_ConvertStateToTransition:
  beq __real_Player_ConvertStateToTransition
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=776
+ ldr r0,=771
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -16114,7 +16015,7 @@ __wrap_Player_GetSpriteFromStateAndGender:
  beq __real_Player_GetSpriteFromStateAndGender
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=777
+ ldr r0,=772
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -16131,7 +16032,7 @@ __wrap_PlttTransfer_Clear:
  beq __real_PlttTransfer_Clear
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=778
+ ldr r0,=773
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -16148,7 +16049,7 @@ __wrap_PlttTransfer_Free:
  beq __real_PlttTransfer_Free
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=779
+ ldr r0,=774
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -16165,7 +16066,7 @@ __wrap_PlttTransfer_Init:
  beq __real_PlttTransfer_Init
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=780
+ ldr r0,=775
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -16182,7 +16083,7 @@ __wrap_PokeRadar_ClearIfAllOutOfView:
  beq __real_PokeRadar_ClearIfAllOutOfView
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=781
+ ldr r0,=776
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -16199,7 +16100,7 @@ __wrap_Pokedex_Capture:
  beq __real_Pokedex_Capture
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=782
+ ldr r0,=777
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -16216,7 +16117,7 @@ __wrap_Pokedex_CountSeen:
  beq __real_Pokedex_CountSeen
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=783
+ ldr r0,=778
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -16233,7 +16134,7 @@ __wrap_Pokedex_HasSeenSpecies:
  beq __real_Pokedex_HasSeenSpecies
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=784
+ ldr r0,=779
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -16250,7 +16151,7 @@ __wrap_Pokedex_HeightWeightData:
  beq __real_Pokedex_HeightWeightData
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=785
+ ldr r0,=780
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -16267,7 +16168,7 @@ __wrap_Pokedex_HeightWeightData_Free:
  beq __real_Pokedex_HeightWeightData_Free
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=786
+ ldr r0,=781
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -16284,7 +16185,7 @@ __wrap_Pokedex_HeightWeightData_Height:
  beq __real_Pokedex_HeightWeightData_Height
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=787
+ ldr r0,=782
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -16301,7 +16202,7 @@ __wrap_Pokedex_HeightWeightData_Load:
  beq __real_Pokedex_HeightWeightData_Load
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=788
+ ldr r0,=783
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -16318,7 +16219,7 @@ __wrap_Pokedex_HeightWeightData_Release:
  beq __real_Pokedex_HeightWeightData_Release
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=789
+ ldr r0,=784
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -16335,7 +16236,7 @@ __wrap_Pokedex_IsObtained:
  beq __real_Pokedex_IsObtained
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=790
+ ldr r0,=785
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -16352,7 +16253,7 @@ __wrap_Pokemon_AddMove:
  beq __real_Pokemon_AddMove
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=791
+ ldr r0,=786
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -16369,7 +16270,7 @@ __wrap_Pokemon_CalcLevelAndStats:
  beq __real_Pokemon_CalcLevelAndStats
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=792
+ ldr r0,=787
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -16386,7 +16287,7 @@ __wrap_Pokemon_Copy:
  beq __real_Pokemon_Copy
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=793
+ ldr r0,=788
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -16403,7 +16304,7 @@ __wrap_Pokemon_DoPoisonDamage:
  beq __real_Pokemon_DoPoisonDamage
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=794
+ ldr r0,=789
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -16420,7 +16321,7 @@ __wrap_Pokemon_FromBoxPokemon:
  beq __real_Pokemon_FromBoxPokemon
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=795
+ ldr r0,=790
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -16437,7 +16338,7 @@ __wrap_Pokemon_GetBaseSpeciesFromPersonalData:
  beq __real_Pokemon_GetBaseSpeciesFromPersonalData
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=796
+ ldr r0,=791
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -16454,7 +16355,7 @@ __wrap_Pokemon_GetBoxPokemon:
  beq __real_Pokemon_GetBoxPokemon
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=797
+ ldr r0,=792
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -16471,7 +16372,7 @@ __wrap_Pokemon_GetGenderOf:
  beq __real_Pokemon_GetGenderOf
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=798
+ ldr r0,=793
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -16488,7 +16389,7 @@ __wrap_Pokemon_GetNatureOf:
  beq __real_Pokemon_GetNatureOf
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=799
+ ldr r0,=794
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -16505,7 +16406,7 @@ __wrap_Pokemon_GetValue:
  beq __real_Pokemon_GetValue
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=800
+ ldr r0,=795
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -16522,7 +16423,7 @@ __wrap_Pokemon_InitWith:
  beq __real_Pokemon_InitWith
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=801
+ ldr r0,=796
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -16539,7 +16440,7 @@ __wrap_Pokemon_IsPersonalityShiny:
  beq __real_Pokemon_IsPersonalityShiny
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=802
+ ldr r0,=797
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -16556,7 +16457,7 @@ __wrap_Pokemon_LevelUpMove:
  beq __real_Pokemon_LevelUpMove
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=803
+ ldr r0,=798
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -16573,7 +16474,7 @@ __wrap_Pokemon_LoadLevelUpMoveIdsOf:
  beq __real_Pokemon_LoadLevelUpMoveIdsOf
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=804
+ ldr r0,=799
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -16590,7 +16491,7 @@ __wrap_Pokemon_New:
  beq __real_Pokemon_New
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=805
+ ldr r0,=800
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -16607,7 +16508,7 @@ __wrap_Pokemon_ReplaceMove:
  beq __real_Pokemon_ReplaceMove
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=806
+ ldr r0,=801
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -16624,7 +16525,7 @@ __wrap_Pokemon_SetGiratinaFormByHeldItem:
  beq __real_Pokemon_SetGiratinaFormByHeldItem
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=807
+ ldr r0,=802
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -16641,7 +16542,7 @@ __wrap_Pokemon_SetRotomForm:
  beq __real_Pokemon_SetRotomForm
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=808
+ ldr r0,=803
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -16658,7 +16559,7 @@ __wrap_Pokemon_SetShayminForm:
  beq __real_Pokemon_SetShayminForm
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=809
+ ldr r0,=804
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -16675,7 +16576,7 @@ __wrap_Pokemon_SetValue:
  beq __real_Pokemon_SetValue
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=810
+ ldr r0,=805
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -16692,7 +16593,7 @@ __wrap_Pokemon_ShouldLevelUp:
  beq __real_Pokemon_ShouldLevelUp
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=811
+ ldr r0,=806
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -16709,7 +16610,7 @@ __wrap_Pokemon_UpdateFriendship:
  beq __real_Pokemon_UpdateFriendship
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=812
+ ldr r0,=807
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -16726,7 +16627,7 @@ __wrap_PoketchSystem_Create:
  beq __real_PoketchSystem_Create
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=813
+ ldr r0,=808
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -16743,7 +16644,7 @@ __wrap_PoketchSystem_IsSystemShutdown:
  beq __real_PoketchSystem_IsSystemShutdown
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=814
+ ldr r0,=809
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -16760,7 +16661,7 @@ __wrap_PoketchSystem_SendEvent:
  beq __real_PoketchSystem_SendEvent
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=815
+ ldr r0,=810
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -16777,7 +16678,7 @@ __wrap_PoketchSystem_StartShutdown:
  beq __real_PoketchSystem_StartShutdown
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=816
+ ldr r0,=811
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -16794,7 +16695,7 @@ __wrap_PoketchUnavailableScreen_Exit:
  beq __real_PoketchUnavailableScreen_Exit
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=817
+ ldr r0,=812
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -16811,7 +16712,7 @@ __wrap_PoketchUnavailableScreen_Init:
  beq __real_PoketchUnavailableScreen_Init
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=818
+ ldr r0,=813
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -16828,7 +16729,7 @@ __wrap_PoketchUnavailableScreen_IsDone:
  beq __real_PoketchUnavailableScreen_IsDone
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=819
+ ldr r0,=814
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -16845,7 +16746,7 @@ __wrap_Poketch_Enable:
  beq __real_Poketch_Enable
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=820
+ ldr r0,=815
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -16862,7 +16763,7 @@ __wrap_Poketch_IsEnabled:
  beq __real_Poketch_IsEnabled
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=821
+ ldr r0,=816
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -16879,7 +16780,7 @@ __wrap_QuadraticInterpolationTaskFX32_Init:
  beq __real_QuadraticInterpolationTaskFX32_Init
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=822
+ ldr r0,=817
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -16896,7 +16797,7 @@ __wrap_QuadraticInterpolationTaskFX32_Update:
  beq __real_QuadraticInterpolationTaskFX32_Update
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=823
+ ldr r0,=818
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -16913,7 +16814,7 @@ __wrap_RadarChain_Clear:
  beq __real_RadarChain_Clear
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=824
+ ldr r0,=819
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -16930,7 +16831,7 @@ __wrap_RadarChargeStep:
  beq __real_RadarChargeStep
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=825
+ ldr r0,=820
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -16947,7 +16848,7 @@ __wrap_ReadFileToHeap:
  beq __real_ReadFileToHeap
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=826
+ ldr r0,=821
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -16964,7 +16865,7 @@ __wrap_RenderOam_Free:
  beq __real_RenderOam_Free
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=827
+ ldr r0,=822
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -16981,7 +16882,7 @@ __wrap_RenderOam_GetScreenOam:
  beq __real_RenderOam_GetScreenOam
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=828
+ ldr r0,=823
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -16998,7 +16899,7 @@ __wrap_RenderOam_Init:
  beq __real_RenderOam_Init
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=829
+ ldr r0,=824
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -17015,7 +16916,7 @@ __wrap_RenderOam_InitSurface:
  beq __real_RenderOam_InitSurface
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=830
+ ldr r0,=825
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -17032,7 +16933,7 @@ __wrap_RenderOam_Transfer:
  beq __real_RenderOam_Transfer
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=831
+ ldr r0,=826
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -17049,7 +16950,7 @@ __wrap_Repel_UpdateSteps:
  beq __real_Repel_UpdateSteps
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=832
+ ldr r0,=827
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -17066,7 +16967,7 @@ __wrap_ResetVisibleHardwareWindows:
  beq __real_ResetVisibleHardwareWindows
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=833
+ ldr r0,=828
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -17083,7 +16984,7 @@ __wrap_ResourceHeap_Free:
  beq __real_ResourceHeap_Free
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=834
+ ldr r0,=829
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -17100,7 +17001,7 @@ __wrap_ResourceHeap_FreeItem:
  beq __real_ResourceHeap_FreeItem
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=835
+ ldr r0,=830
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -17117,7 +17018,7 @@ __wrap_ResourceHeap_GetItemData:
  beq __real_ResourceHeap_GetItemData
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=836
+ ldr r0,=831
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -17134,7 +17035,7 @@ __wrap_ResourceHeap_HasItem:
  beq __real_ResourceHeap_HasItem
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=837
+ ldr r0,=832
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -17151,7 +17052,7 @@ __wrap_ResourceHeap_LoadMemberFromNARC:
  beq __real_ResourceHeap_LoadMemberFromNARC
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=838
+ ldr r0,=833
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -17168,7 +17069,7 @@ __wrap_ResourceHeap_New:
  beq __real_ResourceHeap_New
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=839
+ ldr r0,=834
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -17185,7 +17086,7 @@ __wrap_SaveData_GetBag:
  beq __real_SaveData_GetBag
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=840
+ ldr r0,=835
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -17202,7 +17103,7 @@ __wrap_SaveData_GetBattleFrontier:
  beq __real_SaveData_GetBattleFrontier
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=841
+ ldr r0,=836
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -17219,7 +17120,7 @@ __wrap_SaveData_GetChatotCry:
  beq __real_SaveData_GetChatotCry
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=842
+ ldr r0,=837
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -17236,7 +17137,7 @@ __wrap_SaveData_GetCoins:
  beq __real_SaveData_GetCoins
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=843
+ ldr r0,=838
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -17253,7 +17154,7 @@ __wrap_SaveData_GetDaycare:
  beq __real_SaveData_GetDaycare
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=844
+ ldr r0,=839
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -17270,7 +17171,7 @@ __wrap_SaveData_GetFieldOverworldState:
  beq __real_SaveData_GetFieldOverworldState
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=845
+ ldr r0,=840
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -17287,7 +17188,7 @@ __wrap_SaveData_GetGameRecords:
  beq __real_SaveData_GetGameRecords
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=846
+ ldr r0,=841
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -17304,7 +17205,7 @@ __wrap_SaveData_GetOptions:
  beq __real_SaveData_GetOptions
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=847
+ ldr r0,=842
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -17321,7 +17222,7 @@ __wrap_SaveData_GetParty:
  beq __real_SaveData_GetParty
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=848
+ ldr r0,=843
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -17338,7 +17239,7 @@ __wrap_SaveData_GetPlayTime:
  beq __real_SaveData_GetPlayTime
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=849
+ ldr r0,=844
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -17355,7 +17256,7 @@ __wrap_SaveData_GetPokedex:
  beq __real_SaveData_GetPokedex
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=850
+ ldr r0,=845
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -17372,7 +17273,7 @@ __wrap_SaveData_GetPoketch:
  beq __real_SaveData_GetPoketch
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=851
+ ldr r0,=846
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -17389,7 +17290,7 @@ __wrap_SaveData_GetSpecialEncounters:
  beq __real_SaveData_GetSpecialEncounters
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=852
+ ldr r0,=847
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -17406,7 +17307,7 @@ __wrap_SaveData_GetTrainerInfo:
  beq __real_SaveData_GetTrainerInfo
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=853
+ ldr r0,=848
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -17423,7 +17324,7 @@ __wrap_SaveData_GetVarsFlags:
  beq __real_SaveData_GetVarsFlags
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=854
+ ldr r0,=849
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -17440,7 +17341,7 @@ __wrap_SaveData_GetWiFiList:
  beq __real_SaveData_GetWiFiList
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=855
+ ldr r0,=850
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -17457,7 +17358,7 @@ __wrap_SaveData_GetWifiBattleTowerRecord:
  beq __real_SaveData_GetWifiBattleTowerRecord
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=856
+ ldr r0,=851
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -17474,7 +17375,7 @@ __wrap_SaveData_MiscSaveBlock:
  beq __real_SaveData_MiscSaveBlock
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=857
+ ldr r0,=852
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -17491,7 +17392,7 @@ __wrap_SaveData_Save:
  beq __real_SaveData_Save
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=858
+ ldr r0,=853
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -17508,7 +17409,7 @@ __wrap_SaveData_WiFiHistory:
  beq __real_SaveData_WiFiHistory
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=859
+ ldr r0,=854
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -17525,7 +17426,7 @@ __wrap_ScreenScrollManager_Delete:
  beq __real_ScreenScrollManager_Delete
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=860
+ ldr r0,=855
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -17542,7 +17443,7 @@ __wrap_ScreenScrollManager_GetWriteBuffer:
  beq __real_ScreenScrollManager_GetWriteBuffer
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=861
+ ldr r0,=856
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -17559,7 +17460,7 @@ __wrap_ScreenScrollManager_New:
  beq __real_ScreenScrollManager_New
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=862
+ ldr r0,=857
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -17576,7 +17477,7 @@ __wrap_ScreenScrollManager_RestartDMA:
  beq __real_ScreenScrollManager_RestartDMA
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=863
+ ldr r0,=858
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -17593,7 +17494,7 @@ __wrap_ScreenScrollManager_ScrollX:
  beq __real_ScreenScrollManager_ScrollX
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=864
+ ldr r0,=859
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -17610,7 +17511,7 @@ __wrap_ScreenScrollManager_Stop:
  beq __real_ScreenScrollManager_Stop
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=865
+ ldr r0,=860
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -17627,7 +17528,7 @@ __wrap_ScreenScrollManager_SwapBuffers:
  beq __real_ScreenScrollManager_SwapBuffers
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=866
+ ldr r0,=861
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -17644,7 +17545,7 @@ __wrap_ScreenSliceEffect_Delete:
  beq __real_ScreenSliceEffect_Delete
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=867
+ ldr r0,=862
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -17661,7 +17562,7 @@ __wrap_ScreenSliceEffect_Modify:
  beq __real_ScreenSliceEffect_Modify
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=868
+ ldr r0,=863
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -17678,7 +17579,7 @@ __wrap_ScreenSliceEffect_New:
  beq __real_ScreenSliceEffect_New
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=869
+ ldr r0,=864
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -17695,7 +17596,7 @@ __wrap_ScreenSplitEffect_Delete:
  beq __real_ScreenSplitEffect_Delete
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=870
+ ldr r0,=865
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -17712,7 +17613,7 @@ __wrap_ScreenSplitEffect_New:
  beq __real_ScreenSplitEffect_New
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=871
+ ldr r0,=866
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -17729,7 +17630,7 @@ __wrap_ScriptContext_Pause:
  beq __real_ScriptContext_Pause
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=872
+ ldr r0,=867
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -17746,7 +17647,7 @@ __wrap_ScriptContext_ReadHalfWord:
  beq __real_ScriptContext_ReadHalfWord
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=873
+ ldr r0,=868
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -17763,7 +17664,7 @@ __wrap_ScriptManager_Set:
  beq __real_ScriptManager_Set
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=874
+ ldr r0,=869
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -17780,7 +17681,7 @@ __wrap_ScriptManager_Start:
  beq __real_ScriptManager_Start
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=875
+ ldr r0,=870
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -17797,7 +17698,7 @@ __wrap_Script_GetTrainerID:
  beq __real_Script_GetTrainerID
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=876
+ ldr r0,=871
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -17814,7 +17715,7 @@ __wrap_Script_IsTrainerDefeated:
  beq __real_Script_IsTrainerDefeated
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=877
+ ldr r0,=872
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -17831,7 +17732,7 @@ __wrap_Script_IsTrainerDoubleBattle:
  beq __real_Script_IsTrainerDoubleBattle
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=878
+ ldr r0,=873
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -17848,7 +17749,7 @@ __wrap_SecretBase_GetGoodIDAtIndex:
  beq __real_SecretBase_GetGoodIDAtIndex
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=879
+ ldr r0,=874
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -17865,7 +17766,7 @@ __wrap_SecretBase_GetGoodXCoordAtIndex:
  beq __real_SecretBase_GetGoodXCoordAtIndex
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=880
+ ldr r0,=875
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -17882,7 +17783,7 @@ __wrap_SecretBase_GetGoodZCoordAtIndex:
  beq __real_SecretBase_GetGoodZCoordAtIndex
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=881
+ ldr r0,=876
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -17899,7 +17800,7 @@ __wrap_SecretBase_LoadProps:
  beq __real_SecretBase_LoadProps
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=882
+ ldr r0,=877
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -17916,7 +17817,7 @@ __wrap_SetAllGraphicsModes:
  beq __real_SetAllGraphicsModes
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=883
+ ldr r0,=878
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -17933,7 +17834,7 @@ __wrap_SetColorBrightness:
  beq __real_SetColorBrightness
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=884
+ ldr r0,=879
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -17950,7 +17851,7 @@ __wrap_SetHBlankCallback:
  beq __real_SetHBlankCallback
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=885
+ ldr r0,=880
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -17967,7 +17868,7 @@ __wrap_SetScreenColorBrightness:
  beq __real_SetScreenColorBrightness
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=886
+ ldr r0,=881
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -17984,7 +17885,7 @@ __wrap_SetVBlankCallback:
  beq __real_SetVBlankCallback
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=887
+ ldr r0,=882
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -18001,7 +17902,7 @@ __wrap_Signpost_DoCurrentCommand:
  beq __real_Signpost_DoCurrentCommand
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=888
+ ldr r0,=883
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -18018,7 +17919,7 @@ __wrap_Signpost_Free:
  beq __real_Signpost_Free
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=889
+ ldr r0,=884
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -18035,7 +17936,7 @@ __wrap_Signpost_Init:
  beq __real_Signpost_Init
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=890
+ ldr r0,=885
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -18052,7 +17953,7 @@ __wrap_Simple3D_ApplyAnimCopyToModel:
  beq __real_Simple3D_ApplyAnimCopyToModel
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=891
+ ldr r0,=886
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -18069,7 +17970,7 @@ __wrap_Simple3D_BindAnimToRenderObj:
  beq __real_Simple3D_BindAnimToRenderObj
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=892
+ ldr r0,=887
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -18086,7 +17987,7 @@ __wrap_Simple3D_CreateRenderObject:
  beq __real_Simple3D_CreateRenderObject
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=893
+ ldr r0,=888
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -18103,7 +18004,7 @@ __wrap_Simple3D_CreateRenderObjectWithAnim:
  beq __real_Simple3D_CreateRenderObjectWithAnim
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=894
+ ldr r0,=889
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -18120,7 +18021,7 @@ __wrap_Simple3D_DrawRenderObj:
  beq __real_Simple3D_DrawRenderObj
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=895
+ ldr r0,=890
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -18137,7 +18038,7 @@ __wrap_Simple3D_DrawRenderObjRotationAngles:
  beq __real_Simple3D_DrawRenderObjRotationAngles
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=896
+ ldr r0,=891
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -18154,7 +18055,7 @@ __wrap_Simple3D_DrawRenderObjSimple:
  beq __real_Simple3D_DrawRenderObjSimple
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=897
+ ldr r0,=892
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -18171,7 +18072,7 @@ __wrap_Simple3D_DrawRenderObjWithPos:
  beq __real_Simple3D_DrawRenderObjWithPos
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=898
+ ldr r0,=893
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -18188,7 +18089,7 @@ __wrap_Simple3D_DrawRenderObjWithPosAndRotationAngles:
  beq __real_Simple3D_DrawRenderObjWithPosAndRotationAngles
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=899
+ ldr r0,=894
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -18205,7 +18106,7 @@ __wrap_Simple3D_FreeAnimObject:
  beq __real_Simple3D_FreeAnimObject
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=900
+ ldr r0,=895
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -18222,7 +18123,7 @@ __wrap_Simple3D_FreeAnimation:
  beq __real_Simple3D_FreeAnimation
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=901
+ ldr r0,=896
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -18239,7 +18140,7 @@ __wrap_Simple3D_FreeModel:
  beq __real_Simple3D_FreeModel
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=902
+ ldr r0,=897
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -18256,7 +18157,7 @@ __wrap_Simple3D_HasAnimationReachedEnd:
  beq __real_Simple3D_HasAnimationReachedEnd
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=903
+ ldr r0,=898
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -18273,7 +18174,7 @@ __wrap_Simple3D_LoadAnimFromOpenNARC:
  beq __real_Simple3D_LoadAnimFromOpenNARC
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=904
+ ldr r0,=899
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -18290,7 +18191,7 @@ __wrap_Simple3D_LoadModelFromSet:
  beq __real_Simple3D_LoadModelFromSet
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=905
+ ldr r0,=900
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -18307,7 +18208,7 @@ __wrap_Simple3D_ScheduleBindModelTexture:
  beq __real_Simple3D_ScheduleBindModelTexture
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=906
+ ldr r0,=901
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -18324,7 +18225,7 @@ __wrap_Simple3D_UpdateAnim:
  beq __real_Simple3D_UpdateAnim
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=907
+ ldr r0,=902
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -18341,7 +18242,7 @@ __wrap_Simple3D_ZeroOutAnimation:
  beq __real_Simple3D_ZeroOutAnimation
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=908
+ ldr r0,=903
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -18358,7 +18259,7 @@ __wrap_Sound_IsEffectPlaying:
  beq __real_Sound_IsEffectPlaying
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=909
+ ldr r0,=904
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -18375,7 +18276,7 @@ __wrap_Sound_PlayEffect:
  beq __real_Sound_PlayEffect
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=910
+ ldr r0,=905
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -18392,7 +18293,7 @@ __wrap_Sound_SetPlayerVolume:
  beq __real_Sound_SetPlayerVolume
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=911
+ ldr r0,=906
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -18409,7 +18310,7 @@ __wrap_Sound_StopEffect:
  beq __real_Sound_StopEffect
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=912
+ ldr r0,=907
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -18426,7 +18327,7 @@ __wrap_SpecialEncounter_GetHoneyTree:
  beq __real_SpecialEncounter_GetHoneyTree
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=913
+ ldr r0,=908
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -18443,7 +18344,7 @@ __wrap_SpecialEncounter_GetLastSlatheredTreeId:
  beq __real_SpecialEncounter_GetLastSlatheredTreeId
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=914
+ ldr r0,=909
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -18460,7 +18361,7 @@ __wrap_SpecialEncounter_GetPlayerHoneyTreeStates:
  beq __real_SpecialEncounter_GetPlayerHoneyTreeStates
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=915
+ ldr r0,=910
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -18477,7 +18378,7 @@ __wrap_SpecialEncounter_SetLastSlatheredTreeId:
  beq __real_SpecialEncounter_SetLastSlatheredTreeId
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=916
+ ldr r0,=911
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -18494,7 +18395,7 @@ __wrap_SpecialMetLoc_GetId:
  beq __real_SpecialMetLoc_GetId
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=917
+ ldr r0,=912
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -18511,7 +18412,7 @@ __wrap_SpeciesData_GetSpeciesValue:
  beq __real_SpeciesData_GetSpeciesValue
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=918
+ ldr r0,=913
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -18528,7 +18429,7 @@ __wrap_SpriteList_Add:
  beq __real_SpriteList_Add
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=919
+ ldr r0,=914
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -18545,30 +18446,13 @@ __wrap_SpriteList_AddAffine:
  beq __real_SpriteList_AddAffine
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=920
+ ldr r0,=915
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
  vpop {d0-d7}
  pop {r0-r5,r12,lr}
  b __real_SpriteList_AddAffine
- .ltorg
-.global __wrap_SpriteList_Delete
-.type __wrap_SpriteList_Delete,%function
-__wrap_SpriteList_Delete:
- ldr r12,=P3DS_ProfOn
- ldr r12,[r12]
- cmp r12,#0
- beq __real_SpriteList_Delete
- push {r0-r5,r12,lr}
- vpush {d0-d7}
- ldr r0,=921
- mov r1,lr
- bl P3DS_ProfEnter
- str r0,[sp,#92]
- vpop {d0-d7}
- pop {r0-r5,r12,lr}
- b __real_SpriteList_Delete
  .ltorg
 .global __wrap_SpriteList_InitRendering
 .type __wrap_SpriteList_InitRendering,%function
@@ -18579,7 +18463,7 @@ __wrap_SpriteList_InitRendering:
  beq __real_SpriteList_InitRendering
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=922
+ ldr r0,=916
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -18596,7 +18480,7 @@ __wrap_SpriteList_New:
  beq __real_SpriteList_New
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=923
+ ldr r0,=917
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -18613,7 +18497,7 @@ __wrap_SpriteList_Update:
  beq __real_SpriteList_Update
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=924
+ ldr r0,=918
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -18630,7 +18514,7 @@ __wrap_SpriteResourceCollection_Add:
  beq __real_SpriteResourceCollection_Add
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=925
+ ldr r0,=919
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -18647,7 +18531,7 @@ __wrap_SpriteResourceCollection_AddFrom:
  beq __real_SpriteResourceCollection_AddFrom
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=926
+ ldr r0,=920
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -18664,7 +18548,7 @@ __wrap_SpriteResourceCollection_AddPalette:
  beq __real_SpriteResourceCollection_AddPalette
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=927
+ ldr r0,=921
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -18681,7 +18565,7 @@ __wrap_SpriteResourceCollection_AddPaletteFrom:
  beq __real_SpriteResourceCollection_AddPaletteFrom
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=928
+ ldr r0,=922
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -18698,7 +18582,7 @@ __wrap_SpriteResourceCollection_AddPaletteFromEx:
  beq __real_SpriteResourceCollection_AddPaletteFromEx
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=929
+ ldr r0,=923
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -18715,7 +18599,7 @@ __wrap_SpriteResourceCollection_AddTiles:
  beq __real_SpriteResourceCollection_AddTiles
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=930
+ ldr r0,=924
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -18732,7 +18616,7 @@ __wrap_SpriteResourceCollection_AddTilesFrom:
  beq __real_SpriteResourceCollection_AddTilesFrom
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=931
+ ldr r0,=925
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -18749,7 +18633,7 @@ __wrap_SpriteResourceCollection_AddTilesFromEx:
  beq __real_SpriteResourceCollection_AddTilesFromEx
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=932
+ ldr r0,=926
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -18766,7 +18650,7 @@ __wrap_SpriteResourceCollection_Delete:
  beq __real_SpriteResourceCollection_Delete
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=933
+ ldr r0,=927
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -18783,7 +18667,7 @@ __wrap_SpriteResourceCollection_Extend:
  beq __real_SpriteResourceCollection_Extend
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=934
+ ldr r0,=928
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -18800,7 +18684,7 @@ __wrap_SpriteResourceCollection_IsIDUnused:
  beq __real_SpriteResourceCollection_IsIDUnused
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=935
+ ldr r0,=929
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -18817,7 +18701,7 @@ __wrap_SpriteResourceCollection_New:
  beq __real_SpriteResourceCollection_New
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=936
+ ldr r0,=930
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -18834,7 +18718,7 @@ __wrap_SpriteResourceCollection_Remove:
  beq __real_SpriteResourceCollection_Remove
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=937
+ ldr r0,=931
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -18851,7 +18735,7 @@ __wrap_SpriteResourceList_Delete:
  beq __real_SpriteResourceList_Delete
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=938
+ ldr r0,=932
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -18868,7 +18752,7 @@ __wrap_SpriteResourceList_New:
  beq __real_SpriteResourceList_New
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=939
+ ldr r0,=933
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -18885,7 +18769,7 @@ __wrap_SpriteResourceTable_Clear:
  beq __real_SpriteResourceTable_Clear
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=940
+ ldr r0,=934
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -18902,7 +18786,7 @@ __wrap_SpriteResourceTable_GetArrayElement:
  beq __real_SpriteResourceTable_GetArrayElement
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=941
+ ldr r0,=935
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -18919,7 +18803,7 @@ __wrap_SpriteResourceTable_GetCount:
  beq __real_SpriteResourceTable_GetCount
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=942
+ ldr r0,=936
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -18936,7 +18820,7 @@ __wrap_SpriteResourceTable_GetEntryID:
  beq __real_SpriteResourceTable_GetEntryID
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=943
+ ldr r0,=937
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -18953,7 +18837,7 @@ __wrap_SpriteResourceTable_GetEntryVRAMType:
  beq __real_SpriteResourceTable_GetEntryVRAMType
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=944
+ ldr r0,=938
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -18970,7 +18854,7 @@ __wrap_SpriteResourceTable_GetNARCEntryMemberIndex:
  beq __real_SpriteResourceTable_GetNARCEntryMemberIndex
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=945
+ ldr r0,=939
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -18987,7 +18871,7 @@ __wrap_SpriteResourceTable_GetPaletteIndex:
  beq __real_SpriteResourceTable_GetPaletteIndex
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=946
+ ldr r0,=940
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -19004,7 +18888,7 @@ __wrap_SpriteResourceTable_IsNARCEntryCompressed:
  beq __real_SpriteResourceTable_IsNARCEntryCompressed
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=947
+ ldr r0,=941
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -19021,7 +18905,7 @@ __wrap_SpriteResourceTable_LoadFromBinary:
  beq __real_SpriteResourceTable_LoadFromBinary
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=948
+ ldr r0,=942
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -19038,7 +18922,7 @@ __wrap_SpriteResourceTable_Size:
  beq __real_SpriteResourceTable_Size
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=949
+ ldr r0,=943
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -19055,7 +18939,7 @@ __wrap_SpriteResource_GetID:
  beq __real_SpriteResource_GetID
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=950
+ ldr r0,=944
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -19072,7 +18956,7 @@ __wrap_SpriteResource_ReleaseData:
  beq __real_SpriteResource_ReleaseData
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=951
+ ldr r0,=945
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -19089,7 +18973,7 @@ __wrap_SpriteResourcesHeaderList_Free:
  beq __real_SpriteResourcesHeaderList_Free
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=952
+ ldr r0,=946
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -19106,7 +18990,7 @@ __wrap_SpriteResourcesHeaderList_NewFromResdat:
  beq __real_SpriteResourcesHeaderList_NewFromResdat
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=953
+ ldr r0,=947
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -19123,7 +19007,7 @@ __wrap_SpriteResourcesHeader_Init:
  beq __real_SpriteResourcesHeader_Init
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=954
+ ldr r0,=948
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -19140,7 +19024,7 @@ __wrap_SpriteSystem_SetTrainerClassGraphicsIndex:
  beq __real_SpriteSystem_SetTrainerClassGraphicsIndex
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=955
+ ldr r0,=949
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -19157,7 +19041,7 @@ __wrap_SpriteTransfer_GetPlttOffset:
  beq __real_SpriteTransfer_GetPlttOffset
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=956
+ ldr r0,=950
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -19174,7 +19058,7 @@ __wrap_SpriteTransfer_RequestCharAtEnd:
  beq __real_SpriteTransfer_RequestCharAtEnd
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=957
+ ldr r0,=951
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -19191,7 +19075,7 @@ __wrap_SpriteTransfer_RequestCharListAtEnd:
  beq __real_SpriteTransfer_RequestCharListAtEnd
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=958
+ ldr r0,=952
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -19208,7 +19092,7 @@ __wrap_SpriteTransfer_RequestPlttFreeSpace:
  beq __real_SpriteTransfer_RequestPlttFreeSpace
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=959
+ ldr r0,=953
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -19225,7 +19109,7 @@ __wrap_SpriteTransfer_RequestPlttFreeSpaceList:
  beq __real_SpriteTransfer_RequestPlttFreeSpaceList
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=960
+ ldr r0,=954
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -19242,7 +19126,7 @@ __wrap_SpriteTransfer_ResetCharTransfer:
  beq __real_SpriteTransfer_ResetCharTransfer
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=961
+ ldr r0,=955
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -19259,7 +19143,7 @@ __wrap_SpriteTransfer_ResetCharTransferList:
  beq __real_SpriteTransfer_ResetCharTransferList
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=962
+ ldr r0,=956
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -19276,7 +19160,7 @@ __wrap_SpriteTransfer_ResetPlttTransfer:
  beq __real_SpriteTransfer_ResetPlttTransfer
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=963
+ ldr r0,=957
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -19293,30 +19177,13 @@ __wrap_SpriteTransfer_ResetPlttTransferList:
  beq __real_SpriteTransfer_ResetPlttTransferList
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=964
+ ldr r0,=958
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
  vpop {d0-d7}
  pop {r0-r5,r12,lr}
  b __real_SpriteTransfer_ResetPlttTransferList
- .ltorg
-.global __wrap_Sprite_Delete
-.type __wrap_Sprite_Delete,%function
-__wrap_Sprite_Delete:
- ldr r12,=P3DS_ProfOn
- ldr r12,[r12]
- cmp r12,#0
- beq __real_Sprite_Delete
- push {r0-r5,r12,lr}
- vpush {d0-d7}
- ldr r0,=965
- mov r1,lr
- bl P3DS_ProfEnter
- str r0,[sp,#92]
- vpop {d0-d7}
- pop {r0-r5,r12,lr}
- b __real_Sprite_Delete
  .ltorg
 .global __wrap_Sprite_GetExplicitPalette
 .type __wrap_Sprite_GetExplicitPalette,%function
@@ -19327,7 +19194,7 @@ __wrap_Sprite_GetExplicitPalette:
  beq __real_Sprite_GetExplicitPalette
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=966
+ ldr r0,=959
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -19344,7 +19211,7 @@ __wrap_Sprite_GetPaletteProxy:
  beq __real_Sprite_GetPaletteProxy
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=967
+ ldr r0,=960
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -19361,7 +19228,7 @@ __wrap_Sprite_GetPosition:
  beq __real_Sprite_GetPosition
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=968
+ ldr r0,=961
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -19378,7 +19245,7 @@ __wrap_Sprite_SetAffineOverwriteMode:
  beq __real_Sprite_SetAffineOverwriteMode
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=969
+ ldr r0,=962
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -19395,7 +19262,7 @@ __wrap_Sprite_SetAffineScale:
  beq __real_Sprite_SetAffineScale
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=970
+ ldr r0,=963
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -19412,7 +19279,7 @@ __wrap_Sprite_SetAffineScaleEx:
  beq __real_Sprite_SetAffineScaleEx
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=971
+ ldr r0,=964
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -19429,7 +19296,7 @@ __wrap_Sprite_SetAffineZRotation:
  beq __real_Sprite_SetAffineZRotation
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=972
+ ldr r0,=965
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -19446,7 +19313,7 @@ __wrap_Sprite_SetAnim:
  beq __real_Sprite_SetAnim
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=973
+ ldr r0,=966
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -19463,7 +19330,7 @@ __wrap_Sprite_SetAnimFrame:
  beq __real_Sprite_SetAnimFrame
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=974
+ ldr r0,=967
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -19480,7 +19347,7 @@ __wrap_Sprite_SetAnimSpeed:
  beq __real_Sprite_SetAnimSpeed
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=975
+ ldr r0,=968
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -19497,7 +19364,7 @@ __wrap_Sprite_SetAnimateFlag:
  beq __real_Sprite_SetAnimateFlag
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=976
+ ldr r0,=969
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -19514,7 +19381,7 @@ __wrap_Sprite_SetDrawFlag:
  beq __real_Sprite_SetDrawFlag
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=977
+ ldr r0,=970
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -19531,7 +19398,7 @@ __wrap_Sprite_SetExplicitOAMMode:
  beq __real_Sprite_SetExplicitOAMMode
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=978
+ ldr r0,=971
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -19548,7 +19415,7 @@ __wrap_Sprite_SetExplicitPalette:
  beq __real_Sprite_SetExplicitPalette
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=979
+ ldr r0,=972
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -19565,7 +19432,7 @@ __wrap_Sprite_SetExplicitPaletteWithOffset:
  beq __real_Sprite_SetExplicitPaletteWithOffset
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=980
+ ldr r0,=973
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -19582,7 +19449,7 @@ __wrap_Sprite_SetExplicitPriority:
  beq __real_Sprite_SetExplicitPriority
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=981
+ ldr r0,=974
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -19599,7 +19466,7 @@ __wrap_Sprite_SetPosition:
  beq __real_Sprite_SetPosition
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=982
+ ldr r0,=975
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -19616,7 +19483,7 @@ __wrap_Sprite_SetPriority:
  beq __real_Sprite_SetPriority
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=983
+ ldr r0,=976
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -19633,7 +19500,7 @@ __wrap_StartMenu_Open:
  beq __real_StartMenu_Open
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=984
+ ldr r0,=977
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -19650,7 +19517,7 @@ __wrap_StartMenu_OpenColosseum:
  beq __real_StartMenu_OpenColosseum
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=985
+ ldr r0,=978
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -19667,7 +19534,7 @@ __wrap_StartMenu_OpenUnionRoom:
  beq __real_StartMenu_OpenUnionRoom
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=986
+ ldr r0,=979
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -19684,7 +19551,7 @@ __wrap_StartScreenFade:
  beq __real_StartScreenFade
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=987
+ ldr r0,=980
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -19701,7 +19568,7 @@ __wrap_StringList_AddFromMessageBank:
  beq __real_StringList_AddFromMessageBank
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=988
+ ldr r0,=981
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -19718,7 +19585,7 @@ __wrap_StringList_AddFromString:
  beq __real_StringList_AddFromString
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=989
+ ldr r0,=982
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -19735,7 +19602,7 @@ __wrap_StringList_Free:
  beq __real_StringList_Free
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=990
+ ldr r0,=983
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -19752,7 +19619,7 @@ __wrap_StringList_New:
  beq __real_StringList_New
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=991
+ ldr r0,=984
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -19769,7 +19636,7 @@ __wrap_StringTemplate_Default:
  beq __real_StringTemplate_Default
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=992
+ ldr r0,=985
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -19786,7 +19653,7 @@ __wrap_StringTemplate_Format:
  beq __real_StringTemplate_Format
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=993
+ ldr r0,=986
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -19803,7 +19670,7 @@ __wrap_StringTemplate_Free:
  beq __real_StringTemplate_Free
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=994
+ ldr r0,=987
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -19820,7 +19687,7 @@ __wrap_StringTemplate_New:
  beq __real_StringTemplate_New
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=995
+ ldr r0,=988
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -19837,7 +19704,7 @@ __wrap_StringTemplate_SetGenderMarker:
  beq __real_StringTemplate_SetGenderMarker
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=996
+ ldr r0,=989
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -19854,7 +19721,7 @@ __wrap_StringTemplate_SetLocationName:
  beq __real_StringTemplate_SetLocationName
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=997
+ ldr r0,=990
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -19871,7 +19738,7 @@ __wrap_StringTemplate_SetNickname:
  beq __real_StringTemplate_SetNickname
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=998
+ ldr r0,=991
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -19888,7 +19755,7 @@ __wrap_StringTemplate_SetNumber:
  beq __real_StringTemplate_SetNumber
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=999
+ ldr r0,=992
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -19905,7 +19772,7 @@ __wrap_StringTemplate_SetOTName:
  beq __real_StringTemplate_SetOTName
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1000
+ ldr r0,=993
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -19922,7 +19789,7 @@ __wrap_StringTemplate_SetPlayerName:
  beq __real_StringTemplate_SetPlayerName
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1001
+ ldr r0,=994
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -19939,7 +19806,7 @@ __wrap_StringTemplate_SetTrainerName:
  beq __real_StringTemplate_SetTrainerName
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1002
+ ldr r0,=995
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -19956,7 +19823,7 @@ __wrap_String_Copy:
  beq __real_String_Copy
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1003
+ ldr r0,=996
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -19973,7 +19840,7 @@ __wrap_String_CopyChars:
  beq __real_String_CopyChars
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1004
+ ldr r0,=997
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -19990,7 +19857,7 @@ __wrap_String_Free:
  beq __real_String_Free
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1005
+ ldr r0,=998
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -20007,7 +19874,7 @@ __wrap_String_Init:
  beq __real_String_Init
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1006
+ ldr r0,=999
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -20024,7 +19891,7 @@ __wrap_SurfMountRenderer_Free:
  beq __real_SurfMountRenderer_Free
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1007
+ ldr r0,=1000
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -20041,7 +19908,7 @@ __wrap_SurfMountRenderer_HandleSurfBegin:
  beq __real_SurfMountRenderer_HandleSurfBegin
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1008
+ ldr r0,=1001
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -20058,7 +19925,7 @@ __wrap_SurfMountRenderer_New:
  beq __real_SurfMountRenderer_New
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1009
+ ldr r0,=1002
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -20075,7 +19942,7 @@ __wrap_SurfMountRenderer_SetSyncPos:
  beq __real_SurfMountRenderer_SetSyncPos
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1010
+ ldr r0,=1003
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -20092,7 +19959,7 @@ __wrap_SysTaskManager_AddTask:
  beq __real_SysTaskManager_AddTask
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1011
+ ldr r0,=1004
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -20109,7 +19976,7 @@ __wrap_SysTaskManager_ExecuteTasks:
  beq __real_SysTaskManager_ExecuteTasks
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1012
+ ldr r0,=1005
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -20126,7 +19993,7 @@ __wrap_SysTaskManager_GetRequiredSize:
  beq __real_SysTaskManager_GetRequiredSize
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1013
+ ldr r0,=1006
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -20143,7 +20010,7 @@ __wrap_SysTaskManager_Init:
  beq __real_SysTaskManager_Init
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1014
+ ldr r0,=1007
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -20160,7 +20027,7 @@ __wrap_SysTask_Done:
  beq __real_SysTask_Done
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1015
+ ldr r0,=1008
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -20177,7 +20044,7 @@ __wrap_SysTask_ExecuteAfterVBlank:
  beq __real_SysTask_ExecuteAfterVBlank
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1016
+ ldr r0,=1009
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -20194,7 +20061,7 @@ __wrap_SysTask_ExecuteOnVBlank:
  beq __real_SysTask_ExecuteOnVBlank
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1017
+ ldr r0,=1010
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -20211,7 +20078,7 @@ __wrap_SysTask_FinishAndFreeParam:
  beq __real_SysTask_FinishAndFreeParam
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1018
+ ldr r0,=1011
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -20228,7 +20095,7 @@ __wrap_SysTask_GetParam:
  beq __real_SysTask_GetParam
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1019
+ ldr r0,=1012
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -20245,7 +20112,7 @@ __wrap_SysTask_Start:
  beq __real_SysTask_Start
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1020
+ ldr r0,=1013
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -20262,7 +20129,7 @@ __wrap_SysTask_StartAndAllocateParam:
  beq __real_SysTask_StartAndAllocateParam
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1021
+ ldr r0,=1014
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -20279,7 +20146,7 @@ __wrap_SystemFlag_CheckHasPartner:
  beq __real_SystemFlag_CheckHasPartner
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1022
+ ldr r0,=1015
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -20296,7 +20163,7 @@ __wrap_SystemFlag_CheckInPalPark:
  beq __real_SystemFlag_CheckInPalPark
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1023
+ ldr r0,=1016
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -20313,7 +20180,7 @@ __wrap_SystemFlag_CheckPoketchHidden:
  beq __real_SystemFlag_CheckPoketchHidden
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1024
+ ldr r0,=1017
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -20330,7 +20197,7 @@ __wrap_SystemFlag_CheckSafariGameActive:
  beq __real_SystemFlag_CheckSafariGameActive
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1025
+ ldr r0,=1018
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -20347,7 +20214,7 @@ __wrap_SystemFlag_CheckUnlockedVsSeekerLevel:
  beq __real_SystemFlag_CheckUnlockedVsSeekerLevel
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1026
+ ldr r0,=1019
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -20364,7 +20231,7 @@ __wrap_SystemFlag_CheckVsSeekerUsed:
  beq __real_SystemFlag_CheckVsSeekerUsed
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1027
+ ldr r0,=1020
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -20381,7 +20248,7 @@ __wrap_SystemFlag_ClearStep:
  beq __real_SystemFlag_ClearStep
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1028
+ ldr r0,=1021
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -20398,7 +20265,7 @@ __wrap_SystemFlag_HandleOwnsVillaFurniture:
  beq __real_SystemFlag_HandleOwnsVillaFurniture
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1029
+ ldr r0,=1022
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -20415,7 +20282,7 @@ __wrap_SystemFlag_HandleStrengthActive:
  beq __real_SystemFlag_HandleStrengthActive
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1030
+ ldr r0,=1023
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -20432,7 +20299,7 @@ __wrap_SystemFlag_SetVsSeekerUsed:
  beq __real_SystemFlag_SetVsSeekerUsed
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1031
+ ldr r0,=1024
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -20449,7 +20316,7 @@ __wrap_SystemVars_GetBattleArcadePrintState:
  beq __real_SystemVars_GetBattleArcadePrintState
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1032
+ ldr r0,=1025
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -20466,7 +20333,7 @@ __wrap_SystemVars_GetBattleCastlePrintState:
  beq __real_SystemVars_GetBattleCastlePrintState
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1033
+ ldr r0,=1026
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -20483,7 +20350,7 @@ __wrap_SystemVars_GetBattleFactoryPrintState:
  beq __real_SystemVars_GetBattleFactoryPrintState
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1034
+ ldr r0,=1027
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -20500,7 +20367,7 @@ __wrap_SystemVars_GetBattleHallPrintState:
  beq __real_SystemVars_GetBattleHallPrintState
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1035
+ ldr r0,=1028
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -20517,7 +20384,7 @@ __wrap_SystemVars_GetBattleTowerPrintState:
  beq __real_SystemVars_GetBattleTowerPrintState
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1036
+ ldr r0,=1029
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -20534,7 +20401,7 @@ __wrap_SystemVars_GetFriendshipStepCount:
  beq __real_SystemVars_GetFriendshipStepCount
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1037
+ ldr r0,=1030
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -20551,7 +20418,7 @@ __wrap_SystemVars_GetSizeContestRecord:
  beq __real_SystemVars_GetSizeContestRecord
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1038
+ ldr r0,=1031
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -20568,7 +20435,7 @@ __wrap_SystemVars_GetVsSeekerBattery:
  beq __real_SystemVars_GetVsSeekerBattery
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1039
+ ldr r0,=1032
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -20585,7 +20452,7 @@ __wrap_SystemVars_GetVsSeekerStepCount:
  beq __real_SystemVars_GetVsSeekerStepCount
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1040
+ ldr r0,=1033
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -20602,7 +20469,7 @@ __wrap_SystemVars_IncrementAmitySquareStepCount:
  beq __real_SystemVars_IncrementAmitySquareStepCount
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1041
+ ldr r0,=1034
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -20619,7 +20486,7 @@ __wrap_SystemVars_ResetVsSeeker:
  beq __real_SystemVars_ResetVsSeeker
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1042
+ ldr r0,=1035
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -20636,7 +20503,7 @@ __wrap_SystemVars_SetFriendshipStepCount:
  beq __real_SystemVars_SetFriendshipStepCount
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1043
+ ldr r0,=1036
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -20653,7 +20520,7 @@ __wrap_SystemVars_SetSizeContestRecord:
  beq __real_SystemVars_SetSizeContestRecord
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1044
+ ldr r0,=1037
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -20670,7 +20537,7 @@ __wrap_SystemVars_SetVsSeekerBattery:
  beq __real_SystemVars_SetVsSeekerBattery
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1045
+ ldr r0,=1038
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -20687,7 +20554,7 @@ __wrap_SystemVars_SetVsSeekerStepCount:
  beq __real_SystemVars_SetVsSeekerStepCount
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1046
+ ldr r0,=1039
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -20704,7 +20571,7 @@ __wrap_TerrainCollisionHitbox_Init:
  beq __real_TerrainCollisionHitbox_Init
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1047
+ ldr r0,=1040
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -20721,7 +20588,7 @@ __wrap_TerrainCollisionManager_CheckCollision:
  beq __real_TerrainCollisionManager_CheckCollision
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1048
+ ldr r0,=1041
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -20738,7 +20605,7 @@ __wrap_TerrainCollisionManager_GetTileBehavior:
  beq __real_TerrainCollisionManager_GetTileBehavior
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1049
+ ldr r0,=1042
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -20755,7 +20622,7 @@ __wrap_Text_AddPrinterWithParams:
  beq __real_Text_AddPrinterWithParams
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1050
+ ldr r0,=1043
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -20772,7 +20639,7 @@ __wrap_Text_AddPrinterWithParamsAndColor:
  beq __real_Text_AddPrinterWithParamsAndColor
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1051
+ ldr r0,=1044
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -20789,7 +20656,7 @@ __wrap_Text_IsPrinterActive:
  beq __real_Text_IsPrinterActive
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1052
+ ldr r0,=1045
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -20806,7 +20673,7 @@ __wrap_TextureResourceManager_AddTextureAndAllocVRam:
  beq __real_TextureResourceManager_AddTextureAndAllocVRam
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1053
+ ldr r0,=1046
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -20823,7 +20690,7 @@ __wrap_TextureResourceManager_Create:
  beq __real_TextureResourceManager_Create
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1054
+ ldr r0,=1047
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -20840,7 +20707,7 @@ __wrap_TextureResourceManager_Delete:
  beq __real_TextureResourceManager_Delete
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1055
+ ldr r0,=1048
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -20857,7 +20724,7 @@ __wrap_TextureResourceManager_Destroy:
  beq __real_TextureResourceManager_Destroy
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1056
+ ldr r0,=1049
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -20874,7 +20741,7 @@ __wrap_TextureResourceManager_DiscardTextureData:
  beq __real_TextureResourceManager_DiscardTextureData
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1057
+ ldr r0,=1050
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -20891,7 +20758,7 @@ __wrap_TextureResourceManager_FindTextureResource:
  beq __real_TextureResourceManager_FindTextureResource
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1058
+ ldr r0,=1051
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -20908,7 +20775,7 @@ __wrap_TextureResourceManager_Free:
  beq __real_TextureResourceManager_Free
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1059
+ ldr r0,=1052
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -20925,7 +20792,7 @@ __wrap_TextureResourceManager_FreeAllSlots:
  beq __real_TextureResourceManager_FreeAllSlots
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1060
+ ldr r0,=1053
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -20942,7 +20809,7 @@ __wrap_TextureResourceManager_IsIDUnused:
  beq __real_TextureResourceManager_IsIDUnused
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1061
+ ldr r0,=1054
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -20959,7 +20826,7 @@ __wrap_TextureResourceManager_LoadTexture:
  beq __real_TextureResourceManager_LoadTexture
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1062
+ ldr r0,=1055
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -20976,7 +20843,7 @@ __wrap_TextureResourceManager_New:
  beq __real_TextureResourceManager_New
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1063
+ ldr r0,=1056
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -20993,7 +20860,7 @@ __wrap_TextureResourceManager_RemoveTextureWithID:
  beq __real_TextureResourceManager_RemoveTextureWithID
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1064
+ ldr r0,=1057
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -21010,7 +20877,7 @@ __wrap_TextureResourceManager_UploadResourceToVRam:
  beq __real_TextureResourceManager_UploadResourceToVRam
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1065
+ ldr r0,=1058
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -21027,7 +20894,7 @@ __wrap_TextureResource_GetPaletteKey:
  beq __real_TextureResource_GetPaletteKey
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1066
+ ldr r0,=1059
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -21044,7 +20911,7 @@ __wrap_TextureResource_GetTex4x4Key:
  beq __real_TextureResource_GetTex4x4Key
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1067
+ ldr r0,=1060
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -21061,7 +20928,7 @@ __wrap_TextureResource_GetTexKey:
  beq __real_TextureResource_GetTexKey
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1068
+ ldr r0,=1061
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -21078,7 +20945,7 @@ __wrap_TextureResource_GetUnderlyingResource:
  beq __real_TextureResource_GetUnderlyingResource
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1069
+ ldr r0,=1062
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -21095,7 +20962,7 @@ __wrap_TileBehavior_IsBikeParking:
  beq __real_TileBehavior_IsBikeParking
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1070
+ ldr r0,=1063
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -21112,7 +20979,7 @@ __wrap_TileBehavior_IsBikeSlopeBottom:
  beq __real_TileBehavior_IsBikeSlopeBottom
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1071
+ ldr r0,=1064
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -21129,7 +20996,7 @@ __wrap_TileBehavior_IsBikeSlopeTop:
  beq __real_TileBehavior_IsBikeSlopeTop
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1072
+ ldr r0,=1065
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -21146,7 +21013,7 @@ __wrap_TileBehavior_IsBookshelf1:
  beq __real_TileBehavior_IsBookshelf1
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1073
+ ldr r0,=1066
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -21163,7 +21030,7 @@ __wrap_TileBehavior_IsBookshelf2:
  beq __real_TileBehavior_IsBookshelf2
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1074
+ ldr r0,=1067
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -21180,7 +21047,7 @@ __wrap_TileBehavior_IsBridge:
  beq __real_TileBehavior_IsBridge
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1075
+ ldr r0,=1068
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -21197,7 +21064,7 @@ __wrap_TileBehavior_IsBridgeStart:
  beq __real_TileBehavior_IsBridgeStart
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1076
+ ldr r0,=1069
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -21214,7 +21081,7 @@ __wrap_TileBehavior_IsDeepMud:
  beq __real_TileBehavior_IsDeepMud
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1077
+ ldr r0,=1070
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -21231,7 +21098,7 @@ __wrap_TileBehavior_IsDeepMudWithGrass:
  beq __real_TileBehavior_IsDeepMudWithGrass
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1078
+ ldr r0,=1071
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -21248,7 +21115,7 @@ __wrap_TileBehavior_IsDoor:
  beq __real_TileBehavior_IsDoor
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1079
+ ldr r0,=1072
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -21265,7 +21132,7 @@ __wrap_TileBehavior_IsEscalator:
  beq __real_TileBehavior_IsEscalator
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1080
+ ldr r0,=1073
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -21282,7 +21149,7 @@ __wrap_TileBehavior_IsEscalatorFlipFace:
  beq __real_TileBehavior_IsEscalatorFlipFace
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1081
+ ldr r0,=1074
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -21299,7 +21166,7 @@ __wrap_TileBehavior_IsMartShelf1:
  beq __real_TileBehavior_IsMartShelf1
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1082
+ ldr r0,=1075
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -21316,7 +21183,7 @@ __wrap_TileBehavior_IsMartShelf2:
  beq __real_TileBehavior_IsMartShelf2
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1083
+ ldr r0,=1076
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -21333,7 +21200,7 @@ __wrap_TileBehavior_IsMartShelf3:
  beq __real_TileBehavior_IsMartShelf3
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1084
+ ldr r0,=1077
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -21350,7 +21217,7 @@ __wrap_TileBehavior_IsPC:
  beq __real_TileBehavior_IsPC
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1085
+ ldr r0,=1078
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -21367,7 +21234,7 @@ __wrap_TileBehavior_IsPuddle:
  beq __real_TileBehavior_IsPuddle
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1086
+ ldr r0,=1079
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -21384,7 +21251,7 @@ __wrap_TileBehavior_IsReflective:
  beq __real_TileBehavior_IsReflective
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1087
+ ldr r0,=1080
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -21401,7 +21268,7 @@ __wrap_TileBehavior_IsRockClimbEastWest:
  beq __real_TileBehavior_IsRockClimbEastWest
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1088
+ ldr r0,=1081
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -21418,7 +21285,7 @@ __wrap_TileBehavior_IsRockClimbNorthSouth:
  beq __real_TileBehavior_IsRockClimbNorthSouth
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1089
+ ldr r0,=1082
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -21435,7 +21302,7 @@ __wrap_TileBehavior_IsSlideEastward:
  beq __real_TileBehavior_IsSlideEastward
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1090
+ ldr r0,=1083
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -21452,7 +21319,7 @@ __wrap_TileBehavior_IsSlideNorthward:
  beq __real_TileBehavior_IsSlideNorthward
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1091
+ ldr r0,=1084
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -21469,7 +21336,7 @@ __wrap_TileBehavior_IsSlideSouthward:
  beq __real_TileBehavior_IsSlideSouthward
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1092
+ ldr r0,=1085
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -21486,7 +21353,7 @@ __wrap_TileBehavior_IsSlideWestward:
  beq __real_TileBehavior_IsSlideWestward
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1093
+ ldr r0,=1086
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -21503,7 +21370,7 @@ __wrap_TileBehavior_IsSmallBookshelf1:
  beq __real_TileBehavior_IsSmallBookshelf1
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1094
+ ldr r0,=1087
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -21520,7 +21387,7 @@ __wrap_TileBehavior_IsSmallBookshelf2:
  beq __real_TileBehavior_IsSmallBookshelf2
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1095
+ ldr r0,=1088
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -21537,7 +21404,7 @@ __wrap_TileBehavior_IsSurfable:
  beq __real_TileBehavior_IsSurfable
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1096
+ ldr r0,=1089
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -21554,7 +21421,7 @@ __wrap_TileBehavior_IsTV:
  beq __real_TileBehavior_IsTV
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1097
+ ldr r0,=1090
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -21571,7 +21438,7 @@ __wrap_TileBehavior_IsTownMap:
  beq __real_TileBehavior_IsTownMap
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1098
+ ldr r0,=1091
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -21588,7 +21455,7 @@ __wrap_TileBehavior_IsTrashCan:
  beq __real_TileBehavior_IsTrashCan
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1099
+ ldr r0,=1092
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -21605,7 +21472,7 @@ __wrap_TileBehavior_IsWarpEast:
  beq __real_TileBehavior_IsWarpEast
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1100
+ ldr r0,=1093
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -21622,7 +21489,7 @@ __wrap_TileBehavior_IsWarpEntranceEast:
  beq __real_TileBehavior_IsWarpEntranceEast
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1101
+ ldr r0,=1094
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -21639,7 +21506,7 @@ __wrap_TileBehavior_IsWarpEntranceNorth:
  beq __real_TileBehavior_IsWarpEntranceNorth
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1102
+ ldr r0,=1095
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -21656,7 +21523,7 @@ __wrap_TileBehavior_IsWarpEntranceSouth:
  beq __real_TileBehavior_IsWarpEntranceSouth
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1103
+ ldr r0,=1096
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -21673,7 +21540,7 @@ __wrap_TileBehavior_IsWarpEntranceWest:
  beq __real_TileBehavior_IsWarpEntranceWest
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1104
+ ldr r0,=1097
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -21690,7 +21557,7 @@ __wrap_TileBehavior_IsWarpNorth:
  beq __real_TileBehavior_IsWarpNorth
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1105
+ ldr r0,=1098
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -21707,7 +21574,7 @@ __wrap_TileBehavior_IsWarpPanel:
  beq __real_TileBehavior_IsWarpPanel
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1106
+ ldr r0,=1099
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -21724,7 +21591,7 @@ __wrap_TileBehavior_IsWarpSouth:
  beq __real_TileBehavior_IsWarpSouth
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1107
+ ldr r0,=1100
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -21741,7 +21608,7 @@ __wrap_TileBehavior_IsWarpStairsEast:
  beq __real_TileBehavior_IsWarpStairsEast
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1108
+ ldr r0,=1101
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -21758,7 +21625,7 @@ __wrap_TileBehavior_IsWarpStairsWest:
  beq __real_TileBehavior_IsWarpStairsWest
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1109
+ ldr r0,=1102
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -21775,7 +21642,7 @@ __wrap_TileBehavior_IsWarpWest:
  beq __real_TileBehavior_IsWarpWest
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1110
+ ldr r0,=1103
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -21792,7 +21659,7 @@ __wrap_TileBehavior_IsWaterfall:
  beq __real_TileBehavior_IsWaterfall
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1111
+ ldr r0,=1104
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -21809,7 +21676,7 @@ __wrap_TrainerInfo_BadgeCount:
  beq __real_TrainerInfo_BadgeCount
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1112
+ ldr r0,=1105
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -21826,7 +21693,7 @@ __wrap_TrainerInfo_Gender:
  beq __real_TrainerInfo_Gender
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1113
+ ldr r0,=1106
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -21843,7 +21710,7 @@ __wrap_TrainerInfo_HasBadge:
  beq __real_TrainerInfo_HasBadge
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1114
+ ldr r0,=1107
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -21860,7 +21727,7 @@ __wrap_TrainerInfo_ID:
  beq __real_TrainerInfo_ID
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1115
+ ldr r0,=1108
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -21877,7 +21744,7 @@ __wrap_TrainerInfo_Money:
  beq __real_TrainerInfo_Money
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1116
+ ldr r0,=1109
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -21894,7 +21761,7 @@ __wrap_TrainerInfo_Name:
  beq __real_TrainerInfo_Name
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1117
+ ldr r0,=1110
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -21911,7 +21778,7 @@ __wrap_TrainerInfo_NameNewString:
  beq __real_TrainerInfo_NameNewString
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1118
+ ldr r0,=1111
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -21928,7 +21795,7 @@ __wrap_TrainerInfo_New:
  beq __real_TrainerInfo_New
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1119
+ ldr r0,=1112
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -21945,7 +21812,7 @@ __wrap_TrainerInfo_SetName:
  beq __real_TrainerInfo_SetName
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1120
+ ldr r0,=1113
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -21962,7 +21829,7 @@ __wrap_UndergroundMan_CheckForTouchInput:
  beq __real_UndergroundMan_CheckForTouchInput
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1121
+ ldr r0,=1114
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -21979,7 +21846,7 @@ __wrap_UndergroundMan_GetSecretBaseXCoordinate:
  beq __real_UndergroundMan_GetSecretBaseXCoordinate
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1122
+ ldr r0,=1115
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -21996,7 +21863,7 @@ __wrap_UndergroundMan_GetSecretBaseZCoordinate:
  beq __real_UndergroundMan_GetSecretBaseZCoordinate
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1123
+ ldr r0,=1116
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -22013,7 +21880,7 @@ __wrap_UndergroundMan_OpenMenu:
  beq __real_UndergroundMan_OpenMenu
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1124
+ ldr r0,=1117
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -22030,7 +21897,7 @@ __wrap_UndergroundMan_ProcessInteract:
  beq __real_UndergroundMan_ProcessInteract
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1125
+ ldr r0,=1118
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -22047,7 +21914,7 @@ __wrap_UndergroundMan_ProgressInteractCooldown:
  beq __real_UndergroundMan_ProgressInteractCooldown
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1126
+ ldr r0,=1119
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -22064,7 +21931,7 @@ __wrap_UpdateMonStatusAndTrainerInfo:
  beq __real_UpdateMonStatusAndTrainerInfo
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1127
+ ldr r0,=1120
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -22081,7 +21948,7 @@ __wrap_VecFx32_FromXYZ:
  beq __real_VecFx32_FromXYZ
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1128
+ ldr r0,=1121
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -22098,7 +21965,7 @@ __wrap_VecFx32_SetPosFromMapCoords:
  beq __real_VecFx32_SetPosFromMapCoords
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1129
+ ldr r0,=1122
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -22115,7 +21982,7 @@ __wrap_VeilstoneGymObjectRenderer_Free:
  beq __real_VeilstoneGymObjectRenderer_Free
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1130
+ ldr r0,=1123
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -22132,7 +21999,7 @@ __wrap_VeilstoneGymObjectRenderer_New:
  beq __real_VeilstoneGymObjectRenderer_New
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1131
+ ldr r0,=1124
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -22149,7 +22016,7 @@ __wrap_VeilstoneGym_HitPunchingBag:
  beq __real_VeilstoneGym_HitPunchingBag
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1132
+ ldr r0,=1125
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -22166,7 +22033,7 @@ __wrap_VramTransfer_Free:
  beq __real_VramTransfer_Free
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1133
+ ldr r0,=1126
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -22183,7 +22050,7 @@ __wrap_VramTransfer_New:
  beq __real_VramTransfer_New
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1134
+ ldr r0,=1127
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -22200,7 +22067,7 @@ __wrap_VsSeeker_UpdateStepCount:
  beq __real_VsSeeker_UpdateStepCount
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1135
+ ldr r0,=1128
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -22217,7 +22084,7 @@ __wrap_WiFiHistory_FlagGeonetLinkInfo:
  beq __real_WiFiHistory_FlagGeonetLinkInfo
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1136
+ ldr r0,=1129
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -22234,7 +22101,7 @@ __wrap_WiFiList_GetValidFriendsCount:
  beq __real_WiFiList_GetValidFriendsCount
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1137
+ ldr r0,=1130
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -22251,7 +22118,7 @@ __wrap_WiFiList_IsValidFriendData:
  beq __real_WiFiList_IsValidFriendData
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1138
+ ldr r0,=1131
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -22268,7 +22135,7 @@ __wrap_WifiBattleTowerRecord_UpdateBattlePoints:
  beq __real_WifiBattleTowerRecord_UpdateBattlePoints
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1139
+ ldr r0,=1132
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -22285,7 +22152,7 @@ __wrap_WildEncounters_TileHasEncounterRate:
  beq __real_WildEncounters_TileHasEncounterRate
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1140
+ ldr r0,=1133
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -22302,7 +22169,7 @@ __wrap_WildEncounters_TryFishingEncounter:
  beq __real_WildEncounters_TryFishingEncounter
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1141
+ ldr r0,=1134
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -22319,7 +22186,7 @@ __wrap_WildEncounters_TryMudEncounter:
  beq __real_WildEncounters_TryMudEncounter
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1142
+ ldr r0,=1135
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -22336,7 +22203,7 @@ __wrap_WildEncounters_TrySweetScentEncounter:
  beq __real_WildEncounters_TrySweetScentEncounter
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1143
+ ldr r0,=1136
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -22353,7 +22220,7 @@ __wrap_WildEncounters_TryWildEncounter:
  beq __real_WildEncounters_TryWildEncounter
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1144
+ ldr r0,=1137
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -22370,7 +22237,7 @@ __wrap_Window_Add:
  beq __real_Window_Add
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1145
+ ldr r0,=1138
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -22387,7 +22254,7 @@ __wrap_Window_BlitBitmapRect:
  beq __real_Window_BlitBitmapRect
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1146
+ ldr r0,=1139
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -22404,7 +22271,7 @@ __wrap_Window_ClearAndCopyToVRAM:
  beq __real_Window_ClearAndCopyToVRAM
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1147
+ ldr r0,=1140
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -22421,7 +22288,7 @@ __wrap_Window_CopyToVRAM:
  beq __real_Window_CopyToVRAM
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1148
+ ldr r0,=1141
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -22438,7 +22305,7 @@ __wrap_Window_DrawStandardFrame:
  beq __real_Window_DrawStandardFrame
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1149
+ ldr r0,=1142
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -22455,7 +22322,7 @@ __wrap_Window_EraseMessageBox:
  beq __real_Window_EraseMessageBox
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1150
+ ldr r0,=1143
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -22472,7 +22339,7 @@ __wrap_Window_EraseStandardFrame:
  beq __real_Window_EraseStandardFrame
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1151
+ ldr r0,=1144
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -22489,7 +22356,7 @@ __wrap_Window_FillRectWithColor:
  beq __real_Window_FillRectWithColor
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1152
+ ldr r0,=1145
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -22506,7 +22373,7 @@ __wrap_Window_FillTilemap:
  beq __real_Window_FillTilemap
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1153
+ ldr r0,=1146
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -22523,7 +22390,7 @@ __wrap_Window_IsInUse:
  beq __real_Window_IsInUse
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1154
+ ldr r0,=1147
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -22540,7 +22407,7 @@ __wrap_Window_New:
  beq __real_Window_New
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1155
+ ldr r0,=1148
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -22557,7 +22424,7 @@ __wrap_Window_Remove:
  beq __real_Window_Remove
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1156
+ ldr r0,=1149
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -22574,7 +22441,7 @@ __wrap_Window_ScheduleCopyToVRAM:
  beq __real_Window_ScheduleCopyToVRAM
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1157
+ ldr r0,=1150
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -22591,7 +22458,7 @@ __wrap_Windows_Delete:
  beq __real_Windows_Delete
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1158
+ ldr r0,=1151
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -22608,7 +22475,7 @@ __wrap_WirelessManager_GetConnectedBitmap:
  beq __real_WirelessManager_GetConnectedBitmap
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1159
+ ldr r0,=1152
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -22625,7 +22492,7 @@ __wrap_ov56_02256410:
  beq __real_ov56_02256410
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1160
+ ldr r0,=1153
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -22642,7 +22509,7 @@ __wrap_ov56_02256468:
  beq __real_ov56_02256468
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1161
+ ldr r0,=1154
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -22659,7 +22526,7 @@ __wrap_ov5_021D1434:
  beq __real_ov5_021D1434
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1162
+ ldr r0,=1155
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -22676,7 +22543,7 @@ __wrap_ov5_021D143C:
  beq __real_ov5_021D143C
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1163
+ ldr r0,=1156
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -22693,7 +22560,7 @@ __wrap_ov5_021D16F4:
  beq __real_ov5_021D16F4
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1164
+ ldr r0,=1157
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -22710,7 +22577,7 @@ __wrap_ov5_021D1718:
  beq __real_ov5_021D1718
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1165
+ ldr r0,=1158
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -22727,7 +22594,7 @@ __wrap_ov5_021D1A94:
  beq __real_ov5_021D1A94
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1166
+ ldr r0,=1159
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -22744,7 +22611,7 @@ __wrap_ov5_021D1AE4:
  beq __real_ov5_021D1AE4
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1167
+ ldr r0,=1160
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -22761,7 +22628,7 @@ __wrap_ov5_021D1B18:
  beq __real_ov5_021D1B18
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1168
+ ldr r0,=1161
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -22778,7 +22645,7 @@ __wrap_ov5_021D1B6C:
  beq __real_ov5_021D1B6C
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1169
+ ldr r0,=1162
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -22795,7 +22662,7 @@ __wrap_ov5_021D1BEC:
  beq __real_ov5_021D1BEC
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1170
+ ldr r0,=1163
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -22812,7 +22679,7 @@ __wrap_ov5_021D1C2C:
  beq __real_ov5_021D1C2C
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1171
+ ldr r0,=1164
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -22829,7 +22696,7 @@ __wrap_ov5_021D4D78:
  beq __real_ov5_021D4D78
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1172
+ ldr r0,=1165
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -22846,7 +22713,7 @@ __wrap_ov5_021D5EB8:
  beq __real_ov5_021D5EB8
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1173
+ ldr r0,=1166
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -22863,7 +22730,7 @@ __wrap_ov5_021D5EF8:
  beq __real_ov5_021D5EF8
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1174
+ ldr r0,=1167
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -22880,7 +22747,7 @@ __wrap_ov5_021D5F24:
  beq __real_ov5_021D5F24
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1175
+ ldr r0,=1168
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -22897,7 +22764,7 @@ __wrap_ov5_021D5F7C:
  beq __real_ov5_021D5F7C
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1176
+ ldr r0,=1169
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -22914,7 +22781,7 @@ __wrap_ov5_021D5FE0:
  beq __real_ov5_021D5FE0
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1177
+ ldr r0,=1170
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -22931,7 +22798,7 @@ __wrap_ov5_021DE3D0:
  beq __real_ov5_021DE3D0
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1178
+ ldr r0,=1171
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -22948,7 +22815,7 @@ __wrap_ov5_021DE4AC:
  beq __real_ov5_021DE4AC
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1179
+ ldr r0,=1172
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -22965,7 +22832,7 @@ __wrap_ov5_021DE4CC:
  beq __real_ov5_021DE4CC
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1180
+ ldr r0,=1173
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -22982,7 +22849,7 @@ __wrap_ov5_021DE5A4:
  beq __real_ov5_021DE5A4
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1181
+ ldr r0,=1174
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -22999,7 +22866,7 @@ __wrap_ov5_021DE62C:
  beq __real_ov5_021DE62C
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1182
+ ldr r0,=1175
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -23016,7 +22883,7 @@ __wrap_ov5_021DE6A4:
  beq __real_ov5_021DE6A4
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1183
+ ldr r0,=1176
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -23033,7 +22900,7 @@ __wrap_ov5_021DE6BC:
  beq __real_ov5_021DE6BC
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1184
+ ldr r0,=1177
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -23050,7 +22917,7 @@ __wrap_ov5_021DE6C4:
  beq __real_ov5_021DE6C4
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1185
+ ldr r0,=1178
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -23067,7 +22934,7 @@ __wrap_ov5_021DE71C:
  beq __real_ov5_021DE71C
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1186
+ ldr r0,=1179
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -23084,7 +22951,7 @@ __wrap_ov5_021DE8F8:
  beq __real_ov5_021DE8F8
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1187
+ ldr r0,=1180
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -23101,7 +22968,7 @@ __wrap_ov5_021DE928:
  beq __real_ov5_021DE928
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1188
+ ldr r0,=1181
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -23118,7 +22985,7 @@ __wrap_ov5_021DE948:
  beq __real_ov5_021DE948
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1189
+ ldr r0,=1182
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -23135,7 +23002,7 @@ __wrap_ov5_021DE988:
  beq __real_ov5_021DE988
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1190
+ ldr r0,=1183
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -23152,7 +23019,7 @@ __wrap_ov5_021DEBEC:
  beq __real_ov5_021DEBEC
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1191
+ ldr r0,=1184
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -23169,7 +23036,7 @@ __wrap_ov5_021DEC18:
  beq __real_ov5_021DEC18
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1192
+ ldr r0,=1185
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -23186,7 +23053,7 @@ __wrap_ov5_021DEC38:
  beq __real_ov5_021DEC38
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1193
+ ldr r0,=1186
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -23203,7 +23070,7 @@ __wrap_ov5_021DECB8:
  beq __real_ov5_021DECB8
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1194
+ ldr r0,=1187
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -23220,7 +23087,7 @@ __wrap_ov5_021DECEC:
  beq __real_ov5_021DECEC
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1195
+ ldr r0,=1188
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -23237,7 +23104,7 @@ __wrap_ov5_021DED04:
  beq __real_ov5_021DED04
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1196
+ ldr r0,=1189
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -23254,7 +23121,7 @@ __wrap_ov5_021DED20:
  beq __real_ov5_021DED20
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1197
+ ldr r0,=1190
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -23271,7 +23138,7 @@ __wrap_ov5_021DEF8C:
  beq __real_ov5_021DEF8C
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1198
+ ldr r0,=1191
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -23288,7 +23155,7 @@ __wrap_ov5_021DEFA0:
  beq __real_ov5_021DEFA0
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1199
+ ldr r0,=1192
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -23305,7 +23172,7 @@ __wrap_ov5_021DF038:
  beq __real_ov5_021DF038
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1200
+ ldr r0,=1193
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -23322,7 +23189,7 @@ __wrap_ov5_021DF054:
  beq __real_ov5_021DF054
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1201
+ ldr r0,=1194
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -23339,7 +23206,7 @@ __wrap_ov5_021DF070:
  beq __real_ov5_021DF070
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1202
+ ldr r0,=1195
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -23356,7 +23223,7 @@ __wrap_ov5_021DF084:
  beq __real_ov5_021DF084
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1203
+ ldr r0,=1196
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -23373,7 +23240,7 @@ __wrap_ov5_021DF0CC:
  beq __real_ov5_021DF0CC
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1204
+ ldr r0,=1197
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -23390,7 +23257,7 @@ __wrap_ov5_021DF17C:
  beq __real_ov5_021DF17C
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1205
+ ldr r0,=1198
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -23407,7 +23274,7 @@ __wrap_ov5_021DF1CC:
  beq __real_ov5_021DF1CC
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1206
+ ldr r0,=1199
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -23424,7 +23291,7 @@ __wrap_ov5_021DF208:
  beq __real_ov5_021DF208
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1207
+ ldr r0,=1200
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -23441,7 +23308,7 @@ __wrap_ov5_021DF224:
  beq __real_ov5_021DF224
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1208
+ ldr r0,=1201
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -23458,7 +23325,7 @@ __wrap_ov5_021DF488:
  beq __real_ov5_021DF488
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1209
+ ldr r0,=1202
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -23475,7 +23342,7 @@ __wrap_ov5_021DF7F8:
  beq __real_ov5_021DF7F8
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1210
+ ldr r0,=1203
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -23492,7 +23359,7 @@ __wrap_ov5_021DF84C:
  beq __real_ov5_021DF84C
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1211
+ ldr r0,=1204
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -23509,7 +23376,7 @@ __wrap_ov5_021DF864:
  beq __real_ov5_021DF864
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1212
+ ldr r0,=1205
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -23526,7 +23393,7 @@ __wrap_ov5_021DF9D4:
  beq __real_ov5_021DF9D4
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1213
+ ldr r0,=1206
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -23543,7 +23410,7 @@ __wrap_ov5_021DF9E0:
  beq __real_ov5_021DF9E0
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1214
+ ldr r0,=1207
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -23560,7 +23427,7 @@ __wrap_ov5_021DF9FC:
  beq __real_ov5_021DF9FC
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1215
+ ldr r0,=1208
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -23577,7 +23444,7 @@ __wrap_ov5_021DFA08:
  beq __real_ov5_021DFA08
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1216
+ ldr r0,=1209
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -23594,7 +23461,7 @@ __wrap_ov5_021DFA14:
  beq __real_ov5_021DFA14
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1217
+ ldr r0,=1210
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -23611,7 +23478,7 @@ __wrap_ov5_021DFA30:
  beq __real_ov5_021DFA30
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1218
+ ldr r0,=1211
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -23628,7 +23495,7 @@ __wrap_ov5_021DFA3C:
  beq __real_ov5_021DFA3C
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1219
+ ldr r0,=1212
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -23645,7 +23512,7 @@ __wrap_ov5_021DFA7C:
  beq __real_ov5_021DFA7C
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1220
+ ldr r0,=1213
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -23662,7 +23529,7 @@ __wrap_ov5_021DFDE0:
  beq __real_ov5_021DFDE0
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1221
+ ldr r0,=1214
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -23679,7 +23546,7 @@ __wrap_ov5_021E1154:
  beq __real_ov5_021E1154
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1222
+ ldr r0,=1215
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -23696,7 +23563,7 @@ __wrap_ov5_021EA728:
  beq __real_ov5_021EA728
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1223
+ ldr r0,=1216
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -23713,7 +23580,7 @@ __wrap_ov5_021EA790:
  beq __real_ov5_021EA790
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1224
+ ldr r0,=1217
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -23730,7 +23597,7 @@ __wrap_ov5_021EA7CC:
  beq __real_ov5_021EA7CC
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1225
+ ldr r0,=1218
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -23747,7 +23614,7 @@ __wrap_ov5_021EA830:
  beq __real_ov5_021EA830
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1226
+ ldr r0,=1219
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -23764,7 +23631,7 @@ __wrap_ov5_021EA848:
  beq __real_ov5_021EA848
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1227
+ ldr r0,=1220
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -23781,7 +23648,7 @@ __wrap_ov5_021EA854:
  beq __real_ov5_021EA854
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1228
+ ldr r0,=1221
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -23798,7 +23665,7 @@ __wrap_ov5_021EB1A0:
  beq __real_ov5_021EB1A0
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1229
+ ldr r0,=1222
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -23815,7 +23682,7 @@ __wrap_ov5_021EB2EC:
  beq __real_ov5_021EB2EC
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1230
+ ldr r0,=1223
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -23832,7 +23699,7 @@ __wrap_ov5_021EB314:
  beq __real_ov5_021EB314
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1231
+ ldr r0,=1224
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -23849,7 +23716,7 @@ __wrap_ov5_021EB328:
  beq __real_ov5_021EB328
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1232
+ ldr r0,=1225
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -23866,7 +23733,7 @@ __wrap_ov5_021EB354:
  beq __real_ov5_021EB354
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1233
+ ldr r0,=1226
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -23883,7 +23750,7 @@ __wrap_ov5_021EB398:
  beq __real_ov5_021EB398
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1234
+ ldr r0,=1227
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -23900,7 +23767,7 @@ __wrap_ov5_021EB40C:
  beq __real_ov5_021EB40C
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1235
+ ldr r0,=1228
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -23917,7 +23784,7 @@ __wrap_ov5_021EB438:
  beq __real_ov5_021EB438
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1236
+ ldr r0,=1229
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -23934,7 +23801,7 @@ __wrap_ov5_021EB720:
  beq __real_ov5_021EB720
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1237
+ ldr r0,=1230
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -23951,7 +23818,7 @@ __wrap_ov5_021EB7F8:
  beq __real_ov5_021EB7F8
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1238
+ ldr r0,=1231
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -23968,7 +23835,7 @@ __wrap_ov5_021EB834:
  beq __real_ov5_021EB834
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1239
+ ldr r0,=1232
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -23985,7 +23852,7 @@ __wrap_ov5_021EB848:
  beq __real_ov5_021EB848
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1240
+ ldr r0,=1233
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -24002,7 +23869,7 @@ __wrap_ov5_021EB874:
  beq __real_ov5_021EB874
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1241
+ ldr r0,=1234
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -24019,7 +23886,7 @@ __wrap_ov5_021EB8B8:
  beq __real_ov5_021EB8B8
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1242
+ ldr r0,=1235
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -24036,7 +23903,7 @@ __wrap_ov5_021EB944:
  beq __real_ov5_021EB944
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1243
+ ldr r0,=1236
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -24053,7 +23920,7 @@ __wrap_ov5_021EBA0C:
  beq __real_ov5_021EBA0C
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1244
+ ldr r0,=1237
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -24070,7 +23937,7 @@ __wrap_ov5_021EBA34:
  beq __real_ov5_021EBA34
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1245
+ ldr r0,=1238
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -24087,7 +23954,7 @@ __wrap_ov5_021EBA60:
  beq __real_ov5_021EBA60
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1246
+ ldr r0,=1239
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -24104,7 +23971,7 @@ __wrap_ov5_021EBA8C:
  beq __real_ov5_021EBA8C
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1247
+ ldr r0,=1240
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -24121,7 +23988,7 @@ __wrap_ov5_021EBAD0:
  beq __real_ov5_021EBAD0
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1248
+ ldr r0,=1241
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -24138,7 +24005,7 @@ __wrap_ov5_021EBF50:
  beq __real_ov5_021EBF50
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1249
+ ldr r0,=1242
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -24155,7 +24022,7 @@ __wrap_ov5_021EC15C:
  beq __real_ov5_021EC15C
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1250
+ ldr r0,=1243
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -24172,7 +24039,7 @@ __wrap_ov5_021EC3F0:
  beq __real_ov5_021EC3F0
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1251
+ ldr r0,=1244
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -24189,7 +24056,7 @@ __wrap_ov5_021EC454:
  beq __real_ov5_021EC454
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1252
+ ldr r0,=1245
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -24206,7 +24073,7 @@ __wrap_ov5_021EC4BC:
  beq __real_ov5_021EC4BC
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1253
+ ldr r0,=1246
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -24223,7 +24090,7 @@ __wrap_ov5_021EC554:
  beq __real_ov5_021EC554
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1254
+ ldr r0,=1247
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -24240,7 +24107,7 @@ __wrap_ov5_021EC5C0:
  beq __real_ov5_021EC5C0
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1255
+ ldr r0,=1248
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -24257,7 +24124,7 @@ __wrap_ov5_021EC734:
  beq __real_ov5_021EC734
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1256
+ ldr r0,=1249
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -24274,7 +24141,7 @@ __wrap_ov5_021EC75C:
  beq __real_ov5_021EC75C
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1257
+ ldr r0,=1250
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -24291,7 +24158,7 @@ __wrap_ov5_021EC760:
  beq __real_ov5_021EC760
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1258
+ ldr r0,=1251
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -24308,7 +24175,7 @@ __wrap_ov5_021EC778:
  beq __real_ov5_021EC778
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1259
+ ldr r0,=1252
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -24325,7 +24192,7 @@ __wrap_ov5_021EC790:
  beq __real_ov5_021EC790
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1260
+ ldr r0,=1253
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -24342,7 +24209,7 @@ __wrap_ov5_021EC7B8:
  beq __real_ov5_021EC7B8
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1261
+ ldr r0,=1254
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -24359,7 +24226,7 @@ __wrap_ov5_021EC7D0:
  beq __real_ov5_021EC7D0
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1262
+ ldr r0,=1255
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -24376,7 +24243,7 @@ __wrap_ov5_021EC7F0:
  beq __real_ov5_021EC7F0
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1263
+ ldr r0,=1256
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -24393,7 +24260,7 @@ __wrap_ov5_021EC824:
  beq __real_ov5_021EC824
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1264
+ ldr r0,=1257
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -24410,7 +24277,7 @@ __wrap_ov5_021EC858:
  beq __real_ov5_021EC858
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1265
+ ldr r0,=1258
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -24427,7 +24294,7 @@ __wrap_ov5_021EC86C:
  beq __real_ov5_021EC86C
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1266
+ ldr r0,=1259
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -24444,7 +24311,7 @@ __wrap_ov5_021EC898:
  beq __real_ov5_021EC898
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1267
+ ldr r0,=1260
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -24461,7 +24328,7 @@ __wrap_ov5_021EC8EC:
  beq __real_ov5_021EC8EC
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1268
+ ldr r0,=1261
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -24478,7 +24345,7 @@ __wrap_ov5_021EC938:
  beq __real_ov5_021EC938
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1269
+ ldr r0,=1262
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -24495,7 +24362,7 @@ __wrap_ov5_021EC95C:
  beq __real_ov5_021EC95C
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1270
+ ldr r0,=1263
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -24512,7 +24379,7 @@ __wrap_ov5_021EC970:
  beq __real_ov5_021EC970
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1271
+ ldr r0,=1264
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -24529,7 +24396,7 @@ __wrap_ov5_021EC9A0:
  beq __real_ov5_021EC9A0
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1272
+ ldr r0,=1265
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -24546,7 +24413,7 @@ __wrap_ov5_021EC9E8:
  beq __real_ov5_021EC9E8
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1273
+ ldr r0,=1266
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -24563,7 +24430,7 @@ __wrap_ov5_021ECA70:
  beq __real_ov5_021ECA70
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1274
+ ldr r0,=1267
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -24580,7 +24447,7 @@ __wrap_ov5_021ECA90:
  beq __real_ov5_021ECA90
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1275
+ ldr r0,=1268
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -24597,7 +24464,7 @@ __wrap_ov5_021ECABC:
  beq __real_ov5_021ECABC
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1276
+ ldr r0,=1269
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -24614,7 +24481,7 @@ __wrap_ov5_021ECAC4:
  beq __real_ov5_021ECAC4
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1277
+ ldr r0,=1270
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -24631,7 +24498,7 @@ __wrap_ov5_021ECAF0:
  beq __real_ov5_021ECAF0
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1278
+ ldr r0,=1271
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -24648,7 +24515,7 @@ __wrap_ov5_021ECB34:
  beq __real_ov5_021ECB34
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1279
+ ldr r0,=1272
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -24665,7 +24532,7 @@ __wrap_ov5_021ECB58:
  beq __real_ov5_021ECB58
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1280
+ ldr r0,=1273
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -24682,7 +24549,7 @@ __wrap_ov5_021ECB78:
  beq __real_ov5_021ECB78
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1281
+ ldr r0,=1274
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -24699,7 +24566,7 @@ __wrap_ov5_021ECB80:
  beq __real_ov5_021ECB80
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1282
+ ldr r0,=1275
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -24716,7 +24583,7 @@ __wrap_ov5_021ECC20:
  beq __real_ov5_021ECC20
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1283
+ ldr r0,=1276
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -24733,7 +24600,7 @@ __wrap_ov5_021ECC78:
  beq __real_ov5_021ECC78
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1284
+ ldr r0,=1277
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -24750,7 +24617,7 @@ __wrap_ov5_021ECD04:
  beq __real_ov5_021ECD04
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1285
+ ldr r0,=1278
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -24767,7 +24634,7 @@ __wrap_ov5_021ECD38:
  beq __real_ov5_021ECD38
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1286
+ ldr r0,=1279
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -24784,7 +24651,7 @@ __wrap_ov5_021ECD68:
  beq __real_ov5_021ECD68
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1287
+ ldr r0,=1280
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -24801,7 +24668,7 @@ __wrap_ov5_021ECDA0:
  beq __real_ov5_021ECDA0
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1288
+ ldr r0,=1281
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -24818,7 +24685,7 @@ __wrap_ov5_021ECE18:
  beq __real_ov5_021ECE18
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1289
+ ldr r0,=1282
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -24835,7 +24702,7 @@ __wrap_ov5_021ECE30:
  beq __real_ov5_021ECE30
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1290
+ ldr r0,=1283
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -24852,7 +24719,7 @@ __wrap_ov5_021ECE34:
  beq __real_ov5_021ECE34
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1291
+ ldr r0,=1284
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -24869,7 +24736,7 @@ __wrap_ov5_021ECE38:
  beq __real_ov5_021ECE38
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1292
+ ldr r0,=1285
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -24886,7 +24753,7 @@ __wrap_ov5_021ECE3C:
  beq __real_ov5_021ECE3C
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1293
+ ldr r0,=1286
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -24903,7 +24770,7 @@ __wrap_ov5_021ECE40:
  beq __real_ov5_021ECE40
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1294
+ ldr r0,=1287
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -24920,7 +24787,7 @@ __wrap_ov5_021ECE94:
  beq __real_ov5_021ECE94
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1295
+ ldr r0,=1288
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -24937,7 +24804,7 @@ __wrap_ov5_021ECF04:
  beq __real_ov5_021ECF04
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1296
+ ldr r0,=1289
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -24954,7 +24821,7 @@ __wrap_ov5_021ECFA4:
  beq __real_ov5_021ECFA4
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1297
+ ldr r0,=1290
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -24971,7 +24838,7 @@ __wrap_ov5_021ED01C:
  beq __real_ov5_021ED01C
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1298
+ ldr r0,=1291
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -24988,7 +24855,7 @@ __wrap_ov5_021ED03C:
  beq __real_ov5_021ED03C
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1299
+ ldr r0,=1292
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -25005,7 +24872,7 @@ __wrap_ov5_021ED150:
  beq __real_ov5_021ED150
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1300
+ ldr r0,=1293
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -25022,7 +24889,7 @@ __wrap_ov5_021EDC8C:
  beq __real_ov5_021EDC8C
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1301
+ ldr r0,=1294
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -25039,7 +24906,7 @@ __wrap_ov5_021EDD94:
  beq __real_ov5_021EDD94
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1302
+ ldr r0,=1295
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -25056,7 +24923,7 @@ __wrap_ov5_021EDEB4:
  beq __real_ov5_021EDEB4
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1303
+ ldr r0,=1296
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -25073,7 +24940,7 @@ __wrap_ov5_021EDF18:
  beq __real_ov5_021EDF18
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1304
+ ldr r0,=1297
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -25090,7 +24957,7 @@ __wrap_ov5_021EDF24:
  beq __real_ov5_021EDF24
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1305
+ ldr r0,=1298
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -25107,7 +24974,7 @@ __wrap_ov5_021EDF30:
  beq __real_ov5_021EDF30
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1306
+ ldr r0,=1299
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -25124,7 +24991,7 @@ __wrap_ov5_021EE3FC:
  beq __real_ov5_021EE3FC
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1307
+ ldr r0,=1300
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -25141,7 +25008,7 @@ __wrap_ov5_021EE7C0:
  beq __real_ov5_021EE7C0
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1308
+ ldr r0,=1301
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -25158,7 +25025,7 @@ __wrap_ov5_021EF4BC:
  beq __real_ov5_021EF4BC
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1309
+ ldr r0,=1302
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -25175,7 +25042,7 @@ __wrap_ov5_021EF4F8:
  beq __real_ov5_021EF4F8
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1310
+ ldr r0,=1303
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -25192,7 +25059,7 @@ __wrap_ov5_021F0030:
  beq __real_ov5_021F0030
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1311
+ ldr r0,=1304
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -25209,7 +25076,7 @@ __wrap_ov5_021F0484:
  beq __real_ov5_021F0484
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1312
+ ldr r0,=1305
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -25226,7 +25093,7 @@ __wrap_ov5_021F0488:
  beq __real_ov5_021F0488
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1313
+ ldr r0,=1306
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -25243,7 +25110,7 @@ __wrap_ov5_021F10E8:
  beq __real_ov5_021F10E8
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1314
+ ldr r0,=1307
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -25260,7 +25127,7 @@ __wrap_ov5_021F10FC:
  beq __real_ov5_021F10FC
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1315
+ ldr r0,=1308
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -25277,7 +25144,7 @@ __wrap_ov5_021F121C:
  beq __real_ov5_021F121C
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1316
+ ldr r0,=1309
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -25294,7 +25161,7 @@ __wrap_ov5_021F134C:
  beq __real_ov5_021F134C
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1317
+ ldr r0,=1310
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -25311,7 +25178,7 @@ __wrap_ov5_021F1370:
  beq __real_ov5_021F1370
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1318
+ ldr r0,=1311
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -25328,7 +25195,7 @@ __wrap_ov5_021F17B8:
  beq __real_ov5_021F17B8
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1319
+ ldr r0,=1312
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -25345,7 +25212,7 @@ __wrap_ov5_021F17D4:
  beq __real_ov5_021F17D4
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1320
+ ldr r0,=1313
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -25362,7 +25229,7 @@ __wrap_ov5_021F1BA4:
  beq __real_ov5_021F1BA4
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1321
+ ldr r0,=1314
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -25379,7 +25246,7 @@ __wrap_ov5_021F1CC8:
  beq __real_ov5_021F1CC8
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1322
+ ldr r0,=1315
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -25396,7 +25263,7 @@ __wrap_ov5_021F1CE8:
  beq __real_ov5_021F1CE8
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1323
+ ldr r0,=1316
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -25413,7 +25280,7 @@ __wrap_ov5_021F23D0:
  beq __real_ov5_021F23D0
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1324
+ ldr r0,=1317
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -25430,7 +25297,7 @@ __wrap_ov5_021F23EC:
  beq __real_ov5_021F23EC
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1325
+ ldr r0,=1318
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -25447,7 +25314,7 @@ __wrap_ov5_021F2438:
  beq __real_ov5_021F2438
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1326
+ ldr r0,=1319
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -25464,7 +25331,7 @@ __wrap_ov5_021F247C:
  beq __real_ov5_021F247C
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1327
+ ldr r0,=1320
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -25481,7 +25348,7 @@ __wrap_ov5_021F2850:
  beq __real_ov5_021F2850
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1328
+ ldr r0,=1321
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -25498,7 +25365,7 @@ __wrap_ov5_021F2864:
  beq __real_ov5_021F2864
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1329
+ ldr r0,=1322
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -25515,7 +25382,7 @@ __wrap_ov5_021F28F4:
  beq __real_ov5_021F28F4
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1330
+ ldr r0,=1323
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -25532,7 +25399,7 @@ __wrap_ov5_021F2974:
  beq __real_ov5_021F2974
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1331
+ ldr r0,=1324
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -25549,7 +25416,7 @@ __wrap_ov5_021F2A7C:
  beq __real_ov5_021F2A7C
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1332
+ ldr r0,=1325
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -25566,7 +25433,7 @@ __wrap_ov5_021F2A98:
  beq __real_ov5_021F2A98
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1333
+ ldr r0,=1326
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -25583,7 +25450,7 @@ __wrap_ov5_021F2BD0:
  beq __real_ov5_021F2BD0
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1334
+ ldr r0,=1327
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -25600,7 +25467,7 @@ __wrap_ov5_021F2BEC:
  beq __real_ov5_021F2BEC
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1335
+ ldr r0,=1328
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -25617,7 +25484,7 @@ __wrap_ov5_021F2D20:
  beq __real_ov5_021F2D20
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1336
+ ldr r0,=1329
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -25634,7 +25501,7 @@ __wrap_ov5_021F2D3C:
  beq __real_ov5_021F2D3C
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1337
+ ldr r0,=1330
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -25651,7 +25518,7 @@ __wrap_ov5_021F3284:
  beq __real_ov5_021F3284
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1338
+ ldr r0,=1331
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -25668,7 +25535,7 @@ __wrap_ov5_021F32A0:
  beq __real_ov5_021F32A0
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1339
+ ldr r0,=1332
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -25685,7 +25552,7 @@ __wrap_ov5_021F348C:
  beq __real_ov5_021F348C
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1340
+ ldr r0,=1333
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -25702,7 +25569,7 @@ __wrap_ov5_021F34A8:
  beq __real_ov5_021F34A8
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1341
+ ldr r0,=1334
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -25719,7 +25586,7 @@ __wrap_ov5_021F37A8:
  beq __real_ov5_021F37A8
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1342
+ ldr r0,=1335
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -25736,7 +25603,7 @@ __wrap_ov5_021F37C4:
  beq __real_ov5_021F37C4
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1343
+ ldr r0,=1336
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -25753,7 +25620,7 @@ __wrap_ov5_021F3A50:
  beq __real_ov5_021F3A50
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1344
+ ldr r0,=1337
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -25770,7 +25637,7 @@ __wrap_ov5_021F3A6C:
  beq __real_ov5_021F3A6C
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1345
+ ldr r0,=1338
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -25787,7 +25654,7 @@ __wrap_ov5_021F3D00:
  beq __real_ov5_021F3D00
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1346
+ ldr r0,=1339
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -25804,7 +25671,7 @@ __wrap_ov5_021F3D1C:
  beq __real_ov5_021F3D1C
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1347
+ ldr r0,=1340
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -25821,7 +25688,7 @@ __wrap_ov5_021F3E74:
  beq __real_ov5_021F3E74
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1348
+ ldr r0,=1341
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -25838,7 +25705,7 @@ __wrap_ov5_021F3E90:
  beq __real_ov5_021F3E90
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1349
+ ldr r0,=1342
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -25855,7 +25722,7 @@ __wrap_ov5_021F4018:
  beq __real_ov5_021F4018
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1350
+ ldr r0,=1343
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -25872,7 +25739,7 @@ __wrap_ov5_021F4034:
  beq __real_ov5_021F4034
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1351
+ ldr r0,=1344
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -25889,7 +25756,7 @@ __wrap_ov5_021F47B0:
  beq __real_ov5_021F47B0
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1352
+ ldr r0,=1345
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -25906,7 +25773,7 @@ __wrap_ov5_021F47CC:
  beq __real_ov5_021F47CC
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1353
+ ldr r0,=1346
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -25923,7 +25790,7 @@ __wrap_ov5_021F4DAC:
  beq __real_ov5_021F4DAC
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1354
+ ldr r0,=1347
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -25940,7 +25807,7 @@ __wrap_ov5_021F4DC8:
  beq __real_ov5_021F4DC8
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1355
+ ldr r0,=1348
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -25957,7 +25824,7 @@ __wrap_ov5_021F4E08:
  beq __real_ov5_021F4E08
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1356
+ ldr r0,=1349
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -25974,7 +25841,7 @@ __wrap_ov5_021F4E28:
  beq __real_ov5_021F4E28
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1357
+ ldr r0,=1350
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -25991,7 +25858,7 @@ __wrap_ov5_021F5060:
  beq __real_ov5_021F5060
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1358
+ ldr r0,=1351
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -26008,7 +25875,7 @@ __wrap_ov5_021F507C:
  beq __real_ov5_021F507C
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1359
+ ldr r0,=1352
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -26025,7 +25892,7 @@ __wrap_ov5_021F50BC:
  beq __real_ov5_021F50BC
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1360
+ ldr r0,=1353
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -26042,7 +25909,7 @@ __wrap_ov5_021F50D8:
  beq __real_ov5_021F50D8
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1361
+ ldr r0,=1354
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -26059,7 +25926,7 @@ __wrap_ov5_021F5284:
  beq __real_ov5_021F5284
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1362
+ ldr r0,=1355
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -26076,7 +25943,7 @@ __wrap_ov5_021F52A0:
  beq __real_ov5_021F52A0
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1363
+ ldr r0,=1356
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -26093,7 +25960,7 @@ __wrap_ov5_021F5428:
  beq __real_ov5_021F5428
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1364
+ ldr r0,=1357
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -26110,7 +25977,7 @@ __wrap_ov5_021F5444:
  beq __real_ov5_021F5444
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1365
+ ldr r0,=1358
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -26127,7 +25994,7 @@ __wrap_ov5_021F55CC:
  beq __real_ov5_021F55CC
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1366
+ ldr r0,=1359
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -26144,7 +26011,7 @@ __wrap_ov5_021F55E8:
  beq __real_ov5_021F55E8
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1367
+ ldr r0,=1360
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -26161,7 +26028,7 @@ __wrap_ov5_021F575C:
  beq __real_ov5_021F575C
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1368
+ ldr r0,=1361
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -26178,7 +26045,7 @@ __wrap_ov5_021F5778:
  beq __real_ov5_021F5778
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1369
+ ldr r0,=1362
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -26195,7 +26062,7 @@ __wrap_ov5_021F5894:
  beq __real_ov5_021F5894
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1370
+ ldr r0,=1363
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -26212,7 +26079,7 @@ __wrap_ov5_021F58B0:
  beq __real_ov5_021F58B0
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1371
+ ldr r0,=1364
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -26229,7 +26096,7 @@ __wrap_ov5_021F5A10:
  beq __real_ov5_021F5A10
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1372
+ ldr r0,=1365
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -26246,7 +26113,7 @@ __wrap_ov5_021F5A24:
  beq __real_ov5_021F5A24
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1373
+ ldr r0,=1366
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -26263,7 +26130,7 @@ __wrap_ov5_021F5C58:
  beq __real_ov5_021F5C58
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1374
+ ldr r0,=1367
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -26280,7 +26147,7 @@ __wrap_ov5_021F5D8C:
  beq __real_ov5_021F5D8C
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1375
+ ldr r0,=1368
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -26297,7 +26164,7 @@ __wrap_ov5_021F600C:
  beq __real_ov5_021F600C
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1376
+ ldr r0,=1369
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -26314,7 +26181,7 @@ __wrap_ov5_021F6028:
  beq __real_ov5_021F6028
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1377
+ ldr r0,=1370
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -26331,7 +26198,7 @@ __wrap_ov5_021F61BC:
  beq __real_ov5_021F61BC
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1378
+ ldr r0,=1371
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -26348,7 +26215,7 @@ __wrap_ov5_021F61D8:
  beq __real_ov5_021F61D8
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1379
+ ldr r0,=1372
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -26365,7 +26232,7 @@ __wrap_ov6_022485F4:
  beq __real_ov6_022485F4
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1380
+ ldr r0,=1373
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -26382,7 +26249,7 @@ __wrap_ov6_02248608:
  beq __real_ov6_02248608
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1381
+ ldr r0,=1374
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -26399,7 +26266,7 @@ __wrap_ov6_0224892C:
  beq __real_ov6_0224892C
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1382
+ ldr r0,=1375
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -26416,7 +26283,7 @@ __wrap_ov6_02248940:
  beq __real_ov6_02248940
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1383
+ ldr r0,=1376
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -26433,7 +26300,7 @@ __wrap_sprintf:
  beq __real_sprintf
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1384
+ ldr r0,=1377
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -26450,7 +26317,7 @@ __wrap_sub_0202AED8:
  beq __real_sub_0202AED8
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1385
+ ldr r0,=1378
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -26467,7 +26334,7 @@ __wrap_sub_0202AEF0:
  beq __real_sub_0202AEF0
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1386
+ ldr r0,=1379
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -26484,7 +26351,7 @@ __wrap_sub_0202AFD4:
  beq __real_sub_0202AFD4
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1387
+ ldr r0,=1380
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -26501,7 +26368,7 @@ __wrap_sub_020363A0:
  beq __real_sub_020363A0
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1388
+ ldr r0,=1381
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -26518,7 +26385,7 @@ __wrap_sub_020391DC:
  beq __real_sub_020391DC
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1389
+ ldr r0,=1382
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -26535,7 +26402,7 @@ __wrap_sub_02039298:
  beq __real_sub_02039298
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1390
+ ldr r0,=1383
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -26552,7 +26419,7 @@ __wrap_sub_0203A418:
  beq __real_sub_0203A418
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1391
+ ldr r0,=1384
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -26569,7 +26436,7 @@ __wrap_sub_0203CA40:
  beq __real_sub_0203CA40
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1392
+ ldr r0,=1385
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -26586,7 +26453,7 @@ __wrap_sub_0203CBE0:
  beq __real_sub_0203CBE0
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1393
+ ldr r0,=1386
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -26603,7 +26470,7 @@ __wrap_sub_0203CC14:
  beq __real_sub_0203CC14
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1394
+ ldr r0,=1387
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -26620,7 +26487,7 @@ __wrap_sub_020545EC:
  beq __real_sub_020545EC
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1395
+ ldr r0,=1388
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -26637,7 +26504,7 @@ __wrap_sub_020559DC:
  beq __real_sub_020559DC
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1396
+ ldr r0,=1389
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -26654,7 +26521,7 @@ __wrap_sub_02056B30:
  beq __real_sub_02056B30
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1397
+ ldr r0,=1390
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -26671,7 +26538,7 @@ __wrap_sub_02056BDC:
  beq __real_sub_02056BDC
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1398
+ ldr r0,=1391
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -26688,7 +26555,7 @@ __wrap_sub_02056C18:
  beq __real_sub_02056C18
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1399
+ ldr r0,=1392
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -26705,7 +26572,7 @@ __wrap_sub_0205B2D4:
  beq __real_sub_0205B2D4
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1400
+ ldr r0,=1393
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -26722,7 +26589,7 @@ __wrap_sub_0205BEA8:
  beq __real_sub_0205BEA8
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1401
+ ldr r0,=1394
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -26739,7 +26606,7 @@ __wrap_sub_0206184C:
  beq __real_sub_0206184C
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1402
+ ldr r0,=1395
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -26756,7 +26623,7 @@ __wrap_sub_02061AB4:
  beq __real_sub_02061AB4
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1403
+ ldr r0,=1396
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -26773,7 +26640,7 @@ __wrap_sub_02061B48:
  beq __real_sub_02061B48
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1404
+ ldr r0,=1397
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -26790,7 +26657,7 @@ __wrap_sub_02061BF0:
  beq __real_sub_02061BF0
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1405
+ ldr r0,=1398
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -26807,7 +26674,7 @@ __wrap_sub_02061C48:
  beq __real_sub_02061C48
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1406
+ ldr r0,=1399
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -26824,7 +26691,7 @@ __wrap_sub_02062764:
  beq __real_sub_02062764
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1407
+ ldr r0,=1400
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -26841,7 +26708,7 @@ __wrap_sub_020627B4:
  beq __real_sub_020627B4
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1408
+ ldr r0,=1401
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -26858,7 +26725,7 @@ __wrap_sub_0206285C:
  beq __real_sub_0206285C
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1409
+ ldr r0,=1402
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -26875,7 +26742,7 @@ __wrap_sub_02062880:
  beq __real_sub_02062880
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1410
+ ldr r0,=1403
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -26892,7 +26759,7 @@ __wrap_sub_02062A0C:
  beq __real_sub_02062A0C
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1411
+ ldr r0,=1404
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -26909,7 +26776,7 @@ __wrap_sub_02062A14:
  beq __real_sub_02062A14
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1412
+ ldr r0,=1405
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -26926,7 +26793,7 @@ __wrap_sub_02062ACC:
  beq __real_sub_02062ACC
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1413
+ ldr r0,=1406
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -26943,7 +26810,7 @@ __wrap_sub_02062AF0:
  beq __real_sub_02062AF0
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1414
+ ldr r0,=1407
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -26960,7 +26827,7 @@ __wrap_sub_02062B68:
  beq __real_sub_02062B68
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1415
+ ldr r0,=1408
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -26977,7 +26844,7 @@ __wrap_sub_02062BA4:
  beq __real_sub_02062BA4
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1416
+ ldr r0,=1409
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -26994,7 +26861,7 @@ __wrap_sub_02062C18:
  beq __real_sub_02062C18
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1417
+ ldr r0,=1410
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -27011,7 +26878,7 @@ __wrap_sub_02062C3C:
  beq __real_sub_02062C3C
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1418
+ ldr r0,=1411
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -27028,7 +26895,7 @@ __wrap_sub_02062CF8:
  beq __real_sub_02062CF8
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1419
+ ldr r0,=1412
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -27045,7 +26912,7 @@ __wrap_sub_02062D4C:
  beq __real_sub_02062D4C
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1420
+ ldr r0,=1413
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -27062,7 +26929,7 @@ __wrap_sub_02062DFC:
  beq __real_sub_02062DFC
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1421
+ ldr r0,=1414
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -27079,7 +26946,7 @@ __wrap_sub_02062E94:
  beq __real_sub_02062E94
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1422
+ ldr r0,=1415
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -27096,7 +26963,7 @@ __wrap_sub_02062EC8:
  beq __real_sub_02062EC8
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1423
+ ldr r0,=1416
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -27113,7 +26980,7 @@ __wrap_sub_02062F64:
  beq __real_sub_02062F64
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1424
+ ldr r0,=1417
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -27130,7 +26997,7 @@ __wrap_sub_02062F7C:
  beq __real_sub_02062F7C
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1425
+ ldr r0,=1418
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -27147,7 +27014,7 @@ __wrap_sub_0206326C:
  beq __real_sub_0206326C
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1426
+ ldr r0,=1419
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -27164,7 +27031,7 @@ __wrap_sub_02063E18:
  beq __real_sub_02063E18
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1427
+ ldr r0,=1420
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -27181,7 +27048,7 @@ __wrap_sub_02063EBC:
  beq __real_sub_02063EBC
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1428
+ ldr r0,=1421
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -27198,7 +27065,7 @@ __wrap_sub_020656AC:
  beq __real_sub_020656AC
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1429
+ ldr r0,=1422
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -27215,7 +27082,7 @@ __wrap_sub_02069238:
  beq __real_sub_02069238
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1430
+ ldr r0,=1423
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -27232,7 +27099,7 @@ __wrap_sub_0206A218:
  beq __real_sub_0206A218
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1431
+ ldr r0,=1424
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -27249,7 +27116,7 @@ __wrap_sub_0206DC6C:
  beq __real_sub_0206DC6C
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1432
+ ldr r0,=1425
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -27266,7 +27133,7 @@ __wrap_NNS_FndFreeToExpHeap:
  beq __real_NNS_FndFreeToExpHeap
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1433
+ ldr r0,=1426
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -27283,7 +27150,7 @@ __wrap_NNS_FndAllocFromExpHeapEx:
  beq __real_NNS_FndAllocFromExpHeapEx
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1434
+ ldr r0,=1427
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -27300,7 +27167,7 @@ __wrap_MI_CpuFill8:
  beq __real_MI_CpuFill8
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1435
+ ldr r0,=1428
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -27317,7 +27184,7 @@ __wrap_MI_CpuCopy8:
  beq __real_MI_CpuCopy8
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1436
+ ldr r0,=1429
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -27334,7 +27201,7 @@ __wrap_MI_UncompressLZ8:
  beq __real_MI_UncompressLZ8
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1437
+ ldr r0,=1430
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
@@ -27351,7 +27218,7 @@ __wrap_MapMatrix_Load:
  beq __real_MapMatrix_Load
  push {r0-r5,r12,lr}
  vpush {d0-d7}
- ldr r0,=1438
+ ldr r0,=1431
  mov r1,lr
  bl P3DS_ProfEnter
  str r0,[sp,#92]
