@@ -301,6 +301,9 @@ b2_sprites=0         (1 = SoulSilver's Black 2 / White 2 animated Pokemon sprite
                       Needs sdmc:/3ds/platinum3ds/b2sprites.bin, made from your own Black 2 / White 2 ROM by SoulSilver's
                       tools/b2sprites/build_pack.sh (the builder's Black 2 step); SoulSilver's sdmc:/3ds/soulsilver3ds/b2sprites.bin
                       is used when Platinum's folder has none. Read once per battle; no pack = the game's own sprites)
+b2_back_scale=200    (with b2_sprites: size of your own Pokemon's back sprite in battle, in percent. 200 = Black 2's own
+                      battle size (its back sprites are made at half resolution and drawn 2x); 100 = the old 1:1 look.
+                      Move-effect copies (stat changes, Intimidate, tints) follow the same size, cropped to the game's 80x80 box)
 battle_anim_speed=0  (1 = skip plain move animations; Fly/Dig/Dive/Bounce/Shadow Force/Transform/Substitute/Minimize still play)
 Run 76
   battle_anim_speed=2  (also makes the HP bar drain 3x faster; damage and end values unchanged)

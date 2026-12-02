@@ -636,7 +636,8 @@ extern int P3DS_CfgInt(const char *, int);
 extern int __real_VramTransfer_Request(int type, unsigned dest, void *buf, unsigned size); extern void __real_VramTransfer_Process(void);
 static unsigned vtReq, vtFail, vtProc, vtMaxPer, vtPer; static u64 vtT;
 static void vtLog(void) { u64 now = svcGetSystemTick(); if (now - vtT > 268111856ull * 2) { vtT = now; static int vt = -1; if (vt < 0) vt = 0 /* vram_trace: debug option removed */; /* run 66: cached */ if (vt) PSPNativeMemLog("[VXFER] 2s: requests %u failed %u process %u max/frame %u", vtReq, vtFail, vtProc, vtMaxPer); vtReq = vtFail = vtProc = vtMaxPer = 0; } }
-int __wrap_VramTransfer_Request(int type, unsigned dest, void *buf, unsigned size) { int r = __real_VramTransfer_Request(type, dest, buf, size); vtReq++; vtPer++; if (!r) vtFail++; return r; }
+extern void *SS3DS_B2VramCopy(int type, u32 dst, void *src, u32 size); /* b2sprites.c: move-effect copies of a Black 2 battler */
+int __wrap_VramTransfer_Request(int type, unsigned dest, void *buf, unsigned size) { buf = SS3DS_B2VramCopy(type, dest, buf, size); int r = __real_VramTransfer_Request(type, dest, buf, size); vtReq++; vtPer++; if (!r) vtFail++; return r; }
 /* run 63 heap_watch=<decimal address> (debug, default 0): log every game heap alloc covering that address and every
    free of a block starting up to 64 KiB below it, with the caller (finds use-after-free / reuse of a watched object). */
 extern void *__real_Heap_Alloc(u32 h, u32 n); extern void *__real_Heap_AllocAtEnd(u32 h, u32 n); extern void __real_Heap_Free(void *p); extern void __real_Heap_FreeExplicit(u32 h, void *p);
