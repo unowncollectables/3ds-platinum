@@ -50,10 +50,10 @@
 +    if (d->partialDraw) { /* the game's window over its own 80x80 box: clip our quad to it */
 +        int wx0 = d->xCenter - 40 + d->drawXOffset + d->xOffset, wy0 = d->yCenter - 40 + d->drawYOffset + d->yOffset - p->shadow.height;
 +        int wx1 = wx0 + d->drawWidth, wy1 = wy0 + d->drawHeight;
-+        if (wx0 > x0) { u0 += hf ? -(wx0 - x0) : (wx0 - x0); x0 = wx0; }
-+        if (wx1 < x1) { u1 -= hf ? -(x1 - wx1) : (x1 - wx1); x1 = wx1; }
-+        if (wy0 > y0) { v0 += wy0 - y0; y0 = wy0; }
-+        if (wy1 < y1) { v1 -= y1 - wy1; y1 = wy1; }
++        if (wx0 > x0) { int du = (wx0 - x0) * 256 / sx; u0 += hf ? -du : du; x0 = wx0; } /* screen px -> texels (2x back sprites) */
++        if (wx1 < x1) { int du = (x1 - wx1) * 256 / sx; u1 -= hf ? -du : du; x1 = wx1; }
++        if (wy0 > y0) { v0 += (wy0 - y0) * 256 / sy; y0 = wy0; }
++        if (wy1 < y1) { v1 -= (y1 - wy1) * 256 / sy; y1 = wy1; }
 +        if (x1 <= x0 || y1 <= y0) {
 +            return TRUE;
 +        }

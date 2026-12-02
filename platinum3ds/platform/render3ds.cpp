@@ -543,10 +543,15 @@ extern "C" void P3DS_Toast(const char*t){snprintf(toastText,sizeof toastText,"%s
    debris flecks at 3 parallax depths + 6 near-camera dust motes. Deterministic seed, capped counts, alpha-blended
    (dark violet / grey), per-eye shift by depth so it sits behind/in front in stereo. Visual only. */
 extern "C" int P3DS_CurMap,P3DS_InField,P3DS_StereoShiftNow(void); extern "C" volatile int P3DS_MmMap,P3DS_SumOpen; extern "C" volatile int P3DS_MoveHint[24]; extern "C" int P3DS_InBattle;
+/* 2026-12-01 (Discord report: the tint stopped at the DS picture's edges): the wide-view side strips get the same tint.
+   gpuscale.c strips() reads P3DS_TodTintCol / P3DS_TodTintA (0 = none) and P3DS_TodTintAt (tick of the last call). */
+extern "C" { volatile u32 P3DS_TodTintCol; volatile int P3DS_TodTintA; volatile u64 P3DS_TodTintAt; }
 static void drawTodTint(u32*img){/* run 76 tod_tint: soft evening/night tint on the DS picture outdoors (off by default) */
+ P3DS_TodTintA=0;P3DS_TodTintAt=svcGetSystemTick();
  extern int P3DS_MapOutdoor;if(!P3DS_InField||!P3DS_MapOutdoor)return;if(!P3DS_CfgInt("tod_tint",0))return;
  static const int ch[5]={0,7,12,18,22};int ct=P3DS_CfgInt("cheat_time",0);int h;if(ct>0&&ct<5)h=ch[ct];else{time_t t=time(nullptr);struct tm*lt=localtime(&t);h=lt?lt->tm_hour:12;}
  u32 col;int a;if(h>=17&&h<20){col=0x003060E0u;a=2;}else if(h>=20||h<4){col=0x00801810u;a=3;}else if(h<7){col=0x00A07090u;a=1;}else return;topTouch();
+ P3DS_TodTintCol=col;P3DS_TodTintA=a;
  const unsigned cr=(col&255)*a,cg=((col>>8)&255)*a,cb=((col>>16)&255)*a,ia=16-a;
  for(int i=0;i<256*192;i++){u32 d=img[i];img[i]=(d&0xFF000000u)|(((d&255)*ia+cr)>>4)|(((((d>>8)&255)*ia+cg)>>4)<<8)|(((((d>>16)&255)*ia+cb)>>4)<<16);}}
 static void drawDwDebris(u32*img,int eye){
@@ -923,24 +928,27 @@ static void wideWeather(){
 static void wideWeatherRun(){memset(P3DS_WeatherObj,0,sizeof P3DS_WeatherObj);wideWeather();}
 /* run 55 wide_fill=1 (default; only with wideview on, 1.25x mode): every screen WITHOUT real wide 3D strips (battles,
    title, bag/party/Pokedex/summary menus, field screens whose 3D is off) fills the side areas with the centre
-   picture's own edge, mirrored and softened (box blur 9x9, 80% brightness) instead of black bars. Built from the same
-   frame's final picture, so fades/flashes follow; nothing is stretched, the centre stays native size. 0 = black bars. */
+   picture's own edge colour where that edge is plain, else black (2026-12-01; it was a mirrored, blurred copy of the edge,
+   see wideFill). Built from the same frame's final picture, so fades/flashes follow; nothing is stretched. 0 = black bars. */
 extern "C" { u32 P3DS_WideFillBuf[64*192]; int P3DS_CfgInt(const char*,int); extern int P3DS_InIntroMovie; }
 static int wideFillCfg(){static int v=-1;if(v<0){v=P3DS_CfgInt("wide_fill",1)!=0; /* 2026-11-05 default 1 (Nathan: the whole game wide) */PSPNativeMemLog("[WIDE] wide_fill=%d",v);}return v&&!P3DS_InIntroMovie;} /* 2026-11-18: never in the intro movie (Nathan: the blurred edges looked wrong); its sides stay dark */
 extern "C" int P3DS_WideEdgeClamp; /* ss3ds_widescreens.c: this screen continues its own edge column sideways (no mirror, no blur) */
-static void wideFill(const u32*C){static u16 acc[3][64*192];
- if(P3DS_WideEdgeClamp){for(int y=0;y<192;y++)for(int side=0;side<2;side++){const u32 q=C[y*256+(side?255:0)];const u32 c=((q&255)<<24)|(((q>>8)&255)<<16)|(((q>>16)&255)<<8)|0xFFu;for(int i=0;i<32;i++)P3DS_WideFillBuf[y*64+side*32+i]=c;}return;}
- /* mirror: left strip col i (DS x -32+i) <- x 31-i, right strip col i (DS x 256+i) <- x 255-i; horizontal 9-tap box */
- for(int y=0;y<192;y++){const u32*row=C+y*256;
-  for(int side=0;side<2;side++){int tmp[3][41];
-   for(int i=-4;i<37;i++){int ii=i<0?0:i>31?31:i;int sx=side?255-ii:31-ii;u32 c=row[sx];tmp[0][i+4]=c&255;tmp[1][i+4]=(c>>8)&255;tmp[2][i+4]=(c>>16)&255;}
-   for(int ch=0;ch<3;ch++){int sum=0;for(int k=0;k<9;k++)sum+=tmp[ch][k];for(int i=0;i<32;i++){acc[ch][y*64+side*32+i]=(u16)sum;sum+=tmp[ch][i+9]-tmp[ch][i];}}}}
- /* vertical 9-tap box, x 0.8 */
- for(int x=0;x<64;x++){int sum[3]={0,0,0};
-  for(int k=-4;k<=4;k++){int yy=k<0?0:k;for(int ch=0;ch<3;ch++)sum[ch]+=acc[ch][yy*64+x];}
-  for(int y=0;y<192;y++){int v[3];for(int ch=0;ch<3;ch++){v[ch]=sum[ch]*8/(81*10);if(v[ch]>255)v[ch]=255;}
-   P3DS_WideFillBuf[y*64+x]=((u32)v[0]<<24)|((u32)v[1]<<16)|((u32)v[2]<<8)|0xFF;
-   int ya=y+5>191?191:y+5,yr=y-4<0?0:y-4;for(int ch=0;ch<3;ch++)sum[ch]+=acc[ch][ya*64+x]-acc[ch][yr*64+x];}}
+/* 2026-12-01 wide audit (Nathan: nothing doubled or mismatched): the mirrored, blurred copy of the picture edge is gone. It showed
+   panels, icons and text a second time beside the screen (Pokeathlon event record, Alph puzzle, mailbox, Union Room, GTS...) and
+   darkened plain colours (Pal Pad, Vs. Recorder). Each side of a screen without a wide layout now either continues the picture's own
+   edge colour row by row, when that edge is plain (the 4 outermost pixels of a row are one colour on nearly every row: plain fills,
+   vertical gradients, frames running down the edge), or stays black. Never a copy of the picture. The choice has hysteresis
+   (on at >= 183 plain rows, off below 170) so an animated edge cannot make a side flicker; it is logged once per screen and side. */
+extern "C" const char*P3DS_WideScreenName;
+static void wideFill(const u32*C){static bool clampOn[2];static const char*lastNm;static int lastLog[2]={-1,-1};
+ if(lastNm!=P3DS_WideScreenName){lastNm=P3DS_WideScreenName;lastLog[0]=lastLog[1]=-1;}
+ for(int side=0;side<2;side++){int plain=0;
+  for(int y=0;y<192;y++){const u32*r=C+y*256+(side?252:0);const u32 c=r[0]&0xFFFFFFu;plain+=(r[1]&0xFFFFFFu)==c&&(r[2]&0xFFFFFFu)==c&&(r[3]&0xFFFFFFu)==c;}
+  if(plain>=183)clampOn[side]=true;else if(plain<170)clampOn[side]=false;
+  const bool clamp=P3DS_WideEdgeClamp||clampOn[side];
+  if(lastLog[side]!=(int)clamp){lastLog[side]=clamp;PSPNativeMemLog("[WIDE] plain sides: %s %s side %s (%d of 192 rows plain at the edge)",P3DS_WideScreenName&&*P3DS_WideScreenName?P3DS_WideScreenName:"unnamed",side?"right":"left",clamp?"continues the edge colour":"black",plain);}
+  for(int y=0;y<192;y++){u32 c=0xFFu;if(clamp){const u32 q=C[y*256+(side?255:0)];c=((q&255)<<24)|(((q>>8)&255)<<16)|(((q>>16)&255)<<8)|0xFFu;}
+   for(int i=0;i<32;i++)P3DS_WideFillBuf[y*64+side*32+i]=c;}}
 }
 /* run 21: wide Pokedex / PC strips without mirroring or blur (only things that continue cleanly are extended).
    The background is rebuilt, not copied: the frame's most common colour, plus grid lines when one colour forms

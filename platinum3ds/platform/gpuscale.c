@@ -409,6 +409,14 @@ static void strips(C3D_RenderTarget *t, int eye) {
         if (fDir == 1) { r += (255 - r) * fAmt / 16; g += (255 - g) * fAmt / 16; b += (255 - b) * fAmt / 16; } else { r -= r * fAmt / 16; g -= g * fAmt / 16; b -= b * fAmt / 16; }
         sLin[i] = (r << 24) | (g << 16) | (b << 8) | 0xFF; }
     { extern u32 P3DS_WeatherObj[]; extern int P3DS_WeatherOn; if (P3DS_WeatherOn && !fAmt) for (unsigned i = 0; i < 64 * 192; i++) if (P3DS_WeatherObj[i]) sLin[i] = P3DS_WeatherObj[i]; } /* run 70 wide_weather */
+    { /* 2026-12-01 tod_tint in the side strips too (render3ds.cpp drawTodTint sets these; same mix: (c*(16-a) + col*a) / 16) */
+        extern volatile u32 P3DS_TodTintCol; extern volatile int P3DS_TodTintA; extern volatile u64 P3DS_TodTintAt;
+        const int a = P3DS_TodTintA; const u32 col = P3DS_TodTintCol;
+        if (a > 0 && a < 16 && fAmt < 16 && (sLin != src || fAmt) && svcGetSystemTick() - P3DS_TodTintAt < 268111ull * 200) { /* set within 200 ms */
+            const unsigned cr = (col & 255) * a, cg = ((col >> 8) & 255) * a, cb = ((col >> 16) & 255) * a, ia = 16 - a;
+            for (unsigned i = 0; i < 64 * 192; i++) { const u32 c = sLin[i];
+                sLin[i] = ((((c >> 24) * ia + cr) >> 4) << 24) | (((((c >> 16) & 255) * ia + cg) >> 4) << 16) | (((((c >> 8) & 255) * ia + cb) >> 4) << 8) | (c & 255); } }
+    }
     P3DS_DcFlush(sLin, 64 * 192 * 4);
     C3D_SyncDisplayTransfer(sLin, GX_BUFFER_DIM(64, 256), sTx->data, GX_BUFFER_DIM(64, 256), TEX_FLAGS);
     C3D_FrameDrawOn(t);
