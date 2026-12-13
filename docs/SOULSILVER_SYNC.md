@@ -106,3 +106,49 @@ rows did nothing (or showed Johto content). Now fed from Platinum's game code:
 
 Checked and not needed on Platinum: 0197 (grey title options: Platinum only lists Ranger / Wii rows when such a device is
 found, which never happens on a 3DS), 0226 steady music (HGSS soundplates), 0279 party move cache (Platinum's own HM check).
+
+## Second sync (2026-12-13): SoulSilver 08b73fd..5a81efe
+
+SoulSilver commits after the first sync, sorted. Branch `claude/project-thread-u1gbx7`.
+
+### Ported (adapted for Platinum)
+
+| SoulSilver | What | Platinum |
+|---|---|---|
+| 44b1ab5, 7722d4c, 59c2596, 5a81efe, patch 0316 | Native wide: 400x240 overworld at 1:1 (`native_wide` FIELD), 1:1 fixed battles/menus (ALL), edge colours, touch mapping, wide-cull box test, weather parked-OAM fix | `render3ds.cpp` hand port (Platinum's settings rows, lower menu and wide layouts kept), `g3gpu.c` / `g3soft.cpp` / `gpuscale.c` merged, `native-stack-render_g3_handler.cpp.patch` WideCull==2 box. The bottom screen stays portrait while the Platinum lower menu is up. LOOK tab rows "Native wide" and "Bottom size" |
+| 5a81efe | Bottom size (`bottom_1x`): DS touch screen at 1:1 | `P3DS_MapTouch` in `main3ds.c`; sharp hint text off in 1:1 |
+| 08d55bf | 60 fps battles (`fps60_battle`, default OFF) | `gpuscale.c` `P3DS_Fps60Scene`; BATTLE tab row |
+| f8cf81d | 3D slider dead zone (on >= 0.08, off <= 0.03) | `p3dsSliderDz`, Platinum's `stereo_fake_toggle` kept |
+| (several) | `[HITCH]` lines for slow frames, `present-start` crumb | `main3ds.c` `P3DS_ReportGap` |
+| 3c185e9, c420073 | Battle Y companion only while a battle is live | `render3ds.cpp` cyOpen check |
+
+### Already in Platinum
+
+Black 2 sprites (e7ffaa8, 4329edb, 042ee0f, 11f909f, 08fe5c1: PR #45/#46), camera zoom (1926506), plain-edge wide fill (18f7d09).
+
+### SoulSilver only
+
+- README edits (663ed33): SoulSilver's own text.
+- JOHTO panel, panel handles, Bag/Party panel (d3c7374, acdc1a5, 1975827, 3e4b78c, d231bac): HGSS touch-screen UI; Platinum uses its own lower menu.
+- Pokewalker shiny lock (fb858b9): HGSS has the Pokewalker, Platinum does not.
+- Thunder Stone fixes (15ac2ab, 6ddd62b): HGSS item scripts.
+- b2sprites builder (e7fcd10): lives in SoulSilver's tools / patch-builder, not in this repo.
+
+### Needs its own Platinum version (not in this sync)
+
+Visible-wild behaviours (patches 0301-0305), town life (0309-0311), daily/weekly tasks (0312), DexNav (0313) and the doubles
+target type hint (0306) are game-side patches against HGSS code. Each needs the matching pokeplatinum hook written first
+(for 0306 the target-select menu in `battle_subscreen.c`, next to the move-hint hook).
+
+### Test card (log.txt)
+
+Back up `platinum.sav` first. With every new row OFF the game should look and log as before.
+
+1. Boot: `[FPS60] fps60_battle=0`, no new errors.
+2. L+R+Y > LOOK > Native wide FIELD (wideview on), walk around: `[NATIVE] settings native_wide=1`, then `[NATIVE] 400x240 field eyes=...`.
+   Expect more world at 1:1, buildings at the sides drawn (no pop-in band), weather in the sides without a stray tile.
+3. Native wide ALL, open a battle and the bag: `[NATIVE] fixed screen eyes=...` and `[NATIVE] 1x fixed top=...` lines; 256x192 centre with edge colour fill.
+4. Bottom size 1:1: `[NATIVE] bottom_1x=1`; tap menu buttons near their edges (touch should land where you tap), lower menu still full size.
+5. BATTLE > 60 fps battles ON, start a battle: `[FPS60] fps60_battle=1 from settings`, smoother 3D in battle, no flicker on the switch back to the field.
+6. 3D slider at its lowest notch: stays flat; slide up: one `[STEREO] on (slider 0.xx)`.
+7. Any slow frame shows `[HITCH]`; send those lines if something stutters.

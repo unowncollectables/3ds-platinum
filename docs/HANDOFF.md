@@ -26,6 +26,17 @@
 
 Dated entries, newest first. See AGENTS.md for the rules and PROGRESS.md for the full run log.
 
+## 2026-12-13 — Second SoulSilver sync (Claude, branch `claude/project-thread-u1gbx7`)
+- SoulSilver commits 08b73fd..5a81efe sorted and ported; full list, what stays SoulSilver-only and the test card are in
+  `docs/SOULSILVER_SYNC.md` ("Second sync").
+- New rows, all default OFF: LOOK > Native wide (`native_wide`), LOOK > Bottom size (`bottom_1x`), BATTLE > 60 fps battles
+  (`fps60_battle`); generic rows 136-138 with kGenDef entries. Always on: 3D slider dead zone, `[HITCH]` lines, battle Y only
+  while a battle is live. No save change.
+- **Not built** (no devkitARM in the cloud). gpuscale.c, g3gpu.c, main3ds.c, logring.c and ss3ds_gametext.c pass a host
+  `clang -fsyntax-only` against libctru/citro3d headers; render3ds.cpp and g3soft.cpp were checked by diff and brace count
+  only. Rebuild render3ds.o, g3soft.o, g3gpu.o, gpuscale.o, main3ds.o, logring.o, ss3ds_gametext.o and the g3_handler
+  native patch target.
+
 ## 2026-10-27 — Run 119: shiny suite extras (Claude, branch `claude/run119-shiny-extras`)
 - The rest of the plan's shiny hunting suite (Part 2.1). Four new settings rows, all default OFF; with them OFF the game runs exactly as Run 118 (the hunt panel just shows more lines when `shiny_suite` is on). No save format change, nothing written to the save.
 - `shiny_rate` (Hunt "Shiny odds": 1/8192 original, 1/4096, 1/2048, 1/1024). CreateWildMon (overlay006 wild_encounters.c) asks `P3DS_ShinyRoll()` (hunt.c); a yes takes the game's own shiny path (the one `cheat_shiny` and the Poke Radar use, Synchronize/Cute Charm kept). The extra roll is a port xorshift, never the game's LCRNG, sized so it plus the game's own 1/8192 gives exactly the chosen odds (tools/hunt_test.c checks 20M rolls per setting). Covers grass, surf, fishing, Honey trees and scripted wild battles; not gifts or eggs. Applies at once.

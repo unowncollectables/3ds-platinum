@@ -86,6 +86,16 @@ PICTURE
                     the overworld, not mirrored, not blurred; fades/brightness follow). Sprites are not continued.
                     Costs about 0.3-1 ms per frame (unchanged frames reuse the last strips). 0 = off (wide_fill / black
                     bars as before). Default 1.
+  native_wide=0     (2026-12 SoulSilver sync) Experimental. L+R+Y > LOOK > Native wide. Needs wideview=1.
+                    OFF (0) keeps the usual 1.25x picture. FIELD (1) shows the 400x240 overworld at 1:1 (more world,
+                    sprites look smaller). ALL (2) also shows battles, menus and movies at 1:1 on the top screen
+                    (256x192 centre, edges filled from the picture's own edge colours, some screens have black borders).
+                    Only the 3D overworld shows extra scenery; some effects stop at the DS edges. Default 0.
+                    Log: [NATIVE] lines.
+  bottom_1x=0       (2026-12 SoulSilver sync) L+R+Y > LOOK > Bottom size. FULL (0, default) fills the 320x240 touch
+                    screen as before. 1:1 (1) centres the DS's 256x192 touch screen at its own pixels; taps in the
+                    margins are ignored. The lower menu, port settings and catch overlay keep full size. Independent
+                    of native_wide.
   encounter_test=1  (run 65, DEBUG ONLY) every step on any tile starts a wild grass battle. Default 0. Leave off.
   fog3d=1           DS 3D fog (Route 210 etc.; also in the wide view sides). 1 = done by the 3DS GPU's fog unit,
                     practically free. 2 = the run 55 exact method (much slower, about 6-10 ms per frame in fog areas
@@ -102,6 +112,10 @@ PICTURE
   res3d_test=0        (2 = try the 2x-supersampled "sharp 3D" again (smoother 3D edges); it was disabled in run 52 after garbage on hardware; run 49 fixed the depth cause. Test only; needs a restart. Look at [3DRES] lines in log.txt)
   tex_postvblank=1  3D sprites pick up their new picture in the same frame (fixes the one-frame coloured box
                     when getting on the bike, and late sprite frames). 0 = off. Default 1.
+  fps60_battle=0    (2026-12 SoulSilver sync) L+R+Y > BATTLE > 60 fps battles. 1 = the same in-between 3D pictures as
+                    the 60 fps overworld, while a battle runs. Default 0. Log: [FPS60] fps60_battle=.
+                    (Also from the sync, always on: the 3D slider now switches 3D on above about 8% and off below 3%,
+                    so the lowest notch stays flat (log [STEREO] on (slider ...)); slow frames log a [HITCH] line.)
   stereo_depth=1    3D-slider depth for the 3D scene. 0 = flat 3D layer. Default 1.
 
 SPEED (all safe defaults; only change if something looks wrong)

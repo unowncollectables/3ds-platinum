@@ -1507,3 +1507,9 @@ MAP -> Bag on Key Items; wide_dirty mismatch localised (battler sprite pixel, li
   the builder report a conflict). Badges still gate each move; nothing is written to the save.
 - Not covered: Fly, Flash, Defog, Rock Climb, which are only offered from the party menu for a Pokemon that knows them (that menu has 4
   field-move text slots, so adding more needs layout work). Not compiled here (no devkitARM); needs a builder run.
+
+## Second SoulSilver sync (2026-12-13)
+- SoulSilver 08b73fd..5a81efe: native wide (FIELD/ALL), bottom size 1:1, 60 fps battles, 3D slider dead zone, [HITCH] tracing,
+  battle Y only in live battles. Sorted list and test card in docs/SOULSILVER_SYNC.md. All new rows default OFF.
+- No measurements yet: not compiled here (no devkitARM). Record native_wide FIELD frame times and fps60_battle End avg from the
+  first hardware log.
