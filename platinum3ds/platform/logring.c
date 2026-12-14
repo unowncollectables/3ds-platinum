@@ -91,7 +91,7 @@ static void flushOnce(int lock) {
 /* 2026-11-22 (sound dead after ~15 soft resets): the writer used to be a detached thread that never ended, so it was still alive
    when the process exited on every soft reset. It now leaves its loop on logStop and hardExit joins it (P3DS_LogStopWriter). */
 static volatile int logStop;
-static void writer(void *p) { (void)p; P3DS_ThreadGuard("logwriter"); while (!logStop) { svcSleepThread(100000000LL); flushOnce(1); } }
+static void writer(void *p) { (void)p; P3DS_ThreadGuard("logwriter"); while (!logStop) { svcSleepThread(100000000LL); flushOnce(1); { extern void P3DS_TaskFlush(int); P3DS_TaskFlush(0); } } } /* daily_tasks: background tasks.txt write (SoulSilver 0312) */
 static void useCount(const char *line);
 static char tailBuf[8][112]; static unsigned tailN; /* last 8 written (non-detail) lines, shown on the crash screen */
 volatile unsigned P3DS_LogLines, P3DS_LogBytes; /* run 113: every line, shown or hidden detail ([BATT] reports them per battle) */

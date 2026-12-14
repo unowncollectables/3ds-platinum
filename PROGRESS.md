@@ -1513,3 +1513,10 @@ MAP -> Bag on Key Items; wide_dirty mismatch localised (battler sprite pixel, li
   battle Y only in live battles. Sorted list and test card in docs/SOULSILVER_SYNC.md. All new rows default OFF.
 - No measurements yet: not compiled here (no devkitARM). Record native_wide FIELD frame times and fps60_battle End avg from the
   first hardware log.
+
+## Second sync, game-side features (2026-12-14)
+- Visible-wild behaviours, doubles target type hint, town life, daily/weekly tasks, DexNav: Platinum versions of SoulSilver
+  0301-0306 and 0309-0313. Rows 139-141 (town_life, dexnav, daily_tasks) default OFF; behaviours ride on wild_vis_alive, the target
+  hint on type_hint. Details and test card: docs/SOULSILVER_SYNC.md.
+- No measurements: not compiled here. From the first hardware log, record field frame times with wild_vis + wild_vis_alive + town_life ALL
+  against the same route with them OFF, and the tasks.txt write times (`[TASK] write ... time=`).

@@ -39,6 +39,8 @@ extern "C" { extern volatile unsigned P3DS_TileKeys;extern volatile int P3DS_Til
 #include "ss3ds_mobilepc.h"
 #include "ss3ds_slot2.h"
 #include "celebrate.h"
+#include "tasks.h" /* daily_tasks (SoulSilver 0312) */
+extern "C" {int P3DS_DexNavCfg(void);void P3DS_DexNavSetCfg(int);void P3DS_DexNavTap(int);} /* p3ds_dexnav.h, included further down */
 static int P3DS_HuntCount(int sp){return P3DS_HuntGet(sp)->enc;}
 extern "C" volatile int P3DS_CatchInfo[20];extern "C" int P3DS_InField,P3DS_InBattle;/* InBattle: defined ss3ds_glue.c; needed by huntTick (above the wide_battle extern below) */
 extern "C" volatile int P3DS_MenuOpen;extern "C" void P3DS_Toast(const char*);
@@ -702,12 +704,34 @@ static int hintMult(int a,int d){static const signed char T[][3]={{0,5,1},{0,8,1
  {11,10,4},{11,11,1},{11,12,1},{11,4,4},{11,5,4},{11,16,1},{13,11,4},{13,13,1},{13,12,1},{13,4,0},{13,2,4},{13,16,1},
  {12,10,1},{12,11,4},{12,12,1},{12,3,1},{12,4,4},{12,2,1},{12,6,1},{12,5,4},{12,16,1},{12,8,1},{15,10,1},{15,11,1},{15,12,4},{15,15,1},{15,4,4},{15,2,4},{15,16,4},{15,8,1},
  {1,0,4},{1,15,4},{1,3,1},{1,2,1},{1,14,1},{1,6,1},{1,5,4},{1,7,0},{1,17,4},{1,8,4},{3,12,4},{3,3,1},{3,4,1},{3,5,1},{3,7,1},{3,8,0},
- {4,10,4},{4,13,4},{4,3,4},{4,2,0},{4,6,1},{4,5,4},{4,8,4},{2,13,1},{2,12,4},{2,1,4},{2,6,4},{2,5,1},{2,8,1},
+ {4,10,4},{4,13,4},{4,12,1},{4,3,4},{4,2,0},{4,6,1},{4,5,4},{4,8,4},{2,13,1},{2,12,4},{2,1,4},{2,6,4},{2,5,1},{2,8,1},
  {14,1,4},{14,3,4},{14,14,1},{14,17,0},{14,8,1},{6,10,1},{6,12,4},{6,1,1},{6,3,1},{6,2,1},{6,14,4},{6,7,1},{6,17,4},{6,8,1},
  {5,10,4},{5,15,4},{5,1,1},{5,4,1},{5,2,4},{5,6,4},{5,8,1},{7,0,0},{7,14,4},{7,7,4},{7,17,1},{7,8,1},{16,16,4},{16,8,1},
  {17,1,1},{17,14,4},{17,7,4},{17,17,1},{17,8,1},{8,10,1},{8,11,1},{8,13,1},{8,15,4},{8,5,4},{8,8,1}};
  for(int i=0;i<(int)(sizeof T/sizeof T[0]);i++)if(T[i][0]==a&&T[i][1]==d)return T[i][2];return 2;}
+/* SoulSilver 0306: doubles target screen. The battle_subscreen.c hook publishes each legal target slot's types (P3DS_TargetHint) and
+   the pressed move (P3DS_MoveHint[23]); the same pill as the FIGHT menu goes on that target's button (slots: 0 bottom-left, 1 top-right,
+   2 bottom-right, 3 top-left; buttons x 0..120 / 136..255, y 8..80 / 88..144 in DS pixels, sTargetSelectMenuTouchRects). Neutral targets show nothing. */
+extern "C" volatile int P3DS_TargetHint[24];
+static void drawTargetHint(u32*img){
+ int k=-1;const int mv=P3DS_MoveHint[23];
+ for(int j=0;j<4;j++)if(mv>0&&P3DS_MoveHint[2+j]==mv){k=j;break;}
+ if(k<0)return;const int ty=P3DS_MoveHint[6+k];if(ty>=18||P3DS_MoveHint[10+k]<=0)return;
+ static const int kTx[4]={0,136,136,0},kTy[4]={95,15,95,15};
+ int bm[4]={-1,-1,-1,-1};
+ for(int i=0;i<4;i++){if(!P3DS_TargetHint[2+i])continue;const int t1=P3DS_TargetHint[6+i],t2=P3DS_TargetHint[10+i];if(t1>=18)continue;
+  bm[i]=hintMult(ty,t1)*(t2<18&&t2!=t1?hintMult(ty,t2):2);}
+ static int seen;if(seen!=P3DS_TargetHint[1]){seen=P3DS_TargetHint[1];
+  PSPNativeMemLog("[HINT] target menu: move %d type %d | slots valid %d/%d/%d/%d types %d/%d %d/%d %d/%d %d/%d | mult x4-units %d/%d/%d/%d",mv,ty,(int)P3DS_TargetHint[2],(int)P3DS_TargetHint[3],(int)P3DS_TargetHint[4],(int)P3DS_TargetHint[5],
+   (int)P3DS_TargetHint[6],(int)P3DS_TargetHint[10],(int)P3DS_TargetHint[7],(int)P3DS_TargetHint[11],(int)P3DS_TargetHint[8],(int)P3DS_TargetHint[12],(int)P3DS_TargetHint[9],(int)P3DS_TargetHint[13],bm[0],bm[1],bm[2],bm[3]);}
+ for(int i=0;i<4;i++){if(bm[i]<0||bm[i]==4)continue;
+  const int m=bm[i];const char*t=m==0?"NO EFFECT":m==1?"RESIST X1/4":m==2?"RESIST X1/2":m==8?"SUPER X2":"SUPER X4";
+  const u32 col=m==0?0x00707070u:m<4?0x003030C8u:0x0030A030u,dk=(col>>1)&0x007F7F7Fu;const int w=(int)strlen(t)*4-1,pw=w+6,px=kTx[i]+120-4-pw,py=kTy[i],ph=9;
+  for(int yy=0;yy<ph;yy++)for(int xx=0;xx<pw;xx++){if((xx==0||xx==pw-1)&&(yy==0||yy>=ph-2))continue;
+   const int X=px+xx,Y=py+yy;if(X>=0&&X<256&&Y>=0&&Y<192)img[Y*256+X]=yy>=ph-1?dk:col;}
+  drawTiny(img,px+3,py+2,t,0x00FFFFFFu);}}
 static void drawTypeHint(u32*img){
+ if(P3DS_InBattle&&P3DS_TargetHint[0]&&P3DS_CfgInt("type_hint",0)){drawTargetHint(img);return;}
  if(!P3DS_InBattle||!P3DS_MoveHint[0]||!P3DS_CfgInt("type_hint",0))return;
  static const int kHintX[2]={4,132},kHintY[2]={79,144},kHintW=120;
  for(int k=0;k<4;k++){const int mv=P3DS_MoveHint[2+k],ty=P3DS_MoveHint[6+k];if(mv<=0||mv>=468||ty>=18||P3DS_MoveHint[10+k]<=0)continue;
@@ -1446,6 +1470,11 @@ static const MItem mItems[]={
     FULL): 1:1 centres the DS touch screen at its own pixels (touch mapped by P3DS_MapTouch). fps60_battle (default OFF): the 60 fps
     in-between 3D pictures in battles too. */
  {"NATIVE_WIDE","native_wide",3,{"OFF","FIELD","ALL"}},{"BOTTOM_SIZE","bottom_1x",2,{"FULL","1:1"}},{"FPS60_BATTLE","fps60_battle",2,{"OFF","ON"}},
+ /* 139..141: second SoulSilver sync (2026-12-14), all default OFF. town_life (SS 0309-0311, p3ds_follower.h): ALL / SHOPS (Poke Marts
+    closed 10 PM to 4 AM) / PARTNER (moods, hops, looks) / FESTIVALS (holiday toasts, confetti, fireworks, festival guests).
+    dexnav (SS 0313, p3ds_dexnav.h): search from "Wild Pokemon here". daily_tasks (SS 0312, tasks.c): OFF / ON / TEST (tiny goals) /
+    SYNC (write tasks.txt on every change); page "Daily tasks" in the PLAY tab. */
+ {"TOWN_LIFE","town_life",5,{"OFF","ALL","SHOPS","PARTNER","FESTIVALS"}},{"DEXNAV","dexnav",2,{"OFF","ON"}},{"DAILY_TASKS","daily_tasks",4,{"OFF","ON","TEST","SYNC"}},
 };
 #define MENU_N ((int)(sizeof mItems/sizeof mItems[0]))
 extern "C" {int P3DS_B2Cfg(void);void P3DS_B2SetCfg(int);void P3DS_Slot2SetPak(int);}
@@ -1520,7 +1549,7 @@ static int bmV=-1;static int bmCfg(){if(bmV<0){bmV=P3DS_CfgInt("bottom_menu",1)!
 static int menuBtnV=-1;static int menuBtnCfg(){if(menuBtnV<0){menuBtnV=P3DS_CfgInt("menu_button",1);if(menuBtnV<0||menuBtnV>2)menuBtnV=1;PSPNativeMemLog("[BTN] menu_button=%d",menuBtnV);}return menuBtnV;}
 static const char*const kCheatKey[6]={"cheat_money","cheat_catch","cheat_shiny","cheat_eggs","cheat_exp","cheat_candy"};static int cheatV[6]={-1,-1,-1,-1,-1,-1};
 extern "C" int P3DS_Cheat(int k){if(k<0||k>5)return 0;if(cheatV[k]<0){int v=P3DS_CfgInt(kCheatKey[k],0);cheatV[k]=v<0||v>(k==4?2:1)?0:v;if(cheatV[k])PSPNativeMemLog("[CHEAT] %s=%d",kCheatKey[k],cheatV[k]);}return cheatV[k];}
-static const int kGenDef[]={1,1,0,1,1,1,1,1,1,1,1,1,0,0,2,0,0,0,1,1024,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,0,0,1,1,1,1,1,0,1,0,1,0,1,0,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,3,1,6,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,0,0,0};static int genV[sizeof kGenDef/sizeof kGenDef[0]];static bool genInit;
+static const int kGenDef[]={1,1,0,1,1,1,1,1,1,1,1,1,0,0,2,0,0,0,1,1024,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,0,0,1,1,1,1,1,0,1,0,1,0,1,0,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,3,1,6,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0};static int genV[sizeof kGenDef/sizeof kGenDef[0]];static bool genInit;
 static int genGet(int g){if(!genInit){genInit=true;for(int k=0;k<(int)(sizeof kGenDef/sizeof kGenDef[0]);k++){int v=P3DS_CfgInt(mItems[33+k].key,kGenDef[k]);if(!strcmp(mItems[33+k].key,"log_max_kb"))v=v<=0?0:v<=512?1:v<=1024?2:3;if(!strcmp(mItems[33+k].key,"fps_tweaks"))v=v<=0?0:v>=2&&v<=7?v-1:0;
    if(!strcmp(mItems[33+k].key,"audio_gain")){static const int kG[7]={4,5,6,7,8,9,10};int b=6;for(int t=0;t<7;t++)if(abs(kG[t]-v)<abs(kG[b]-v))b=t;v=b;}
    if(v<0)v=0;if(v>=mItems[33+k].n)v=mItems[33+k].n-1;genV[k]=v;}}return genV[g];}
@@ -1551,6 +1580,9 @@ static void menuSet(int i,int v){if(i>=33){genGet(0);genV[i-33]=v;static const i
   if(!strcmp(mItems[i].key,"native_wide")){P3DS_NativeWide=v==2?2:v!=0;PSPNativeMemLog("[NATIVE] settings native_wide=%d",P3DS_NativeWide);return;}
   if(!strcmp(mItems[i].key,"bottom_1x")){bottom1xV=v==1;BLINV;PSPNativeMemLog("[NATIVE] settings bottom_1x=%d",bottom1xV);return;}
   if(!strcmp(mItems[i].key,"fps60_battle")){P3DS_SetFps60Battle(v);return;}
+  if(!strcmp(mItems[i].key,"dexnav")){P3DS_DexNavSetCfg(v);return;}
+  if(!strcmp(mItems[i].key,"daily_tasks")){P3DS_TasksSetOn(v);return;}
+  if(!strcmp(mItems[i].key,"town_life")){PSPNativeMemLog("[TOWN] town_life=%d from settings (applies within 4 s)",v);return;}
   return;}if(i>=27&&i<33)cheatV[i-27]=v;switch(i){case 0:fpsOn=v!=0;break;case 1:wideCfg=v;break;case 2:P3DS_SetScaleMode(v);break;case 3:P3DS_SetCstickMode(v);break;
   case 4:P3DS_CtlZl=v;if(!v){extern volatile int P3DS_RunToggle;P3DS_RunToggle=0;}break;case 5:P3DS_CtlZr=v;break;case 6:P3DS_CtlCp=v;break;case 7:wideFxV=v;break;case 8:P3DS_SetLogLevel(v?2:1);break;
   case 9:P3DS_SetCamZoom(v-2);break;case 10:stereoStr=v;break;case 11:P3DS_SetGpuSwizzle(v);break;case 12:G3G_SetFastConv(v);break;case 13:splitCfg=v;break;case 14:P3DS_SetFollowerCfg(v);break;case 15:P3DS_SetGpuComposeCfg(v);break;
@@ -1617,7 +1649,8 @@ extern "C" volatile int P3DS_CatchInfo[20];static int appStartTab=-1;
 /* settings redesign (after run 88): 6 tabs (+ hidden Debug), each a one-per-line list (8 rows a page). Item ids >= L_HUNT are
    rows that open one of the full pages below the tab bar (Hunt stats = the old Ball tab, Wild Pokemon here = the old
    Map tab, Quick menu = the old Menu tab); B on such a page goes back to the row that opened it. */
-enum{L_HUNT=1000,L_MAP,L_MENU,L_TRACK};
+enum{L_HUNT=1000,L_MAP,L_MENU,L_TRACK,L_TASKS};
+static int gMapPg[48],gMapX[48],gMapY[48],gMapN; /* "Wild Pokemon here" cell layout of the last drawn frame, for DexNav taps (SoulSilver 0313) */
 struct ATab{const char*name;int n;int it[40];const char*nm[40];};
 /* run 100 (v1.0): one/two-line help for the selected setting (top screen). */
 static const char*settingHelp(const char*k){static const char*const H[][2]={
@@ -1630,7 +1663,7 @@ static const char*settingHelp(const char*k){static const char*const H[][2]={
  {"cstick_mode","What the C-stick does."},{"zl_run","ZL toggles running."},{"zr_item","ZR uses your registered item."},{"cpad_dpad","Circle pad acts as D-pad."},
  {"touch_menu","Tap the bottom screen corner\nfor the quick menu."},{"bottom_strip","Button strip on the bottom\nscreen in the field."},
  {"lower_menu","Icon menu around the bottom\nscreen in the field (GabeSud0)."},{"follower","A Pok\xe9mon follows you."},
- {"wild_vis_alive","Visible wild ones pace, look\naround, come over, go home."},{"wild_vis_cries","Visible wild ones nearby call\nnow and then."},{"slot2","A GBA game from slot2/ on the\nSD in the GBA slot (next start)."},{"slot2_pak","Which .gba in slot2/ (by name)\nis in the slot (next start)."},{"b2_sprites","Animated Black 2 Pok\xe9mon\n(b2sprites.bin). ON: your Pok\xe9mon\nat Black 2 size (2X)."},{"mobile_pc","Quick menu Boxes tile: the PC\nboxes anywhere (after the League)."},{"mobile_pc_dev","Mobile PC before the League\n(testing; nothing is saved)."},{"sharp_game_text","All game text drawn at the 3DS\nresolution (needs a scale mode)."},{"hunt_counter","Counts encounters for hunts."},{"catch_overlay","Y in battle: catch info, or the\ntrainer's team in trainer battles."},{"dmg_check","Adds a damage and speed page\nto the battle Y screen."},{"hunt_stats","ZR in the field: hunt stats\n(needs the encounter counter)."},{"wild_vis","Wild Pok\xe9mon show in grass."},
+ {"town_life","Marts close at night, your\nfollower has moods, festivals."},{"dexnav","Tap a name on Wild Pokemon\nhere to search for it."},{"daily_tasks","Small daily and weekly goals\nthat pay out bag items."},{"wild_vis_alive","Visible wild ones pace, look\naround, come over, go home."},{"wild_vis_cries","Visible wild ones nearby call\nnow and then."},{"slot2","A GBA game from slot2/ on the\nSD in the GBA slot (next start)."},{"slot2_pak","Which .gba in slot2/ (by name)\nis in the slot (next start)."},{"b2_sprites","Animated Black 2 Pok\xe9mon\n(b2sprites.bin). ON: your Pok\xe9mon\nat Black 2 size (2X)."},{"mobile_pc","Quick menu Boxes tile: the PC\nboxes anywhere (after the League)."},{"mobile_pc_dev","Mobile PC before the League\n(testing; nothing is saved)."},{"sharp_game_text","All game text drawn at the 3DS\nresolution (needs a scale mode)."},{"hunt_counter","Counts encounters for hunts."},{"catch_overlay","Y in battle: catch info, or the\ntrainer's team in trainer battles."},{"dmg_check","Adds a damage and speed page\nto the battle Y screen."},{"hunt_stats","ZR in the field: hunt stats\n(needs the encounter counter)."},{"wild_vis","Wild Pok\xe9mon show in grass."},
  {"shiny_suite","Shiny hunting helpers."},{"wide_early","Faster wide layout in battle."},{"wide_stereo","3D depth for wide layouts."},
  {"wide_dirty","Redraws only changed lines."},{"summary_ivs","IVs/EVs on the summary screen."},{"menu_audio","Music in the settings app."},
  {"dw_depth","Distortion World 3D depth."},{"dw_roll","Distortion World camera roll."},{"follower_slot","Which party slot follows."},{"cheat_time","Fixed time of day."},{"heap_fast","Skips a slow table scan on every\nfree (same result). Faster loads."},{"dc_flush_skip","Skips the game's DS cache flushes\n(not needed here). Restart."},{"wide_windows","Wide view draws screens that use DS\nwindows (battle intro) itself."},{"stereo_gpu_battle","3D slider up in battles: 4:3 view on\nthe GPU (no wide panels). Default OFF."},{"gpu_blend_3d","GPU compose allows 2D blends\nnext to the 3D layer."},{"gpu_direct3d","3D stays on the GPU (no readback)\nwhen GPU compose draws the frame."},{"wide_gpu","Wide battles/menus drawn on the\nGPU (both eyes). SLIDER UP = 3D on."},{"gpu_mbright","GPU compose does screen fades\n(master brightness)."},{"exp_share_all","Party Pok\xe9mon that didn't fight\nget Exp. too (like Exp. Share\nfor the whole party)."},{"auto_run","Run without holding B.\nHold B to walk."},{"catch_swap","Party full: a caught Pok\xe9mon can\nswap with one in the party\n(that one goes to the PC)."},{"shiny_rate","Wild shiny odds. 1/8192 is the\noriginal game. Uses the game's\nown shiny code; save unchanged."},{"rng_info","Hunt stats: the game's RNG seed\nand advances (read only). Seeds\ndiffer from a real DS."},{"wild_vis_shiny","Visible wild Pok\xe9mon can be\nshiny and sparkle in the grass."},{"battery_warn","Low battery: a warning, and\nthe hunt counters are saved."},{"frame_pacing","GPU compose doesn't wait for the GPU.\nFIXED/ADAPTIVE: up to 1 frame of lag."},{"gc_atlas16","GPU compose 2D tiles in 16-bit colour\n(half the memory). Restart."},{"stereo_flat_fallback","Slider up: frames the wide view can't\ndraw (battle intro) show no depth\ninstead of rendering twice."},{"g3_conv_split","With the slider up, the right eye's\n3D readback converts on core 2."},{"hunt_async_save","Writes the shiny-hunt file in the\nbackground (no battle-start hitch)."},{"wireless","OFF / LOCAL (3DS-to-3DS UDS) / ONLINE\n(Poke Classic Network DNS; WIP GTS).\nBack up your save first."},{"wide_3d_alpha","Wide layouts draw 3D fade-ins\n(send-out) instead of the slow path."},{"field_prof","Logs the slowest game functions\nof frames over 70 ms. AUTO: only for\n8 s after battle start/end."},{"wide_dirty_regs","Ignore timing-only registers\nfor the line check."},{"wide_split","Battles at slider 0: the wide\ncompose uses two cores. Restart."},{"battle_log","Logs every battle/menu frame over\n40 ms with where the time went."},{"wide_split_r","Slider up: right-eye wide compose on\nboth cores. SHARED = whichever is free.\nRestart."}};
@@ -1674,6 +1707,7 @@ static int appCfg(){static int v=-1;if(v<0){v=P3DS_CfgInt("settings_app",1)!=0;P
 
 #include "ss3ds_settings_ui.h"
 #include "p3ds_movenames.h"
+#include "p3ds_dexnav.h" /* SoulSilver 0313 DexNav search, Platinum version */
 extern "C" { extern volatile int P3DS_OvDirty,P3DS_OvN; }
 static int suiDraw(u32*b,int x,int y,const char*t,u32 fg,u32 sh){return gtxt(b,x,y,t,fg,sh);}
 extern "C" int P3DS_GameFontWidth34(int,const char*);extern "C" int P3DS_GameFontDraw34(u32*,int,int,int,int,int,const char*,u32,int);
@@ -1775,7 +1809,9 @@ static void runAppPages(const u32*top,int mode,bool gpu){ /* the pre-2026-11-25 
   /* touch: act on press (not while the opening combo is still held) */
   bool tdown=(kh&KEY_TOUCH)!=0;if(tdown&&!wasTouch){touchPosition tp;hidTouchRead(&tp);int x,y;if(touchToDS(tp.px,tp.py,&x,&y)){
     if(y<21){int t=x*NT/256;if(t>=0&&t<NT){tab=t;sel=0;back=-1;}}
-    else if(T.n==-2)mapPage++;
+    else if(T.n==-2){int hit=-1; /* DexNav (dexnav=1): a tap on a grass / cave Pokemon starts or stops its search; anywhere else = next page */
+     if(P3DS_DexNavCfg())for(int k=0;k<gMapN&&k<P3DS_MapEntN;k++)if(gMapPg[k]==mapPage&&P3DS_MapEnt[k].sec==0&&x>=gMapX[k]&&x<gMapX[k]+62&&y>=gMapY[k]-6&&y<gMapY[k]+38){hit=k;break;}
+     if(hit>=0)P3DS_DexNavTap(P3DS_MapEnt[hit].species);else mapPage++;}
     else if(menuTab&&y>=22){int r=(y-22)/MRH,c=x>=128?1:0,i=r*2+c;if(i<MN)startReq=kMenuOpt[i];}
     else if(list&&y>=ROW0&&y<ROW0+ROWS*RH){const int i=sel/ROWS*ROWS+(y-ROW0)/RH;if(i<T.n){sel=i;const int it=T.it[i];
       if(it>=L_HUNT)open=it;else{const int nn=mItems[it].n;if(x>=VX0&&x<VXC)val[it]=(val[it]+nn-1)%nn;else val[it]=(val[it]+1)%nn;}}}
@@ -1840,13 +1876,18 @@ static void runAppPages(const u32*top,int mode,bool gpu){ /* the pre-2026-11-25 
    for(int k=0;k<n;k++){const int sc=P3DS_MapEnt[k].sec;if(sc!=lastSec){if(col){y+=44;col=0;}if(y+14+44>190){page++;y=40;}hdY[sc]=y;hdPg[sc]=page;y+=14;lastSec=sc;}
     if(col==4){col=0;y+=44;if(y+44>190){page++;y=40;}}pg[k]=page;px[k]=4+col*62;py[k]=y;col++;}
    const int pages=page+1;if(mapPage>=pages)mapPage=0;
-   char t2[64];if(pages>1)snprintf(t2,sizeof t2,"%s  %d/%d",pn,mapPage+1,pages);else snprintf(t2,sizeof t2,"%s",pn);gtxt(bimg,128-gw(t2)/2,22,t2,kMsgFg,kMsgSh);
+   for(int k=0;k<n;k++){gMapPg[k]=pg[k];gMapX[k]=px[k];gMapY[k]=py[k];}gMapN=n;
+   char t2[64];if(pages>1)snprintf(t2,sizeof t2,"%s  %d/%d",pn,mapPage+1,pages);else snprintf(t2,sizeof t2,"%s",pn);
+   const int dnT=P3DS_DexNavTarget();if(dnT>0&&dnT<494){P3DS_DnInfo di;P3DS_DexNavInfo(dnT,&di);snprintf(t2,sizeof t2,"Search: %s  chain %d%s",kP3dsSpecies[dnT],di.chain,di.state==2?"  (not here)":"");}
+   gtxt(bimg,128-gw(t2)/2,22,t2,kMsgFg,kMsgSh);
    if(!n)gtxt(bimg,128-gw("No wild Pok\xe9" "mon here.")/2,80,"No wild Pok\xe9" "mon here.",0x00787878u,0x00D0D0D0u);
    for(int sc=0;sc<5;sc++)if(hdPg[sc]==mapPage){char h2[32];snprintf(h2,sizeof h2,"%s%s",hd[sc],sc==0?(P3DS_MapTod?" (night)":" (day)"):"");gtxt(bimg,8,hdY[sc]-3,h2,valC,valSh);}
    for(int k=0;k<n;k++){if(pg[k]!=mapPage)continue;const P3DSMapEntR&e=P3DS_MapEnt[k];const int cx=px[k],cy=py[k];
     if(P3DS_MapIcons){const unsigned*ic=P3DS_MapIcons+k*1024;for(int yy=0;yy<32;yy++){int dy=cy+yy-6;if(dy<0||dy>=192)continue;for(int xx=0;xx<32;xx++){unsigned c=ic[yy*32+xx];if(c>>24)continue;bimg[dy*256+cx+15+xx]=c;}}}
     char a[24];if(e.lo==e.hi)snprintf(a,sizeof a,"%d%% Lv%d",e.pct,e.lo);else snprintf(a,sizeof a,"%d%% %d-%d",e.pct,e.lo,e.hi);
-    gtxt(bimg,cx+31-gw(a)/2,cy+25,a,kMsgFg,kMsgSh);}}
+    gtxt(bimg,cx+31-gw(a)/2,cy+25,a,kMsgFg,kMsgSh);
+    if(dnT>0&&e.sec==0&&e.species==dnT){const u32 hc=valC;for(int xx=cx+1;xx<cx+61;xx++){const int t=(cy-5)*256+xx,b=(cy+37)*256+xx;if(cy-5>=0)bimg[t]=hc;if(cy+37<192)bimg[b]=hc;}
+     for(int yy=cy-5;yy<=cy+37&&yy<192;yy++)if(yy>=0){bimg[yy*256+cx+1]=hc;bimg[yy*256+cx+60]=hc;}}}} /* DexNav: frame the searched one */
   if(list){const int pg=sel/ROWS;
    for(int r=0;r<ROWS;r++){const int i=pg*ROWS+r;if(i>=T.n)break;const int y0=ROW0+r*RH,it=T.it[i];const bool s2=i==sel;
     plate(bimg,3,y0,253,y0+RH-1,s2?selF:cellF,s2?selE:cellE);gtxt(bimg,10,y0+1,T.nm[i],kMsgFg,kMsgSh);
@@ -1941,6 +1982,31 @@ static void runTrackerPage(const u32*top,int mode,bool gpu){
  for(int f=0;f<120&&aptMainLoop()&&(hidKeysHeld()&(KEY_A|KEY_B|KEY_TOUCH));++f){gspWaitForVBlank();hidScanInput();}
  free(bottom);P3DS_GpuInvalidateBot();P3DS_MenuOpen=0;}
 
+/* SoulSilver 0312 daily and weekly tasks, Platinum page (PLAY > Task list): 3 daily and 2 weekly goals with progress, reward and
+   when the list is dealt again (tasks.c). Read only; A / B / touch go back. */
+static void runTasksPage(const u32*top,int mode,bool gpu){
+ u32*bottom=(u32*)malloc(256*192*sizeof(u32));if(!bottom)return;
+ P3DS_MenuOpen=1;P3DS_LowerMenuDraw=0;u32 held=hidKeysHeld();
+ while(aptMainLoop()){hidScanInput();held&=hidKeysHeld();const u32 pressed=hidKeysDown()&~held;if(pressed&(KEY_A|KEY_B|KEY_START|KEY_TOUCH))break;
+  suiBackground(bottom);gtxt(bottom,12,6,"Daily tasks",kMsgFg,kMsgSh);char l[64];
+  if(!P3DS_TasksOn()){gtxt(bottom,12,44,"Turn on Daily tasks (PLAY tab).",kMsgFg,kMsgSh);}
+  else{int y=22;
+   for(int sc=0;sc<2;sc++){char rs[24];P3DS_TaskResets(sc,rs,sizeof rs);snprintf(l,sizeof l,"%s  (%s)",sc?"This week":"Today",rs);gtxt(bottom,10,y,l,kSuiVal,kSuiValSh);y+=13;
+    for(int i=0;i<P3DS_TaskCount(sc);i++){P3DS_TaskView tv;if(!P3DS_TaskGet(sc,i,&tv))continue;
+     suiPanel(bottom,4,y,252,y+22,kSuiCell,kSuiCellLo,kSuiEdge,false);
+     gtxt(bottom,10,y,tv.title,kSuiName,kSuiNameSh);
+     if(tv.state==1)snprintf(l,sizeof l,"Done! %s paid",tv.reward);else if(tv.state==2)snprintf(l,sizeof l,"Done! %s waits (bag)",tv.reward);
+     else snprintf(l,sizeof l,"%u / %u   reward %s",tv.prog,tv.goal,tv.reward);
+     suiDrawS(bottom,10,y+12,l,kSuiVal,kSuiValSh);y+=24;}
+    y+=2;}
+   if(P3DS_TasksMode()==2)gtxt(bottom,244-gw("TEST: tiny goals"),6,"TEST: tiny goals",kMsgFg,kMsgSh);}
+  gtxt(bottom,12,174,"A / B: Back",kSuiName,kSuiNameSh);
+  {extern int P3DS_GpuBotSame;P3DS_GpuBotSame=0;}
+  if(mode&&gpu)P3DS_GpuPresent(top,bottom,mode,true,nullptr);else{present(GFX_TOP,400,top,0);present(GFX_BOTTOM,320,bottom,0);gfxFlushBuffers();gfxSwapBuffers();}
+  gspWaitForVBlank();}
+ for(int f=0;f<120&&aptMainLoop()&&(hidKeysHeld()&(KEY_A|KEY_B|KEY_TOUCH));++f){gspWaitForVBlank();hidScanInput();}
+ free(bottom);P3DS_GpuInvalidateBot();P3DS_MenuOpen=0;}
+
 struct PAppRow{int it;const char*nm,*tip;};
 enum{kPMaxRows=40};
 struct PAppTab{int n;PAppRow r[kPMaxRows];};
@@ -1967,7 +2033,7 @@ static const PAppTab kPTabs[kPTotalTabs]={
      {61,"Uneasy Pokemon","Your follower looks uneasy in the Distortion World."},
      {62,"Distant cry","Giratina's cry now and then in the Distortion World."},
      {0,"FPS counter","Shows the frame rate on screen."}}},
- {24,{{58,"Faster battles","1: skips plain move animations. 2: HP bars also drain 3 times faster."},
+ {25,{{58,"Faster battles","1: skips plain move animations. 2: HP bars also drain 3 times faster."},
      {57,"Battle Y screen","Y at the command menu: catch info for wild Pokemon, the foe's moves and team in trainer battles."},
      {122,"Damage check","Adds a rough damage and speed page to the battle Y screen (singles)."},
      {116,"Move type hint","SUPER / RESIST / NO EFFECT tags on the FIGHT menu's move buttons."},
@@ -1983,6 +2049,7 @@ static const PAppTab kPTabs[kPTotalTabs]={
      {47,"Visible at once","How many visible wild Pokemon can be out at the same time."},
      {130,"Wild Pokemon behave","Visible ones have a pace, look around, come over when you stand still and go home at dusk."},
      {131,"Wild Pokemon call","Visible ones nearby cry now and then, quieter further away."},
+     {140,"DexNav search","With visible wild Pokemon on: open Wild Pokemon here and tap a grass Pokemon to search for it (tap again to stop). Sneak up, no running close by. Battling or catching it builds a chain: better shiny odds, perfect IVs, egg moves. Kept in dexnav.txt, never the save."},
      {105,"Visible shiny sparkle","A visible shiny twinkles, and the battle is shiny too."},
      {48,"Only visible battle","No random encounters while visible Pokemon are on: only walked-into ones."},
      {L_MAP,"Wild Pokemon here","Opens the list of this area's wild Pokemon with levels and chances."},
@@ -1991,8 +2058,10 @@ static const PAppTab kPTabs[kPTotalTabs]={
      {106,"Low battery warning","Warns when the battery is low and saves the hunt file."},
      {120,"Tracker","Follows the roaming Pokemon and the Day-Care pair (egg chance, Masuda)."},
      {L_TRACK,"Roamers & Day Care","Opens the tracker page: where each roaming Pokemon is now, and the Day-Care."}}},
- {29,{{23,"Reusable TMs","TMs are not used up when you teach a move."},
+ {31,{{23,"Reusable TMs","TMs are not used up when you teach a move."},
      {135,"Event Pokemon w/o event","Darkrai, Shaymin, Arceus and the Rotom room work without the Mystery Gift items. The story conditions still apply."},
+     {141,"Daily tasks","Small goals each day and week (catch, battle, walk, fish, hatch) that pay out an item into your bag. TEST gives tiny goals. Progress is kept in tasks.txt."},
+     {L_TASKS,"Task list","Opens today's and this week's tasks with their progress and rewards."},
      {50,"Field moves w/o HM","Field moves like Cut and Surf work without a Pokemon that knows them."},
      {25,"Repel prompt","When a Repel runs out, asks if you want to use another."},
      {26,"IV/EV on summary","Shows IVs and EVs on the summary screen."},
@@ -2020,7 +2089,7 @@ static const PAppTab kPTabs[kPTotalTabs]={
      {54,"Fast running (B)","Cheat: holding B runs at bike speed."},
      {55,"Walls: hold R","Cheat: hold R to walk through walls."},
      {56,"Time of day","Cheat: fixed time of day (the save clock is untouched)."}}},
- {12,{{14,"Following Pokemon","A Pokemon from your party follows you."},
+ {13,{{14,"Following Pokemon","A Pokemon from your party follows you."},
      {16,"Follower slot","Which party slot follows (LEAD = the first one)."},
      {17,"Follower talk","Press A to talk to your follower."},
      {34,"Follower cry","Your follower cries when you talk to it."},
@@ -2031,7 +2100,8 @@ static const PAppTab kPTabs[kPTotalTabs]={
      {38,"Friendship talk","Lines that depend on friendship."},
      {39,"Idle look-around","Your follower looks around when you stand still."},
      {40,"Follower gap","Your follower keeps a step's distance."},
-     {41,"Behind player","Your follower always walks behind you."}}},
+     {41,"Behind player","Your follower always walks behind you."},
+     {139,"Town life","SHOPS: Poke Marts close from 10 PM to 4 AM. PARTNER: your follower has moods and hops. FESTIVALS: holiday days with toasts, confetti, fireworks and guests. ALL: everything."}}},
  {16,{{3,"C-stick","What the C-stick does: OFF, flick up/down to switch Poketch apps, or act as a second D-pad."},
      {4,"ZL run toggle","ZL switches running on and off."},
      {5,"ZR = item (Y)","ZR uses your registered item (then ZR hunt stats is off)."},
@@ -2100,6 +2170,7 @@ static void runApp(const u32*top,int mode,bool gpu){
  free(base);P3DS_TxOn=0;P3DS_GpuInvalidateBot();int ch=0;for(int i=0;i<N;i++)if(val[i]!=old[i]){menuSet(i,val[i]);ch++;PSPNativeMemLog("[APP] saved %s=%s",mItems[i].key,mItems[i].lab[val[i]]);}
  P3DS_MenuOpen=0;PSPNativeMemLog("[APP] settings closed after %u ms, %d change(s)%s",(unsigned)((svcGetSystemTick()-t0)/CPU_TICKS_PER_MSEC),ch,openPage>=0?", opening a page":"");
  if(openPage==L_TRACK){runTrackerPage(top,mode,gpu);return;}
+ if(openPage==L_TASKS){runTasksPage(top,mode,gpu);return;}
  if(openPage>=0){appStartTab=tabFind(openPage==L_HUNT?-3:openPage==L_MAP?-2:-1);runAppPages(top,mode,gpu);}
 }
 

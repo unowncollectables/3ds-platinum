@@ -39,13 +39,14 @@
  static void ov5_021D15F4(FieldSystem *fieldSystem)
  {
      MtxFx44 v0, v1;
-@@ -711,6 +717,10 @@
+@@ -711,6 +717,11 @@
  
      FieldEffectManager_Render(fieldSystem->fieldEffMan);
      BillboardLists_Draw();
 +#ifdef PLATINUM3DS
 +    P3DS_FollowerFrame(fieldSystem);
-+    P3DS_WildFrame(fieldSystem); /* run 73 wild_vis (run 119: p3ds_follower.h changed, rebuild) */
++    P3DS_WildFrame(fieldSystem); /* run 73 wild_vis (2026-12-14 second SoulSilver sync: p3ds_follower.h changed, rebuild) */
++    P3DS_TownLifeFrame(fieldSystem); /* SoulSilver 0311 festivals (town_life) */
 +#endif
  
      if (FieldMap_InDistortionWorld(fieldSystem) == TRUE) {

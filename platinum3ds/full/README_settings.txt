@@ -303,6 +303,32 @@ wild_vis_alive=0     (1 = visible wild Pokemon behave (SoulSilver): each has a p
                       time of day changes. Always on with wild_vis now: they never walk onto people, step aside when someone
                       walks onto them, and spawns differ after a Continue)
 wild_vis_cries=0     (1 = visible wild Pokemon within 7 tiles call now and then, panned and quieter further away)
+                     (2026-12-14 second sync, SoulSilver 0301-0305, with wild_vis_alive: more behaviours. Water ones stay on water,
+                      some charge a lead that is weaker and back off from a stronger one, one of the kind you have with you comes
+                      over and tags along, parents come back for young ones, Abra teleports, Ditto drops its disguise, Hoothoot
+                      hoots on the hour, night ghosts drift by, swarm species parade, shooting stars and rainbows. Pictures and
+                      sounds only; the battle is the one the game would give for that species. Log [WILD] and [LIFE])
+town_life=0          (2026-12-14, SoulSilver 0309-0311. L+R+Y > PALS > Town life. 0 OFF, 1 ALL, 2 SHOPS, 3 PARTNER, 4 FESTIVALS.
+                      SHOPS: the Poke Mart doors stay shut from 10 PM to 4 AM ("MART CLOSED TILL 4 AM"; you just don't walk in,
+                      nothing in the save changes). PARTNER: the following Pokemon has moods by weather, season and place, hops
+                      and looks at things. FESTIVALS: on holiday dates (New Year, Valentine's, spring, summer, moon viewing,
+                      Halloween, winter, the holidays) a toast, confetti or fireworks, and now and then a seasonal visible guest.
+                      Applies within 4 s. Log [TOWN], [SHOP], [PARTNER], [EVENT])
+dexnav=0             (2026-12-14, SoulSilver 0313. L+R+Y > BATTLE > DexNav search. Needs wild_vis=1. Open "Wild Pokemon here"
+                      and tap a grass or cave Pokemon to search for it (a frame shows the searched one, the title shows the
+                      chain); tap it again to stop. The next visible one that steps out on a map where it lives right now is that
+                      species, 4-7 tiles away. Sneak up: running or cycling within 3 tiles makes it flee and the chain is lost.
+                      Win or catch to raise the chain: extra shiny rolls, 1/2/3 perfect IVs at chain 5/10/20, egg moves from the
+                      game's own egg move list and held items. Sometimes a brilliant one (sparkles, +1 perfect IV, egg move).
+                      The boost is made by the game's own Pokemon_SetValue / CalcStats on the wild Pokemon before the battle;
+                      the chain lives in sdmc:/3ds/platinum3ds/dexnav.txt, never in the save. Log [DEXNAV])
+daily_tasks=0        (2026-12-14, SoulSilver 0312. L+R+Y > PLAY > Daily tasks, page "Task list". 0 OFF, 1 ON, 2 TEST (tiny goals
+                      to try it out), 3 SYNC (write tasks.txt on every change). Three goals a day and two a week: walk, battle
+                      wild Pokemon or trainers, catch (any, a type, on a route), fish, plant berries, hatch eggs. Goals follow
+                      your badges, so they are always doable. A finished goal pays an item (Heart Scale, PP Up, Rare Candy,
+                      berries, stones, Nugget ...) into the bag with the game's own Bag_TryAddItem; a full bag keeps it waiting.
+                      Progress is read from the game's record counters and kept in sdmc:/3ds/platinum3ds/tasks.txt. Platinum
+                      has no Bicycle step record, so SoulSilver's cycling goal is left out. Log [TASK])
 slot2=0              (1 = a virtual GBA game pak in the DS GBA slot, as on a DS Lite: put your own GBA ROM dump and its save
                       in sdmc:/3ds/platinum3ds/slot2/ as <name>.gba + <name>.sav. The first time, the save is copied to
                       slot2-work/<name>.sav and the game only ever reads and writes that copy (Migrate from / Pal Park takes the
@@ -445,6 +471,8 @@ Quit: write/close save BEFORE tearing down threads (SS run 102).
 
 ==== Run 123 (SoulSilver Batch 3 + Gabe menu APIs) ====
 TYPE_HINT (type_hint) — default OFF. FIGHT-menu effectiveness badges when P3DS_MoveHint is filled (battle hook not yet on Platinum; toggle is inert until then).
+  2026-12-14 (SoulSilver 0306): in a double battle the target-select screen also gets the pill on each target (SUPER / RESIST / NO EFFECT
+  for the move you pressed). Log [HINT] target menu.
 RIBBON_CHECK — default OFF. X on summary for ribbon checklist (needs summary glue; inert until hook).
 CELEBRATIONS — default OFF. Holiday/birthday particles (map IDs still HGSS-oriented; use celeb_test=N to force).
 ACH_TOASTS — default OFF in menu row (module default was ON in SS; Platinum menu default OFF). Achievement unlocks need publish hook.

@@ -14,10 +14,19 @@
  
  static BOOL Field_CheckMapTransition(FieldSystem *fieldSystem, const FieldInput *input);
  static u16 Field_TileBehaviorToScript(FieldSystem *fieldSystem, u8 behavior);
-@@ -171,6 +178,95 @@
-     input->playerDir = PlayerAvatar_CalcFaceDirection(fieldSystem->playerAvatar, pressedKeys, heldKeys);
- }
+@@ -169,6 +176,102 @@
+     }
  
+     input->playerDir = PlayerAvatar_CalcFaceDirection(fieldSystem->playerAvatar, pressedKeys, heldKeys);
++    { /* platinum3ds (SoulSilver 0309 town_life): a Poke Mart door at night does not open; walking into it stops here */
++        extern int P3DS_TownShopClosed(FieldSystem *, int);
++        const int hd = heldKeys & PAD_KEY_UP ? DIR_NORTH : heldKeys & PAD_KEY_DOWN ? DIR_SOUTH : heldKeys & PAD_KEY_LEFT ? DIR_WEST : heldKeys & PAD_KEY_RIGHT ? DIR_EAST : -1;
++        if (hd >= 0 && hd == playerDir && P3DS_TownShopClosed(fieldSystem, hd)) {
++            input->heldKeys &= ~PAD_KEY; input->pressedKeys &= ~PAD_KEY; input->transitionDir = DIR_NONE; input->mapTransition = FALSE; input->playerDir = playerDir;
++        }
++    }
++}
++
 +/* SoulSilver 0293 Mobile PC: the settings Quick menu "Boxes" tile -> the game's own box app (Move Pokemon), like a Center PC. */
 +extern int P3DS_MobilePcCfg(void);
 +extern int P3DS_MobilePcDevCfg(void);
@@ -105,12 +114,10 @@
 +        FieldSystem_CreateTask(fieldSystem, Task_P3DS_MobilePc, env);
 +    }
 +    return TRUE;
-+}
-+
+ }
+ 
  BOOL FieldInput_Process(const FieldInput *input, FieldSystem *fieldSystem)
- {
-     if (input->dummy5 == FALSE && FieldSystem_RunInitScript(fieldSystem, INIT_SCRIPT_ON_FRAME_TABLE) == TRUE) {
-@@ -211,7 +307,7 @@
+@@ -211,7 +314,7 @@
              playerEvent |= PLAYER_EVENT_USED_STRENGTH;
          }
  
@@ -119,7 +126,7 @@
              playerEvent |= PLAYER_EVENT_USED_WATERFALL;
          }
  
-@@ -334,6 +430,10 @@
+@@ -334,6 +437,10 @@
          return TRUE;
      }
  
@@ -130,7 +137,7 @@
      return FALSE;
  }
  
-@@ -688,7 +788,7 @@
+@@ -688,7 +795,7 @@
          u32 distortionBehavior = PlayerAvatar_GetDistortionCurrTileBehaviour(fieldSystem->playerAvatar);
  
          if (PlayerAvatar_CanUseSurf(fieldSystem->playerAvatar, distortionBehavior, behavior) && TrainerInfo_HasBadge(info, 3)) {

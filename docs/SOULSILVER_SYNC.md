@@ -134,11 +134,18 @@ Black 2 sprites (e7ffaa8, 4329edb, 042ee0f, 11f909f, 08fe5c1: PR #45/#46), camer
 - Thunder Stone fixes (15ac2ab, 6ddd62b): HGSS item scripts.
 - b2sprites builder (e7fcd10): lives in SoulSilver's tools / patch-builder, not in this repo.
 
-### Needs its own Platinum version (not in this sync)
+### Game-side features, Platinum versions (2026-12-14)
 
-Visible-wild behaviours (patches 0301-0305), town life (0309-0311), daily/weekly tasks (0312), DexNav (0313) and the doubles
-target type hint (0306) are game-side patches against HGSS code. Each needs the matching pokeplatinum hook written first
-(for 0306 the target-select menu in `battle_subscreen.c`, next to the move-hint hook).
+| SoulSilver | What | Platinum |
+|---|---|---|
+| 0306 | Doubles target type hint (`type_hint`) | `battle_subscreen.c` patch fills `P3DS_TargetHint` on the target-select menu; `render3ds.cpp` `drawTargetHint` |
+| 0301-0305 | Visible-wild behaviours (`wild_vis_alive`) | `p3ds_follower.h` (water spawns, charge / back off, same-kind tag-along, parents, Abra, Ditto, Hoothoot, ghosts, swarm parade, shooting star, rainbow); `wild_encounters.c` helpers `P3DS_WildLeadInfo`, `P3DS_WildWaterTile`, `P3DS_WildTallTile`, `P3DS_WildSwarmSpecies`, `P3DS_WildPickSpecies` |
+| 0309-0311 | Town life (`town_life`) | `p3ds_follower.h` partner moods and festivals, `P3DS_TownLifeFrame` from `fieldmap.c`; mart doors shut 22:00-04:00 in `field_control.c` (14 Platinum marts). Partner item finds left out: Platinum's `follower_items` already does that |
+| 0312 | Daily and weekly tasks (`daily_tasks`) | `platform/tasks.c` (from SoulSilver, Sinnoh routes 201-223 by badge, no Bicycle goal), `P3DS_TaskFieldFrame` in `p3ds_follower.h` (GameRecords 0/4/7/8/9/10/11, `Bag_TryAddItem`), PLAY page "Task list" |
+| 0313 | DexNav (`dexnav`) | `platform/p3ds_dexnav.h`, field side `P3DS_DexNavField` / `P3DS_DexNavMove` in `p3ds_follower.h`, boost `P3DS_DexNavBoost` in `wild_encounters.c`, egg moves `P3DS_SpeciesEggMove` in `daycare.c`, chain result in `encounter.c`; taps on "Wild Pokemon here" |
+
+None of them writes the save beyond the game's own calls (task rewards via `Bag_TryAddItem`, the DexNav wild Pokemon's IVs / move /
+item set on the battle's own wild Pokemon before the battle). Toasts are 23 characters or fewer.
 
 ### Test card (log.txt)
 
@@ -152,3 +159,19 @@ Back up `platinum.sav` first. With every new row OFF the game should look and lo
 5. BATTLE > 60 fps battles ON, start a battle: `[FPS60] fps60_battle=1 from settings`, smoother 3D in battle, no flicker on the switch back to the field.
 6. 3D slider at its lowest notch: stays flat; slide up: one `[STEREO] on (slider 0.xx)`.
 7. Any slow frame shows `[HITCH]`; send those lines if something stutters.
+
+Game-side features (2026-12-14). Rebuild first: `python3 rebuild_obj.py overlay005/fieldmap.c overlay005/field_control.c
+overlay005/daycare.c overlay006/wild_encounters.c encounter.c battle/battle_subscreen.c`, delete build/render3ds.o,
+build/main3ds.o, build/logring.o, build/psp_ctru.o, then `make` (tasks.o is new).
+
+8. Doubles: BATTLE > Move type hint ON, a double battle, FIGHT, pick a move: the target buttons get SUPER / RESIST pills. Log `[HINT] target menu`.
+9. HUNT > Visible wild Pokemon ON + Wild Pokemon behave ON: `[WILD] wild_vis_alive=1`; watch for `charges your lv`, `tags along`,
+   `went home` at the hour change, a Surf route spawning on water only.
+10. PALS > Town life ALL: `[TOWN] town_life=1`. After 10 PM (3DS clock) walk at a Poke Mart door: toast MART CLOSED TILL 4 AM,
+    `[SHOP] closed`; you stay outside. The follower should hop or show moods now and then (`[PARTNER]`).
+11. BATTLE > DexNav search ON, open Wild Pokemon here on a grass route, tap a grass Pokemon: toast SEARCHING ..., frame on it.
+    Walk on the route (don't run): `[WILD] ... is the DexNav search`. Battle it: `[DEXNAV] battle: species ...` then CHAIN 1.
+    Run up to the next one: IT FLED! CHAIN LOST.
+12. PLAY > Daily tasks TEST, then Task list: 3 daily and 2 weekly tiny goals. Walk / battle: `[TASK] DONE`, toast TASK: +1 ...,
+    the item in the bag (`[TASK] reward paid`). Close the game from HOME and reopen: the list is the same (tasks.txt).
+13. With all new rows OFF, platinum.sav must be byte-identical to a run without this build after the same steps.

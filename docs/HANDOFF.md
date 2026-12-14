@@ -26,6 +26,20 @@
 
 Dated entries, newest first. See AGENTS.md for the rules and PROGRESS.md for the full run log.
 
+## 2026-12-14 — Second sync, game-side features (Claude, branch `claude/project-thread-u1gbx7`, PR #48)
+- Platinum versions of SoulSilver 0301-0306 and 0309-0313: visible-wild behaviours (`wild_vis_alive`), doubles target type hint
+  (`type_hint`), town life (`town_life`, PALS), daily and weekly tasks (`daily_tasks`, PLAY + page "Task list"), DexNav (`dexnav`,
+  BATTLE, taps on "Wild Pokemon here"). Generic rows 139-141 with kGenDef entries, all default OFF. Table and test card (steps 8-13)
+  in `docs/SOULSILVER_SYNC.md`.
+- Left out: partner item finds (Platinum's follower_items does it), the Bicycle task (no Platinum record). Festival and task toasts
+  shortened to 23 characters.
+- Save: only the game's own calls (Bag_TryAddItem for task rewards; Pokemon_SetValue / CalcStats on the DexNav wild Pokemon before its
+  battle). Sidecars: tasks.txt, dexnav.txt.
+- **Not built.** Game files pass `clang -fsyntax-only` against pokeplatinum headers with implicit declarations as errors (only the
+  baseline stub errors pristine files also have). tasks.c host test (TEST mode, 4 badge levels, rewards, tasks.txt round trip) passes;
+  tasks.c and p3ds_dexnav.h pass a libctru-header check. render3ds.cpp was checked by reading and by counting rows against kGenDef
+  (142 items, 109 generic defaults).
+
 ## 2026-12-13 — Second SoulSilver sync (Claude, branch `claude/project-thread-u1gbx7`)
 - SoulSilver commits 08b73fd..5a81efe sorted and ported; full list, what stays SoulSilver-only and the test card are in
   `docs/SOULSILVER_SYNC.md` ("Second sync").
