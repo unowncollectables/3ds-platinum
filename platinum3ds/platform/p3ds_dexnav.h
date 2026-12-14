@@ -9,7 +9,7 @@
  * list, read on the game side: overlay005 daycare.c P3DS_SpeciesEggMove). Now and then a "brilliant" one shows up (+1
  * perfect IV, egg move for sure). Search level (per species): +1 for each searched one battled; it adds shiny rolls, egg move
  * and held item chances. Its details show in a toast once the player is within 4 tiles.
- * Toasts are at most 23 characters. Chain state lives in sdmc:/3ds/platinum3ds/dexnav.txt, never in the save. Log tag [DEXNAV].
+ * The shared top-screen notification renderer wraps long messages. Chain state lives in sdmc:/3ds/platinum3ds/dexnav.txt, never in the save. Log tag [DEXNAV].
  * Platinum differences: the field side is in p3ds_follower.h (P3DS_DexNavField / P3DS_DexNavMove), the battle boost in
  * overlay006 wild_encounters.c (P3DS_DexNavBoost) and the chain result in encounter.c (P3DS_DexNavBattleResult).
  */
@@ -42,10 +42,10 @@ static unsigned dnRand(unsigned n) {
   return n ? dnSeed % n : 0; }
 static const char *dnName(int sp) { return sp > 0 && sp < DN_SPECIES ? kP3dsSpecies[sp] : "?"; }
 static void dnToast(const char *fmt, ...) __attribute__((format(printf, 1, 2)));
-static void dnToast(const char *fmt, ...) { /* upper case, 23 characters at most (the toast box) */
+static void dnToast(const char *fmt, ...) {
   char t[64]; va_list ap; va_start(ap, fmt); vsnprintf(t, sizeof t, fmt, ap); va_end(ap);
   for (char *c = t; *c; c++) if (*c >= 'a' && *c <= 'z') *c -= 32;
-  t[23] = 0; P3DS_Toast(t); }
+  P3DS_Toast(t); }
 
 static void dnLoad() {
   if (dnLoaded) return;

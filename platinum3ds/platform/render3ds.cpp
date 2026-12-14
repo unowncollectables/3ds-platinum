@@ -537,16 +537,36 @@ extern "C" int P3DS_GameFontDraw(u32*,int,int,int,int,int,const char*,u32,u32,in
 extern "C" int P3DS_GameBoxReady(void);extern "C" void P3DS_GameBoxDraw(u32*,int,int,int,int,int,int,int);
 static int uiGF=-1;static bool useGF(){if(uiGF<0){uiGF=P3DS_CfgInt("ui_gamefont",1)!=0;PSPNativeMemLog("[UI] ui_gamefont=%d (font %d box %d)",uiGF,P3DS_GameFontReady(),P3DS_GameBoxReady());}return uiGF&&P3DS_GameFontReady()&&P3DS_GameBoxReady();}
 static const u32 kMsgFg=0x00505858u,kMsgSh=0x00B8B8A8u;
-/* word-wrap t to pixel width maxw (game font); up to nl lines of 63 chars */
-static int gfWrap(const char*t,int maxw,char out[][64],int nl){int n=0;while(*t&&n<nl){while(*t==' ')t++;int best=0,i=0;char buf[64];
-  for(;t[i]&&i<63;i++){memcpy(buf,t,i+1);buf[i+1]=0;if(P3DS_GameFontWidth(1,buf)>maxw)break;if(t[i+1]==' '||!t[i+1])best=i+1;}
-  if(!best)best=i?i:1;memcpy(out[n],t,best);out[n][best]=0;n++;t+=best;}return n;}
+/* Wrap at the last whole word that fits. Split an oversized word only
+   when it cannot fit on an empty line. Both fonts use the same bounds. */
+static int gfWrap(const char*t,int maxw,char out[][64],int nl,bool gameFont=true){
+ int n=0;
+ while(n<nl){
+  while(*t==' ')t++;
+  if(!*t)break;
+  int best=0,i=0,width=0;
+  for(;t[i]&&i<63;i++){
+   const char glyph[2]={t[i],0};
+   int advance=gameFont?P3DS_GameFontWidth(1,glyph):8;
+   width+=advance>0?advance:3;
+   if(width>maxw)break;
+   if(t[i+1]==' '||!t[i+1])best=i+1;
+  }
+  if(!best)best=i?i:1;
+  memcpy(out[n],t,best);out[n][best]=0;n++;t+=best;
+ }
+ return n;
+}
 static void toUpper(char*d,const char*s,int n){int i=0;for(;s[i]&&i<n-1;i++)d[i]=(s[i]>='a'&&s[i]<='z')?s[i]-32:s[i];d[i]=0;}
-/* run 48: hotkey toast. Any port hotkey that changes a setting shows a short box at the top of the top screen
-   (e.g. "SHARP 3D ON", "WIDE VIEW OFF") for 1.5 s. */
+/* Short hotkey notices and longer field events share the same box. */
 static void prettyLab(char*d,const char*s,int n);
-static char toastText[24];static volatile u64 toastAt;
-extern "C" void P3DS_Toast(const char*t){snprintf(toastText,sizeof toastText,"%s",t);toastAt=svcGetSystemTick();PSPNativeMemLog("[TOAST] %s",t);}
+static char toastText[96];
+static volatile u64 toastAt;
+extern "C" void P3DS_Toast(const char*t){
+ snprintf(toastText,sizeof toastText,"%s",t);
+ toastAt=toastText[0]?svcGetSystemTick():0;
+ PSPNativeMemLog("[TOAST] %s",toastText);
+}
 /* run 76 dw_debris=1 (default 0): Distortion World void, 2D layer drawn over the field picture: 18 slow-drifting
    debris flecks at 3 parallax depths + 6 near-camera dust motes. Deterministic seed, capped counts, alpha-blended
    (dark violet / grey), per-eye shift by depth so it sits behind/in front in stereo. Visual only. */
@@ -654,11 +674,59 @@ static void drawAchToast(u32*img,int eye){char l1[48],l2[48];int sl=0;if(!P3DS_A
  drawTiny(img,tx,by+4,l1,C(112,224,112));
  if(sc[0])drawTiny(img,bx+bw-rr-(int)strlen(sc)*4,by+4,sc,C(255,214,64));
  if(gf)P3DS_GameFontDraw34(img,256,256,192,tx,by+9,l2,0x00FFFFFFu,1);else drawTiny(img,tx,by+12,l2,0x00FFFFFFu);}
-static void drawToast(u32*img,u64 now){if(!toastAt||now-toastAt>(u64)(1500*CPU_TICKS_PER_MSEC))return;topTouch();
- if(useGF()){char tt2[32];prettyLab(tt2,toastText,sizeof tt2);const char*toastText=tt2;int tw=P3DS_GameFontWidth(1,toastText);int iw=(tw+7)&~7,bx=128-(iw+40)/2+16;P3DS_GameBoxDraw(img,256,256,192,bx,8,iw,16);P3DS_GameFontDraw(img,256,256,192,bx+(iw-tw)/2,8,toastText,kMsgFg,kMsgSh,1,1);return;}
- const int tw=(int)strlen(toastText)*8,bw=tw+12,bh=20,bx=128-bw/2,by=6;
- for(int y=by;y<by+bh;y++)for(int x=bx;x<bx+bw;x++){if(x<0||x>255)continue;bool edge=y==by||y==by+bh-1||x==bx||x==bx+bw-1||y==by+1||y==by+bh-2||x==bx+1||x==bx+bw-2;img[y*256+x]=edge?0x00F0F0F0u:0x00602814u;}
- drawBig(img,bx+6,by+5,toastText,0x00FFFFFFu);}
+static void drawToast(u32*img,u64 now){
+ const u64 start=toastAt;
+ if(!start||now-start>3000ULL*CPU_TICKS_PER_MSEC)return;
+ if(now-start>1500ULL*CPU_TICKS_PER_MSEC&&strlen(toastText)<=23)return;
+ const bool gameFont=useGF();
+ char text[sizeof toastText],lines[8][64];
+ if(gameFont)prettyLab(text,toastText,sizeof text);
+ else toUpper(text,toastText,sizeof text);
+ const int limit=gameFont?208:224;
+ const int n=gfWrap(text,limit,lines,8,gameFont);
+ if(!n)return;
+ auto width=[gameFont](const char*s){return gameFont?P3DS_GameFontWidth(1,s):(int)strlen(s)*8;};
+ // Balance two-line events so a final word need not sit on its own.
+ if(n==2){
+  int best=limit+1,split=0;
+  const int len=(int)strlen(text);
+  for(int i=1;i<len-1&&i<64;i++){
+   if(text[i]!=' '||len-i-1>=64)continue;
+   text[i]=0;
+   int left=width(text),right=width(text+i+1);
+   text[i]=' ';
+   int widest=left>right?left:right;
+   if(widest<best){best=widest;split=i;}
+  }
+  if(split){
+   text[split]=0;
+   memcpy(lines[0],text,split+1);
+   memcpy(lines[1],text+split+1,len-split);
+  }
+ }
+ int widths[8],tw=0;
+ for(int i=0;i<n;i++){
+  widths[i]=width(lines[i]);
+  if(widths[i]>tw)tw=widths[i];
+ }
+ topTouch();
+ // Leave room for the field location banner or FPS counter. The frame adds
+ // 16 pixels on the left and 24 on the right of its tile-aligned interior.
+ const int by=P3DS_InField&&!P3DS_InBattle?32:8;
+ if(gameFont){
+  const int iw=(tw+15)&~7,bx=(256-iw-40)/2+16;
+  P3DS_GameBoxDraw(img,256,256,192,bx,by+8,iw,16*n);
+  for(int i=0;i<n;i++)
+   P3DS_GameFontDraw(img,256,256,192,bx+(iw-widths[i])/2,by+8+i*16,lines[i],kMsgFg,kMsgSh,1,1);
+  return;
+ }
+ const int bw=tw+12,bh=20+14*(n-1),bx=128-bw/2;
+ for(int y=by;y<by+bh;y++)for(int x=bx;x<bx+bw;x++){
+  bool edge=y<by+2||y>=by+bh-2||x<bx+2||x>=bx+bw-2;
+  img[y*256+x]=edge?0x00F0F0F0u:0x00602814u;
+ }
+ for(int i=0;i<n;i++)drawBig(img,128-widths[i]/2,by+5+i*14,lines[i],0x00FFFFFFu);
+}
 /* run 61 follower_talk: port overlay text box (HGSS-style "<NAME> IS HAPPY..."), bottom of the top screen, drawn
    after the frame is composed (like the toast) -> no game state, no script, no save. Word-wrapped, 2 lines max. */
 static char folText[100];static volatile u64 folAt;static volatile int folMs;
@@ -949,18 +1017,34 @@ static void wideWeather(NativeEdges*edges=nullptr){
  const u8*R=(const u8*)PSPNative_GfxRegisters;const u32 dc=*(const u32*)R;P3DS_WeatherOn=0;if(!(dc&0x1000))return;
  const u16*o=(const u16*)GPU::OAM;const u8*vr=GPU::VRAMFlat_AOBJ;const u16*pal=(const u16*)(GPU::Palette+512);
  static const u8 SW[3][4]={{8,16,32,64},{16,32,32,64},{8,8,16,32}},SH[3][4]={{8,16,32,64},{8,8,16,32},{16,32,32,64}};
- // The field parks unused OAM entries at (192,192) with all three
- // attributes set to 0x00c0. Wrapping them into the native border exposes
- // tile 192 at (8,152). They must not count as nearby particles either.
- auto parked=[](const u16*obj){return obj[0]==0xc0&&obj[1]==0xc0&&obj[2]==0xc0;};
+ // Test visibility before wrapping. The field hides unused objects at
+ // y=192, sometimes keeping the last droplet's X, tile and palette. Adding
+ // 192 to their signed y (-64) would stamp them back at screen y=152.
+ // Count only drawable particles when deciding whether a group is weather.
+ u8 visible[128]={};
+ for(int i=0;i<128;i++){
+  const u16 a0=o[i*4],a1=o[i*4+1];
+  const unsigned sh=a0>>14,size=a1>>14;
+  if((a0&0xb00)||sh==3)continue; // affine, disabled, window or bitmap
+  const int w=SW[sh][size],h=SH[sh][size];
+  if(w>32||h>32)continue;
+  const int x=a1&511,y=a0&255;
+  // Coordinates near 512/256 are negative and can straddle the left/top.
+  if((x>=256&&x+w<=512)||(y>=192&&y+h<=256))continue;
+  visible[i]=1;
+ }
  bool any=false;
- for(int i=127;i>=0;i--){if(parked(o+i*4))continue;const u16 a0=o[i*4],a1=o[i*4+1],a2=o[i*4+2];if(a0&0x100)continue;if(a0&0x200)continue;const unsigned om=(a0>>10)&3;if(om>=2)continue;
-  const unsigned sh=a0>>14;if(sh==3)continue;const int w=SW[sh][a1>>14],h=SH[sh][a1>>14];if(w>32||h>32)continue;
-  int x=a1&0x1FF;if(x>=256)x-=512;int y=a0&0xFF;if(y>=192)y-=256;const bool b8=(a0&0x2000)!=0,hf=(a1&0x1000)!=0,vf=(a1&0x2000)!=0;
+ for(int i=127;i>=0;i--){
+  if(!visible[i])continue;
+  const u16 a0=o[i*4],a1=o[i*4+1],a2=o[i*4+2];
+  const unsigned sh=a0>>14;
+  const int w=SW[sh][a1>>14],h=SH[sh][a1>>14];
+  int x=a1&511;if(x>=256)x-=512;int y=a0&255;if(y>=192)y-=256;
+  const bool b8=(a0&0x2000)!=0,hf=(a1&0x1000)!=0,vf=(a1&0x2000)!=0;
   const unsigned tn=a2&0x3FF,pb=a2>>12;const bool oneD=(dc&0x10)!=0;const unsigned bnd=oneD?(32u<<((dc>>20)&3)):32;
   /* run 73: weather particles come in groups (same palette, shape/size and nearby tiles, >= 4 OBJs); a lone sprite (menu cursor, emote)
      is not weather and is never copied */
-  {int same=0;for(int j=0;j<128&&same<4;j++){if(parked(o+j*4))continue;const u16 b0=o[j*4],b2=o[j*4+2];const u16 b1=o[j*4+1];int td=(int)(b2&0x3FF)-(int)(a2&0x3FF);if(!(b0&0x200)&&(b2>>12)==(a2>>12)&&(b0>>14)==(a0>>14)&&(b1>>14)==(a1>>14)&&td<=16&&td>=-16)same++;}if(same<4)continue;}
+  {int same=0;for(int j=0;j<128&&same<4;j++){if(!visible[j])continue;const u16 b0=o[j*4],b2=o[j*4+2];const u16 b1=o[j*4+1];int td=(int)(b2&0x3FF)-(int)(a2&0x3FF);if((b2>>12)==(a2>>12)&&(b0>>14)==(a0>>14)&&(b1>>14)==(a1>>14)&&td<=16&&td>=-16)same++;}if(same<4)continue;}
   for(int pass=0;pass<3;pass++){int sx=x+(pass==1?-256:pass==2?256:0);  /* strip coords: DS x -32..-1 -> 0..31, 256..287 -> 32..63 */
    if(!edges&&(sx+w<=-32||sx>=288||(sx>=0&&sx+w<=256)))continue;
    if(edges&&(sx+w<=-72||sx>=328))continue;
@@ -1693,7 +1777,7 @@ static void prettyLab(char*d,const char*s,int n){/* run 64: "WIDE VIEW FX" -> "W
  int o=0,first=1;for(int i=0;s[i]&&o<n-1;){if(!((s[i]>='A'&&s[i]<='Z')||(s[i]>='a'&&s[i]<='z')||(s[i]>='0'&&s[i]<='9'))){d[o++]=s[i++];continue;}
   int j=i;while((s[j]>='A'&&s[j]<='Z')||(s[j]>='a'&&s[j]<='z')||(s[j]>='0'&&s[j]<='9'))j++;char w[16];int L=j-i<15?j-i:15;memcpy(w,s+i,L);w[L]=0;
   bool k=false;for(auto a2:acr)if(!strcmp(w,a2))k=true;bool prevAlpha=i>0&&s[i-1]=='-';
-  for(int q=0;q<L&&o<n-1;q++){char c=w[q];if(!k&&c>='A'&&c<='Z'&&(q>0||(!first&&!prevAlpha&&false)))c+=32;if(!k&&q==0&&!first&&c>='A'&&c<='Z')c+=32;d[o++]=c;}
+  for(int q=0;q<j-i&&o<n-1;q++){char c=s[i+q];if(!k&&c>='A'&&c<='Z'&&(q>0||(!first&&!prevAlpha&&false)))c+=32;if(!k&&q==0&&!first&&c>='A'&&c<='Z')c+=32;d[o++]=c;}
   first=0;i=j;}d[o]=0;
  if(!strcmp(s,"DPAD"))snprintf(d,n,"D-pad");else if(!strcmp(s,"POKETCH"))snprintf(d,n,"Poketch");else if(!strcmp(s,"CIRCLE PAD DPAD"))snprintf(d,n,"Circle pad D-pad");else if(!strcmp(s,"FOLLOWING POKEMON"))snprintf(d,n,"Following Pok\xe9mon");}
 static void plate(u32*img,int x0,int y0,int x1,int y1,u32 fill,u32 edge){for(int y=y0;y<y1;y++)for(int x=x0;x<x1;x++){if(x<0||x>255||y<0||y>191)continue;

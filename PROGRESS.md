@@ -1520,3 +1520,7 @@ MAP -> Bag on Key Items; wide_dirty mismatch localised (battler sprite pixel, li
   hint on type_hint. Details and test card: docs/SOULSILVER_SYNC.md.
 - No measurements: not compiled here. From the first hardware log, record field frame times with wild_vis + wild_vis_alive + town_life ALL
   against the same route with them OFF, and the tasks.txt write times (`[TASK] write ... time=`).
+
+## Third SoulSilver check (2026-12-14)
+- SoulSilver 44ffa78 (wide weather visible-sprite pass) and 99f91b2 (wrapped notifications below the location banner) ported;
+  6eb11f2 (town shower timing) is SoulSilver only. No measurements: not compiled here. Details: docs/SOULSILVER_SYNC.md.

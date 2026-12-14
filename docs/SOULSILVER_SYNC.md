@@ -145,7 +145,7 @@ Black 2 sprites (e7ffaa8, 4329edb, 042ee0f, 11f909f, 08fe5c1: PR #45/#46), camer
 | 0313 | DexNav (`dexnav`) | `platform/p3ds_dexnav.h`, field side `P3DS_DexNavField` / `P3DS_DexNavMove` in `p3ds_follower.h`, boost `P3DS_DexNavBoost` in `wild_encounters.c`, egg moves `P3DS_SpeciesEggMove` in `daycare.c`, chain result in `encounter.c`; taps on "Wild Pokemon here" |
 
 None of them writes the save beyond the game's own calls (task rewards via `Bag_TryAddItem`, the DexNav wild Pokemon's IVs / move /
-item set on the battle's own wild Pokemon before the battle). Toasts are 23 characters or fewer.
+item set on the battle's own wild Pokemon before the battle).
 
 ### Test card (log.txt)
 
@@ -175,3 +175,17 @@ build/main3ds.o, build/logring.o, build/psp_ctru.o, then `make` (tasks.o is new)
 12. PLAY > Daily tasks TEST, then Task list: 3 daily and 2 weekly tiny goals. Walk / battle: `[TASK] DONE`, toast TASK: +1 ...,
     the item in the bag (`[TASK] reward paid`). Close the game from HOME and reopen: the list is the same (tasks.txt).
 13. With all new rows OFF, platinum.sav must be byte-identical to a run without this build after the same steps.
+
+## Third check (2026-12-14): SoulSilver 5a81efe..99f91b2
+
+SoulSilver main had three new commits (Codex, Dec 13) after the second sync.
+
+| SoulSilver | What | Platinum |
+|---|---|---|
+| 44ffa78 | Hidden weather sprites (y=192 parking) were wrapped into the native wide border at y=152 | Ported: `render3ds.cpp` wideWeather builds a `visible[]` list first (skips affine, disabled, window, bitmap, larger than 32, and wholly offscreen sprites) and wraps only those |
+| 99f91b2 | Long notifications cut at 23 characters | Ported: `render3ds.cpp` toast buffer 96 characters, word wrap in both fonts (two-line notices balanced), field notices drawn below the location banner, notices over 23 characters stay 3 s (short ones 1.5 s); `prettyLab` keeps words longer than 15 letters; `p3ds_dexnav.h` no longer trims at 23 |
+| 6eb11f2 | Town shower timing (patch 0317, key `long_showers`, LOOK row TOWN SHOWERS) | SoulSilver only: it retimes the shower timer of SoulSilver's `wild_vis_alive` ON + TOWNS mode (town residents per Johto town). Platinum's `wild_vis_alive` is OFF / ON with no town mode; Platinum's town showers come from `ambient_weather` (one roll per area and three-hour window), which this commit does not touch |
+
+14. Native wide FIELD in the rain (Route 212 or ambient weather): no raindrops parked in a band near the bottom of the wide sides.
+15. A long field notice (e.g. DexNav SEARCHING with a long name, or a festival): it wraps instead of cutting off, sits below the
+    location banner when one shows, and stays about 3 seconds. Hotkey toasts (FPS ON) still look and time as before.

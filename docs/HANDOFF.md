@@ -26,6 +26,13 @@
 
 Dated entries, newest first. See AGENTS.md for the rules and PROGRESS.md for the full run log.
 
+## 2026-12-14 — Third SoulSilver check (Claude, branch `claude/project-thread-u1gbx7`, PR #48)
+- SoulSilver main 5a81efe..99f91b2 (3 commits). Ported 44ffa78 (wide weather: hidden sprites no longer wrapped into the border) and
+  99f91b2 (notifications wrap, sit below the location banner, long ones stay 3 s; DexNav no longer trims at 23) into `render3ds.cpp`
+  and `p3ds_dexnav.h`. 6eb11f2 (town shower timing) is SoulSilver only: Platinum has no ON + TOWNS mode. Details and test steps 14-15
+  in `docs/SOULSILVER_SYNC.md`.
+- **Not built.** Both hunks applied cleanly from SoulSilver (same code); render3ds.cpp checked by reading.
+
 ## 2026-12-14 — Second sync, game-side features (Claude, branch `claude/project-thread-u1gbx7`, PR #48)
 - Platinum versions of SoulSilver 0301-0306 and 0309-0313: visible-wild behaviours (`wild_vis_alive`), doubles target type hint
   (`type_hint`), town life (`town_life`, PALS), daily and weekly tasks (`daily_tasks`, PLAY + page "Task list"), DexNav (`dexnav`,
