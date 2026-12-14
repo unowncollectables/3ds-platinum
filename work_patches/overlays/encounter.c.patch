@@ -26,7 +26,15 @@
  }
  
  static BOOL FieldTask_Encounter(FieldTask *task)
-@@ -991,3 +995,47 @@
+@@ -387,6 +391,7 @@
+     case 3:
+         UpdateFieldSystemFromDTO(encounter->dto, fieldSystem);
+         FieldSystem_SaveTVSegment_CatchThatPokemonShow(fieldSystem, encounter->dto->captureAttempt, encounter->dto->resultMask);
++        { extern void P3DS_DexNavBattleResult(int); P3DS_DexNavBattleResult(encounter->dto->resultMask); } /* SoulSilver 0313 DexNav chain */
+ 
+         if (CheckPlayerWonBattle(encounter->dto->resultMask) == 0) {
+             FreeWildEncounter(encounter);
+@@ -991,3 +996,47 @@
      GameRecords_IncrementRecordValue(SaveData_GetGameRecords(fieldSystem->saveData), RECORD_WILD_BATTLES_FOUGHT);
      StartEncounter(task, dto, EncEffects_CutInEffect(dto), EncEffects_BGM(dto), resultMaskPtr);
  }

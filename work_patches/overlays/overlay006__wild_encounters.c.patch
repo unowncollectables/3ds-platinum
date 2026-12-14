@@ -57,7 +57,7 @@
      Pokemon *newEncounter = Pokemon_New(HEAP_ID_FIELD2);
      Pokemon_Init(newEncounter);
      BOOL hasRandomGender = TRUE;
-@@ -1556,3 +1571,42 @@
+@@ -1556,3 +1571,90 @@
  
      encounterFieldParams->trainerID = TrainerInfo_ID(SaveData_GetTrainerInfo(fieldSystem->saveData));
  }
@@ -86,6 +86,21 @@
 +    if (!tb[k].species) return 0;
 +    *species = tb[k].species; *level = tb[k].maxLevel; return 1;
 +}
++/* SoulSilver 0313 DexNav: the searched one gets what was decided when it appeared: perfect IVs, an egg move in the first
++   slot, a held item from its own data. The wild mon only (parties[1]); nothing of the player's changes. */
++static void P3DS_DexNavBoost(FieldBattleDTO *d)
++{
++    extern int P3DS_DexNavIvs(void), P3DS_DexNavEggMove(int), P3DS_DexNavItemSlot(void); extern unsigned P3DS_DexNavRand(unsigned); extern void PSPNativeMemLog(const char *, ...);
++    Pokemon *mon = d->parties[1] ? Party_GetPokemonBySlotIndex(d->parties[1], 0) : NULL; if (!mon) return;
++    const int sp = Pokemon_GetValue(mon, MON_DATA_SPECIES, NULL); int want = P3DS_DexNavIvs(), done = 0, got[6] = { 0 };
++    for (int k = 0; want > 0 && k < 24; k++) { const int s = (int)P3DS_DexNavRand(6); if (got[s]) continue; got[s] = 1; want--; done++; u32 v = 31; Pokemon_SetValue(mon, MON_DATA_HP_IV + s, &v); }
++    const int egg = P3DS_DexNavEggMove(sp);
++    if (egg) { int known = 0; for (int m = 0; m < 4; m++) known |= (int)Pokemon_GetValue(mon, MON_DATA_MOVE1 + m, NULL) == egg; if (!known) Pokemon_SetMoveSlot(mon, (u16)egg, 0); }
++    const int is = P3DS_DexNavItemSlot();
++    if (is) { u32 item = SpeciesData_GetSpeciesValue(sp, is == 2 ? SPECIES_DATA_HELD_ITEM_RARE : SPECIES_DATA_HELD_ITEM_COMMON); if (!item && is == 2) item = SpeciesData_GetSpeciesValue(sp, SPECIES_DATA_HELD_ITEM_COMMON); if (item) Pokemon_SetValue(mon, MON_DATA_HELD_ITEM, &item); }
++    Pokemon_CalcStats(mon);
++    PSPNativeMemLog("[DEXNAV] battle: species %d, %d perfect IVs, egg move %d, held item %d", sp, done, egg, (int)Pokemon_GetValue(mon, MON_DATA_HELD_ITEM, NULL));
++}
 +/* the dbg_wild_double recipe, single battle with exactly that species and level; repel / cheat_no_encounters respected */
 +int P3DS_WildBattle(FieldSystem *fieldSystem, int species, int level)
 +{
@@ -97,6 +112,39 @@
 +        fp.repelActive = TRUE; fp.firstBattlerLevel = Pokemon_GetValue(Party_FindFirstEligibleBattler(pt), MON_DATA_LEVEL, NULL); }
 +    for (int i = 0; i < MAX_GRASS_ENCOUNTERS; i++) { tb[i].species = species; tb[i].maxLevel = tb[i].minLevel = level; }
 +    FieldBattleDTO *d = FieldBattleDTO_New(HEAP_ID_FIELD2, BATTLE_TYPE_WILD_MON); FieldBattleDTO_Init(d, fieldSystem);
-+    if (TryGenerateWildMon(fm, 0xff, &fp, tb, ENCOUNTER_TYPE_GRASS, 1, d)) { Encounter_NewVsWild(fieldSystem, d); return 1; }
++    extern int P3DS_DexNavBattleMon(int, int); const int dex = P3DS_DexNavBattleMon(species, level); /* SoulSilver 0313 DexNav: the searched one */
++    if (TryGenerateWildMon(fm, 0xff, &fp, tb, ENCOUNTER_TYPE_GRASS, 1, d)) { if (dex) P3DS_DexNavBoost(d); Encounter_NewVsWild(fieldSystem, d); return 1; }
 +    FieldBattleDTO_Free(d); return 0;
++}
++/* SoulSilver 0301-0305 (wild_vis_alive) helpers: the lead's species (*level; 0 = no lead), water and tall grass tiles, and the
++   species of today's swarm when it is on this map (0 = none). Reading only. */
++int P3DS_WildLeadInfo(FieldSystem *fieldSystem, int *level)
++{
++    Pokemon *mon = Party_FindFirstEligibleBattler(SaveData_GetParty(fieldSystem->saveData));
++    if (!mon) { *level = 0; return 0; }
++    *level = Pokemon_GetValue(mon, MON_DATA_LEVEL, NULL); return Pokemon_GetValue(mon, MON_DATA_SPECIES, NULL);
++}
++int P3DS_WildWaterTile(FieldSystem *fieldSystem, int x, int z) { return TileBehavior_IsSurfable(TerrainCollisionManager_GetTileBehavior(fieldSystem, x, z)) != 0; }
++int P3DS_WildTallTile(FieldSystem *fieldSystem, int x, int z) { return TileBehavior_IsTallGrass(TerrainCollisionManager_GetTileBehavior(fieldSystem, x, z)) != 0; }
++int P3DS_WildSwarmSpecies(FieldSystem *fieldSystem)
++{
++    WildEncounters *ed = MapHeaderData_GetWildEncounters(fieldSystem); SpecialEncounter *se = SaveData_GetSpecialEncounters(fieldSystem->saveData);
++    if (!ed || !ed->grassEncounters.encounterRate || !SpecialEncounter_IsSwarmEnabled(se)) return 0;
++    if (fieldSystem->location->mapHeaderID != Swarm_GetMapId(SpecialEncounter_GetDailyMon(se, DAILY_SWARM))) return 0;
++    return ed->swarmEncounters[0];
++}
++/* SoulSilver 0313 DexNav: does the searched species live in this map's grass right now (same replacements as P3DS_WildPick)?
++   Returns its level (the highest slot), 0 = not here. */
++int P3DS_WildPickSpecies(FieldSystem *fieldSystem, int species)
++{
++    WildEncounters *ed = MapHeaderData_GetWildEncounters(fieldSystem);
++    if (!ed || !ed->grassEncounters.encounterRate || species <= 0) return 0;
++    EncounterSlot tb[MAX_GRASS_ENCOUNTERS];
++    for (int i = 0; i < MAX_GRASS_ENCOUNTERS; i++) { tb[i].species = ed->grassEncounters.encounters[i].species; tb[i].maxLevel = tb[i].minLevel = ed->grassEncounters.encounters[i].level; }
++    BOOL nd = Pokedex_IsNationalDexObtained(SaveData_GetPokedex(FieldSystem_GetSaveData(fieldSystem)));
++    WildEncounters_ReplaceTimedEncounters(ed, &tb[2].species, &tb[3].species);
++    WildEncounters_ReplaceSwarmEncounters(fieldSystem, ed, &tb[0].species, &tb[1].species);
++    WildEncounters_ReplaceDualSlotEncounters(ed, nd, &tb[8].species, &tb[9].species);
++    int lv = 0; for (int i = 0; i < MAX_GRASS_ENCOUNTERS; i++) if (tb[i].species == species && tb[i].maxLevel > lv) lv = tb[i].maxLevel;
++    return lv;
 +}

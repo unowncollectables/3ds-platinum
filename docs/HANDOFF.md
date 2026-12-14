@@ -26,6 +26,44 @@
 
 Dated entries, newest first. See AGENTS.md for the rules and PROGRESS.md for the full run log.
 
+## 2026-12-14 — PR #48 review before merge (Claude)
+- Differential syntax check of all changed platform files against main (no new errors), patches apply clean, strict game checks
+  pass, tasks host test passes. Fixes: cfgTab keys for the four new rows, DexNav/task use counters, routes 216-217 at 6 badges,
+  README defaults for wild_vis_alive / wild_vis_cries / type_hint (they are ON via kCfgDefaults, so 0301-0306 are ON by default).
+  Details: docs/SOULSILVER_SYNC.md "Review before merge". **Still not built.**
+
+## 2026-12-14 — Third SoulSilver check (Claude, branch `claude/project-thread-u1gbx7`, PR #48)
+- SoulSilver main 5a81efe..99f91b2 (3 commits). Ported 44ffa78 (wide weather: hidden sprites no longer wrapped into the border) and
+  99f91b2 (notifications wrap, sit below the location banner, long ones stay 3 s; DexNav no longer trims at 23) into `render3ds.cpp`
+  and `p3ds_dexnav.h`. 6eb11f2 (town shower timing) is SoulSilver only: Platinum has no ON + TOWNS mode. Details and test steps 14-15
+  in `docs/SOULSILVER_SYNC.md`.
+- **Not built.** Both hunks applied cleanly from SoulSilver (same code); render3ds.cpp checked by reading.
+
+## 2026-12-14 — Second sync, game-side features (Claude, branch `claude/project-thread-u1gbx7`, PR #48)
+- Platinum versions of SoulSilver 0301-0306 and 0309-0313: visible-wild behaviours (`wild_vis_alive`), doubles target type hint
+  (`type_hint`), town life (`town_life`, PALS), daily and weekly tasks (`daily_tasks`, PLAY + page "Task list"), DexNav (`dexnav`,
+  BATTLE, taps on "Wild Pokemon here"). Generic rows 139-141 with kGenDef entries, all default OFF. Table and test card (steps 8-13)
+  in `docs/SOULSILVER_SYNC.md`.
+- Left out: partner item finds (Platinum's follower_items does it), the Bicycle task (no Platinum record). Festival and task toasts
+  shortened to 23 characters.
+- Save: only the game's own calls (Bag_TryAddItem for task rewards; Pokemon_SetValue / CalcStats on the DexNav wild Pokemon before its
+  battle). Sidecars: tasks.txt, dexnav.txt.
+- **Not built.** Game files pass `clang -fsyntax-only` against pokeplatinum headers with implicit declarations as errors (only the
+  baseline stub errors pristine files also have). tasks.c host test (TEST mode, 4 badge levels, rewards, tasks.txt round trip) passes;
+  tasks.c and p3ds_dexnav.h pass a libctru-header check. render3ds.cpp was checked by reading and by counting rows against kGenDef
+  (142 items, 109 generic defaults).
+
+## 2026-12-13 — Second SoulSilver sync (Claude, branch `claude/project-thread-u1gbx7`)
+- SoulSilver commits 08b73fd..5a81efe sorted and ported; full list, what stays SoulSilver-only and the test card are in
+  `docs/SOULSILVER_SYNC.md` ("Second sync").
+- New rows, all default OFF: LOOK > Native wide (`native_wide`), LOOK > Bottom size (`bottom_1x`), BATTLE > 60 fps battles
+  (`fps60_battle`); generic rows 136-138 with kGenDef entries. Always on: 3D slider dead zone, `[HITCH]` lines, battle Y only
+  while a battle is live. No save change.
+- **Not built** (no devkitARM in the cloud). gpuscale.c, g3gpu.c, main3ds.c, logring.c and ss3ds_gametext.c pass a host
+  `clang -fsyntax-only` against libctru/citro3d headers; render3ds.cpp and g3soft.cpp were checked by diff and brace count
+  only. Rebuild render3ds.o, g3soft.o, g3gpu.o, gpuscale.o, main3ds.o, logring.o, ss3ds_gametext.o and the g3_handler
+  native patch target.
+
 ## 2026-10-27 — Run 119: shiny suite extras (Claude, branch `claude/run119-shiny-extras`)
 - The rest of the plan's shiny hunting suite (Part 2.1). Four new settings rows, all default OFF; with them OFF the game runs exactly as Run 118 (the hunt panel just shows more lines when `shiny_suite` is on). No save format change, nothing written to the save.
 - `shiny_rate` (Hunt "Shiny odds": 1/8192 original, 1/4096, 1/2048, 1/1024). CreateWildMon (overlay006 wild_encounters.c) asks `P3DS_ShinyRoll()` (hunt.c); a yes takes the game's own shiny path (the one `cheat_shiny` and the Poke Radar use, Synchronize/Cute Charm kept). The extra roll is a port xorshift, never the game's LCRNG, sized so it plus the game's own 1/8192 gives exactly the chosen odds (tools/hunt_test.c checks 20M rolls per setting). Covers grass, surf, fishing, Honey trees and scripted wild battles; not gifts or eggs. Applies at once.

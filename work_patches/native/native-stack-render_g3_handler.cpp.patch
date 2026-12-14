@@ -18,25 +18,35 @@
  #ifdef OPT_MATH_BOX
  /* Per-face outcome of G3SIM_ClipPolygon(face,4,0,FALSE) decided without running the clipper:
     1 = count>0, 0 = count 0, -1 = undetermined (run the real clipper). ClipSegment used to be
-@@ -521,6 +525,9 @@
+@@ -521,6 +525,14 @@
      static const u8 sel[8][3]={{0,0,0},{1,0,0},{1,1,0},{0,1,0},{0,1,1},{0,0,1},{1,0,1},{1,1,1}};
      fx32 cube[8][4];
      for(int c=0;c<8;c++)for(int i=0;i<4;i++)cube[c][i]=(fx32)(px[sel[c][0]][i]+py[sel[c][1]][i]+pz[sel[c][2]][i]+(u32)M.nums[3][i]);
 +    /* platinum3ds run 45 wide_cull: while wideview is active, test against a 1.25x wider view (x' = 0.8x), so map props
 +       (buildings) in the side strips pass the game's box test. Only the visibility answer changes. */
-+    {if(P3DS_WideCull)for(int c=0;c<8;c++)cube[c][0]=(fx32)(((s64)cube[c][0]*4)/5);}
++    if(P3DS_WideCull) for(int c=0;c<8;c++) { /* 2 = native_wide field (400x240 viewport, SoulSilver 0316): x 0.64, y 0.8 */
++        if(P3DS_WideCull==2) {
++            cube[c][0]=(fx32)(((s64)cube[c][0]*16)/25);
++            cube[c][1]=(fx32)(((s64)cube[c][1]*4)/5);
++        } else cube[c][0]=(fx32)(((s64)cube[c][0]*4)/5);
++    }
  #ifdef OPT_MATH_ORACLE
      {fx32 rc[8][4];s16 xs[2]={x,x1},ys[2]={y,y1},zs[2]={z,z1};
       for(int c=0;c<8;c++){rc[c][0]=xs[sel[c][0]];rc[c][1]=ys[sel[c][1]];rc[c][2]=zs[sel[c][2]];calculateVtxFx(&rc[c][0],&rc[c][1],&rc[c][2],&rc[c][3]);}
-@@ -578,6 +585,7 @@
+@@ -578,6 +590,12 @@
      for(int i=0; i < 8; i++) {
          calculateVtxFx(&cube[i][0], &cube[i][1], &cube[i][2], &cube[i][3]);
      }
-+    {if(P3DS_WideCull)for(int c=0;c<8;c++)cube[c][0]=(fx32)(((s64)cube[c][0]*4)/5);} /* run 45 wide_cull */
++    if(P3DS_WideCull) for(int c=0;c<8;c++) { /* 2 = native_wide field (400x240 viewport, SoulSilver 0316): x 0.64, y 0.8 */
++        if(P3DS_WideCull==2) {
++            cube[c][0]=(fx32)(((s64)cube[c][0]*16)/25);
++            cube[c][1]=(fx32)(((s64)cube[c][1]*4)/5);
++        } else cube[c][0]=(fx32)(((s64)cube[c][0]*4)/5);
++    }
  #endif
  
      #define SetupFace(_face0,_face1,_face2,_face3) \
-@@ -1001,6 +1009,9 @@
+@@ -1001,6 +1019,9 @@
      s_G3LightColor[lightNum][2] = lightBlue << 3;
  }
  
@@ -46,7 +56,7 @@
  static float DecodeSignedFx10(unsigned bits){int v=bits&1023;if(v&512)v-=1024;return v*(1.0f/512.0f);}
  void G3SIM_LightVector(u32 data)
  {
-@@ -1009,6 +1020,10 @@
+@@ -1009,6 +1030,10 @@
      s_G3LightVector[lightNum][0]=DecodeSignedFx10(data);
      s_G3LightVector[lightNum][1]=DecodeSignedFx10(data>>10);
      s_G3LightVector[lightNum][2]=DecodeSignedFx10(data>>20);
@@ -57,7 +67,7 @@
  }
  
  //Load Matrix
-@@ -1349,8 +1364,10 @@
+@@ -1349,8 +1374,10 @@
      return;
  }
  
@@ -68,7 +78,7 @@
      G3SIM_MatrixStack_t * curMtxStack = getCurrentMatrixStack();
      G3SIM_Matrix_t * currentMatrix = getCurrentMatrix();
      if( s_curMtxMode == GX_MTXMODE_POSITION_VECTOR
-@@ -1376,6 +1393,7 @@
+@@ -1376,6 +1403,7 @@
      return;
  }
  
@@ -76,7 +86,7 @@
  void G3SIM_MtxScale(fx32 * scale)
  {
      fx32 s[3];
-@@ -1396,7 +1414,9 @@
+@@ -1396,7 +1424,9 @@
          for(int i=0;i<3;i++){
              fx32 f=s[i];if(f==FX32_ONE)continue;
              fx32*r=currentMatrix->nums[i];
@@ -87,7 +97,7 @@
              if(pv){fx32*q=currentPositionMatrix.nums[i];q[0]=FX_Mul(f,q[0]);q[1]=FX_Mul(f,q[1]);q[2]=FX_Mul(f,q[2]);}
          }
  #ifdef OPT_MATH_ORACLE
-@@ -1513,6 +1533,7 @@
+@@ -1513,6 +1543,7 @@
              s_lightVecT[l][0] = (s_G3LightVector[l][0] * s_fVecMtx[0][0]) + (s_G3LightVector[l][1] * s_fVecMtx[1][0]) + (s_G3LightVector[l][2] * s_fVecMtx[2][0]);
              s_lightVecT[l][1] = (s_G3LightVector[l][0] * s_fVecMtx[0][1]) + (s_G3LightVector[l][1] * s_fVecMtx[1][1]) + (s_G3LightVector[l][2] * s_fVecMtx[2][1]);
              s_lightVecT[l][2] = (s_G3LightVector[l][0] * s_fVecMtx[0][2]) + (s_G3LightVector[l][1] * s_fVecMtx[1][2]) + (s_G3LightVector[l][2] * s_fVecMtx[2][2]);
@@ -95,7 +105,7 @@
          }
      }
      if(s_lightCacheGen != s_lightGen) {
-@@ -1590,7 +1611,7 @@
+@@ -1590,7 +1621,7 @@
      u8 depthTest = (data & 0b100000000000000) >> 14;
      u8 useFog = (data & 0b1000000000000000) >> 15;
      u8 transDepth = (data >> 11) & 1;
@@ -104,7 +114,7 @@
  
      if(cullMode != s_curPolygonAttr.cullMode || polygonMode != s_curPolygonAttr.polygonMode || alpha != s_curPolygonAttr.alphaInt || depthTest != s_curPolygonAttr.depthTest || useFog != s_curPolygonAttr.fogEnable || transDepth != s_SIM_transDepthWrite)
      {
-@@ -1670,7 +1691,12 @@
+@@ -1670,7 +1701,12 @@
  unsigned p3dsTexgenHist[4], p3dsFmtHist[8], p3dsPolyAttrHist[4];
  void G3SIM_SwapBuffers(u8 depthBufferMode)
  {
@@ -118,7 +128,7 @@
        memset(p3dsTexgenHist, 0, sizeof p3dsTexgenHist); memset(p3dsFmtHist, 0, sizeof p3dsFmtHist); memset(p3dsPolyAttrHist, 0, sizeof p3dsPolyAttrHist); }
      s_SIM_useWBuffer = depthBufferMode;
  #ifdef OPT_MATH_ORACLE
-@@ -2180,5 +2206,7 @@
+@@ -2180,5 +2216,7 @@
   for(int i=0;i<4;i++)s_slotSnap[i]=-1;
  #endif
  }

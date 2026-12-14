@@ -86,6 +86,16 @@ PICTURE
                     the overworld, not mirrored, not blurred; fades/brightness follow). Sprites are not continued.
                     Costs about 0.3-1 ms per frame (unchanged frames reuse the last strips). 0 = off (wide_fill / black
                     bars as before). Default 1.
+  native_wide=0     (2026-12 SoulSilver sync) Experimental. L+R+Y > LOOK > Native wide. Needs wideview=1.
+                    OFF (0) keeps the usual 1.25x picture. FIELD (1) shows the 400x240 overworld at 1:1 (more world,
+                    sprites look smaller). ALL (2) also shows battles, menus and movies at 1:1 on the top screen
+                    (256x192 centre, edges filled from the picture's own edge colours, some screens have black borders).
+                    Only the 3D overworld shows extra scenery; some effects stop at the DS edges. Default 0.
+                    Log: [NATIVE] lines.
+  bottom_1x=0       (2026-12 SoulSilver sync) L+R+Y > LOOK > Bottom size. FULL (0, default) fills the 320x240 touch
+                    screen as before. 1:1 (1) centres the DS's 256x192 touch screen at its own pixels; taps in the
+                    margins are ignored. The lower menu, port settings and catch overlay keep full size. Independent
+                    of native_wide.
   encounter_test=1  (run 65, DEBUG ONLY) every step on any tile starts a wild grass battle. Default 0. Leave off.
   fog3d=1           DS 3D fog (Route 210 etc.; also in the wide view sides). 1 = done by the 3DS GPU's fog unit,
                     practically free. 2 = the run 55 exact method (much slower, about 6-10 ms per frame in fog areas
@@ -102,6 +112,10 @@ PICTURE
   res3d_test=0        (2 = try the 2x-supersampled "sharp 3D" again (smoother 3D edges); it was disabled in run 52 after garbage on hardware; run 49 fixed the depth cause. Test only; needs a restart. Look at [3DRES] lines in log.txt)
   tex_postvblank=1  3D sprites pick up their new picture in the same frame (fixes the one-frame coloured box
                     when getting on the bike, and late sprite frames). 0 = off. Default 1.
+  fps60_battle=0    (2026-12 SoulSilver sync) L+R+Y > BATTLE > 60 fps battles. 1 = the same in-between 3D pictures as
+                    the 60 fps overworld, while a battle runs. Default 0. Log: [FPS60] fps60_battle=.
+                    (Also from the sync, always on: the 3D slider now switches 3D on above about 8% and off below 3%,
+                    so the lowest notch stays flat (log [STEREO] on (slider ...)); slow frames log a [HITCH] line.)
   stereo_depth=1    3D-slider depth for the 3D scene. 0 = flat 3D layer. Default 1.
 
 SPEED (all safe defaults; only change if something looks wrong)
@@ -284,11 +298,37 @@ mobile_pc=0          (1 = SoulSilver's Mobile PC: the settings Quick menu gets a
                       app (Move Pokemon, like a Pokemon Center PC) from the field once you are in the Hall of Fame. Not in the
                       Mystery Zone, Great Marsh, Pal Park or Distortion World. Reads the Hall of Fame flag only; writes nothing)
 mobile_pc_dev=0      (Debug: 1 = Mobile PC before the Hall of Fame, runtime only; never sets any flag)
-wild_vis_alive=0     (1 = visible wild Pokemon behave (SoulSilver): each has a pace, they look around, curious ones come over when
+wild_vis_alive=1     (default 1, the SoulSilver default in psp_ctru.c kCfgDefaults; 0 = off. 1 = visible wild Pokemon behave (SoulSilver): each has a pace, they look around, curious ones come over when
                       you stand still and stop next to you, lively ones step away when you come close, and they go home when the
                       time of day changes. Always on with wild_vis now: they never walk onto people, step aside when someone
                       walks onto them, and spawns differ after a Continue)
-wild_vis_cries=0     (1 = visible wild Pokemon within 7 tiles call now and then, panned and quieter further away)
+wild_vis_cries=1     (default 1, SoulSilver default; 1 = visible wild Pokemon within 7 tiles call now and then, panned and quieter further away)
+                     (2026-12-14 second sync, SoulSilver 0301-0305, with wild_vis_alive: more behaviours. Water ones stay on water,
+                      some charge a lead that is weaker and back off from a stronger one, one of the kind you have with you comes
+                      over and tags along, parents come back for young ones, Abra teleports, Ditto drops its disguise, Hoothoot
+                      hoots on the hour, night ghosts drift by, swarm species parade, shooting stars and rainbows. Pictures and
+                      sounds only; the battle is the one the game would give for that species. Log [WILD] and [LIFE])
+town_life=0          (2026-12-14, SoulSilver 0309-0311. L+R+Y > PALS > Town life. 0 OFF, 1 ALL, 2 SHOPS, 3 PARTNER, 4 FESTIVALS.
+                      SHOPS: the Poke Mart doors stay shut from 10 PM to 4 AM ("MART CLOSED TILL 4 AM"; you just don't walk in,
+                      nothing in the save changes). PARTNER: the following Pokemon has moods by weather, season and place, hops
+                      and looks at things. FESTIVALS: on holiday dates (New Year, Valentine's, spring, summer, moon viewing,
+                      Halloween, winter, the holidays) a toast, confetti or fireworks, and now and then a seasonal visible guest.
+                      Applies within 4 s. Log [TOWN], [SHOP], [PARTNER], [EVENT])
+dexnav=0             (2026-12-14, SoulSilver 0313. L+R+Y > BATTLE > DexNav search. Needs wild_vis=1. Open "Wild Pokemon here"
+                      and tap a grass or cave Pokemon to search for it (a frame shows the searched one, the title shows the
+                      chain); tap it again to stop. The next visible one that steps out on a map where it lives right now is that
+                      species, 4-7 tiles away. Sneak up: running or cycling within 3 tiles makes it flee and the chain is lost.
+                      Win or catch to raise the chain: extra shiny rolls, 1/2/3 perfect IVs at chain 5/10/20, egg moves from the
+                      game's own egg move list and held items. Sometimes a brilliant one (sparkles, +1 perfect IV, egg move).
+                      The boost is made by the game's own Pokemon_SetValue / CalcStats on the wild Pokemon before the battle;
+                      the chain lives in sdmc:/3ds/platinum3ds/dexnav.txt, never in the save. Log [DEXNAV])
+daily_tasks=0        (2026-12-14, SoulSilver 0312. L+R+Y > PLAY > Daily tasks, page "Task list". 0 OFF, 1 ON, 2 TEST (tiny goals
+                      to try it out), 3 SYNC (write tasks.txt on every change). Three goals a day and two a week: walk, battle
+                      wild Pokemon or trainers, catch (any, a type, on a route), fish, plant berries, hatch eggs. Goals follow
+                      your badges, so they are always doable. A finished goal pays an item (Heart Scale, PP Up, Rare Candy,
+                      berries, stones, Nugget ...) into the bag with the game's own Bag_TryAddItem; a full bag keeps it waiting.
+                      Progress is read from the game's record counters and kept in sdmc:/3ds/platinum3ds/tasks.txt. Platinum
+                      has no Bicycle step record, so SoulSilver's cycling goal is left out. Log [TASK])
 slot2=0              (1 = a virtual GBA game pak in the DS GBA slot, as on a DS Lite: put your own GBA ROM dump and its save
                       in sdmc:/3ds/platinum3ds/slot2/ as <name>.gba + <name>.sav. The first time, the save is copied to
                       slot2-work/<name>.sav and the game only ever reads and writes that copy (Migrate from / Pal Park takes the
@@ -430,7 +470,9 @@ Crash log: unclean previous run kept as log_crash.txt; clean exit rotates to log
 Quit: write/close save BEFORE tearing down threads (SS run 102).
 
 ==== Run 123 (SoulSilver Batch 3 + Gabe menu APIs) ====
-TYPE_HINT (type_hint) — default OFF. FIGHT-menu effectiveness badges when P3DS_MoveHint is filled (battle hook not yet on Platinum; toggle is inert until then).
+TYPE_HINT (type_hint) — default ON (SoulSilver default in psp_ctru.c kCfgDefaults). FIGHT-menu effectiveness badges from P3DS_MoveHint (battle_subscreen.c hook), and in double battles SUPER / RESIST pills on the target buttons (P3DS_TargetHint, 2026-12-14). Pictures only.
+  2026-12-14 (SoulSilver 0306): in a double battle the target-select screen also gets the pill on each target (SUPER / RESIST / NO EFFECT
+  for the move you pressed). Log [HINT] target menu.
 RIBBON_CHECK — default OFF. X on summary for ribbon checklist (needs summary glue; inert until hook).
 CELEBRATIONS — default OFF. Holiday/birthday particles (map IDs still HGSS-oriented; use celeb_test=N to force).
 ACH_TOASTS — default OFF in menu row (module default was ON in SS; Platinum menu default OFF). Achievement unlocks need publish hook.

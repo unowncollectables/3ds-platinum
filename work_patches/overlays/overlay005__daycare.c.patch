@@ -1,0 +1,23 @@
+--- a/overlay005__daycare.c
++++ b/overlay005__daycare.c
+@@ -469,6 +469,20 @@
+     return eggMoveCount;
+ }
+ 
++/* platinum3ds (SoulSilver 0313 DexNav): one of this species' egg moves from the game's own list, picked with r; 0 = none.
++   Reading only. */
++int P3DS_SpeciesEggMove(int species, unsigned r)
++{
++    int i, n = 0;
++    for (i = 0; i < (int)NELEMS(sEggMoves) - 1; i++) {
++        if (sEggMoves[i] == EGG_MOVES_SPECIES_OFFSET + species) {
++            while (i + 1 + n < (int)NELEMS(sEggMoves) && n < MAX_EGG_MOVES && sEggMoves[i + 1 + n] < EGG_MOVES_SPECIES_OFFSET && sEggMoves[i + 1 + n] != 0) n++;
++            return n ? sEggMoves[i + 1 + r % n] : 0;
++        }
++    }
++    return 0;
++}
++
+ static void Egg_BuildMoveset(Pokemon *egg, BoxPokemon *father, BoxPokemon *mother)
+ {
+     u16 i, j, v2, species, levelUpMoveCount, eggMoveCount, form;

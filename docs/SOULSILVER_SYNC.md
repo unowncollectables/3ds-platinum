@@ -106,3 +106,98 @@ rows did nothing (or showed Johto content). Now fed from Platinum's game code:
 
 Checked and not needed on Platinum: 0197 (grey title options: Platinum only lists Ranger / Wii rows when such a device is
 found, which never happens on a 3DS), 0226 steady music (HGSS soundplates), 0279 party move cache (Platinum's own HM check).
+
+## Second sync (2026-12-13): SoulSilver 08b73fd..5a81efe
+
+SoulSilver commits after the first sync, sorted. Branch `claude/project-thread-u1gbx7`.
+
+### Ported (adapted for Platinum)
+
+| SoulSilver | What | Platinum |
+|---|---|---|
+| 44b1ab5, 7722d4c, 59c2596, 5a81efe, patch 0316 | Native wide: 400x240 overworld at 1:1 (`native_wide` FIELD), 1:1 fixed battles/menus (ALL), edge colours, touch mapping, wide-cull box test, weather parked-OAM fix | `render3ds.cpp` hand port (Platinum's settings rows, lower menu and wide layouts kept), `g3gpu.c` / `g3soft.cpp` / `gpuscale.c` merged, `native-stack-render_g3_handler.cpp.patch` WideCull==2 box. The bottom screen stays portrait while the Platinum lower menu is up. LOOK tab rows "Native wide" and "Bottom size" |
+| 5a81efe | Bottom size (`bottom_1x`): DS touch screen at 1:1 | `P3DS_MapTouch` in `main3ds.c`; sharp hint text off in 1:1 |
+| 08d55bf | 60 fps battles (`fps60_battle`, default OFF) | `gpuscale.c` `P3DS_Fps60Scene`; BATTLE tab row |
+| f8cf81d | 3D slider dead zone (on >= 0.08, off <= 0.03) | `p3dsSliderDz`, Platinum's `stereo_fake_toggle` kept |
+| (several) | `[HITCH]` lines for slow frames, `present-start` crumb | `main3ds.c` `P3DS_ReportGap` |
+| 3c185e9, c420073 | Battle Y companion only while a battle is live | `render3ds.cpp` cyOpen check |
+
+### Already in Platinum
+
+Black 2 sprites (e7ffaa8, 4329edb, 042ee0f, 11f909f, 08fe5c1: PR #45/#46), camera zoom (1926506), plain-edge wide fill (18f7d09).
+
+### SoulSilver only
+
+- README edits (663ed33): SoulSilver's own text.
+- JOHTO panel, panel handles, Bag/Party panel (d3c7374, acdc1a5, 1975827, 3e4b78c, d231bac): HGSS touch-screen UI; Platinum uses its own lower menu.
+- Pokewalker shiny lock (fb858b9): HGSS has the Pokewalker, Platinum does not.
+- Thunder Stone fixes (15ac2ab, 6ddd62b): HGSS item scripts.
+- b2sprites builder (e7fcd10): lives in SoulSilver's tools / patch-builder, not in this repo.
+
+### Game-side features, Platinum versions (2026-12-14)
+
+| SoulSilver | What | Platinum |
+|---|---|---|
+| 0306 | Doubles target type hint (`type_hint`) | `battle_subscreen.c` patch fills `P3DS_TargetHint` on the target-select menu; `render3ds.cpp` `drawTargetHint` |
+| 0301-0305 | Visible-wild behaviours (`wild_vis_alive`) | `p3ds_follower.h` (water spawns, charge / back off, same-kind tag-along, parents, Abra, Ditto, Hoothoot, ghosts, swarm parade, shooting star, rainbow); `wild_encounters.c` helpers `P3DS_WildLeadInfo`, `P3DS_WildWaterTile`, `P3DS_WildTallTile`, `P3DS_WildSwarmSpecies`, `P3DS_WildPickSpecies` |
+| 0309-0311 | Town life (`town_life`) | `p3ds_follower.h` partner moods and festivals, `P3DS_TownLifeFrame` from `fieldmap.c`; mart doors shut 22:00-04:00 in `field_control.c` (14 Platinum marts). Partner item finds left out: Platinum's `follower_items` already does that |
+| 0312 | Daily and weekly tasks (`daily_tasks`) | `platform/tasks.c` (from SoulSilver, Sinnoh routes 201-223 by badge, no Bicycle goal), `P3DS_TaskFieldFrame` in `p3ds_follower.h` (GameRecords 0/4/7/8/9/10/11, `Bag_TryAddItem`), PLAY page "Task list" |
+| 0313 | DexNav (`dexnav`) | `platform/p3ds_dexnav.h`, field side `P3DS_DexNavField` / `P3DS_DexNavMove` in `p3ds_follower.h`, boost `P3DS_DexNavBoost` in `wild_encounters.c`, egg moves `P3DS_SpeciesEggMove` in `daycare.c`, chain result in `encounter.c`; taps on "Wild Pokemon here" |
+
+None of them writes the save beyond the game's own calls (task rewards via `Bag_TryAddItem`, the DexNav wild Pokemon's IVs / move /
+item set on the battle's own wild Pokemon before the battle).
+
+### Test card (log.txt)
+
+Back up `platinum.sav` first. With every new row OFF the game should look and log as before.
+
+1. Boot: `[FPS60] fps60_battle=0`, no new errors.
+2. L+R+Y > LOOK > Native wide FIELD (wideview on), walk around: `[NATIVE] settings native_wide=1`, then `[NATIVE] 400x240 field eyes=...`.
+   Expect more world at 1:1, buildings at the sides drawn (no pop-in band), weather in the sides without a stray tile.
+3. Native wide ALL, open a battle and the bag: `[NATIVE] fixed screen eyes=...` and `[NATIVE] 1x fixed top=...` lines; 256x192 centre with edge colour fill.
+4. Bottom size 1:1: `[NATIVE] bottom_1x=1`; tap menu buttons near their edges (touch should land where you tap), lower menu still full size.
+5. BATTLE > 60 fps battles ON, start a battle: `[FPS60] fps60_battle=1 from settings`, smoother 3D in battle, no flicker on the switch back to the field.
+6. 3D slider at its lowest notch: stays flat; slide up: one `[STEREO] on (slider 0.xx)`.
+7. Any slow frame shows `[HITCH]`; send those lines if something stutters.
+
+Game-side features (2026-12-14). Rebuild first: `python3 rebuild_obj.py overlay005/fieldmap.c overlay005/field_control.c
+overlay005/daycare.c overlay006/wild_encounters.c encounter.c battle/battle_subscreen.c`, delete build/render3ds.o,
+build/main3ds.o, build/logring.o, build/psp_ctru.o, then `make` (tasks.o is new).
+
+8. Doubles: BATTLE > Move type hint ON, a double battle, FIGHT, pick a move: the target buttons get SUPER / RESIST pills. Log `[HINT] target menu`.
+9. HUNT > Visible wild Pokemon ON + Wild Pokemon behave ON: `[WILD] wild_vis_alive=1`; watch for `charges your lv`, `tags along`,
+   `went home` at the hour change, a Surf route spawning on water only.
+10. PALS > Town life ALL: `[TOWN] town_life=1`. After 10 PM (3DS clock) walk at a Poke Mart door: toast MART CLOSED TILL 4 AM,
+    `[SHOP] closed`; you stay outside. The follower should hop or show moods now and then (`[PARTNER]`).
+11. BATTLE > DexNav search ON, open Wild Pokemon here on a grass route, tap a grass Pokemon: toast SEARCHING ..., frame on it.
+    Walk on the route (don't run): `[WILD] ... is the DexNav search`. Battle it: `[DEXNAV] battle: species ...` then CHAIN 1.
+    Run up to the next one: IT FLED! CHAIN LOST.
+12. PLAY > Daily tasks TEST, then Task list: 3 daily and 2 weekly tiny goals. Walk / battle: `[TASK] DONE`, toast TASK: +1 ...,
+    the item in the bag (`[TASK] reward paid`). Close the game from HOME and reopen: the list is the same (tasks.txt).
+13. With all new rows OFF, platinum.sav must be byte-identical to a run without this build after the same steps.
+
+## Third check (2026-12-14): SoulSilver 5a81efe..99f91b2
+
+SoulSilver main had three new commits (Codex, Dec 13) after the second sync.
+
+| SoulSilver | What | Platinum |
+|---|---|---|
+| 44ffa78 | Hidden weather sprites (y=192 parking) were wrapped into the native wide border at y=152 | Ported: `render3ds.cpp` wideWeather builds a `visible[]` list first (skips affine, disabled, window, bitmap, larger than 32, and wholly offscreen sprites) and wraps only those |
+| 99f91b2 | Long notifications cut at 23 characters | Ported: `render3ds.cpp` toast buffer 96 characters, word wrap in both fonts (two-line notices balanced), field notices drawn below the location banner, notices over 23 characters stay 3 s (short ones 1.5 s); `prettyLab` keeps words longer than 15 letters; `p3ds_dexnav.h` no longer trims at 23 |
+| 6eb11f2 | Town shower timing (patch 0317, key `long_showers`, LOOK row TOWN SHOWERS) | SoulSilver only: it retimes the shower timer of SoulSilver's `wild_vis_alive` ON + TOWNS mode (town residents per Johto town). Platinum's `wild_vis_alive` is OFF / ON with no town mode; Platinum's town showers come from `ambient_weather` (one roll per area and three-hour window), which this commit does not touch |
+
+14. Native wide FIELD in the rain (Route 212 or ambient weather): no raindrops parked in a band near the bottom of the wide sides.
+15. A long field notice (e.g. DexNav SEARCHING with a long name, or a festival): it wraps instead of cutting off, sits below the
+    location banner when one shows, and stays about 3 seconds. Hotkey toasts (FPS ON) still look and time as before.
+
+## Review before merge (2026-12-14)
+
+- No SoulSilver commits after 99f91b2 at review time.
+- Every changed platform file was syntax-checked against libctru / citro3d headers next to the same file from main (same stubs):
+  no new errors or warnings in changed lines. Every changed game patch applies to pristine pokeplatinum and passes the strict check
+  (implicit declarations as errors). tasks.c host test passes.
+- Defaults: the visible-wild behaviours (0301-0305) and the doubles target hint (0306) ride on `wild_vis_alive` and `type_hint`,
+  which psp_ctru.c `kCfgDefaults` already turns ON (SoulSilver defaults since the 2026-11-25 sync). So they are ON for a config.txt
+  without those keys. Set Wild Pokemon behave OFF (HUNT) or Move type hint OFF (BATTLE) to rule them out. Rows 136-141 stay OFF.
+- Fixed in the review: logring cfgTab entries for fps60_battle, town_life, dexnav, daily_tasks (no more UNLISTED lines), use
+  counters for DexNav and tasks, route 216-217 task goals need 6 badges, unused tasks.c hash() removed, README defaults corrected.
