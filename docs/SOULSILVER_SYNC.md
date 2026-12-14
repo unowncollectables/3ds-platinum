@@ -189,3 +189,15 @@ SoulSilver main had three new commits (Codex, Dec 13) after the second sync.
 14. Native wide FIELD in the rain (Route 212 or ambient weather): no raindrops parked in a band near the bottom of the wide sides.
 15. A long field notice (e.g. DexNav SEARCHING with a long name, or a festival): it wraps instead of cutting off, sits below the
     location banner when one shows, and stays about 3 seconds. Hotkey toasts (FPS ON) still look and time as before.
+
+## Review before merge (2026-12-14)
+
+- No SoulSilver commits after 99f91b2 at review time.
+- Every changed platform file was syntax-checked against libctru / citro3d headers next to the same file from main (same stubs):
+  no new errors or warnings in changed lines. Every changed game patch applies to pristine pokeplatinum and passes the strict check
+  (implicit declarations as errors). tasks.c host test passes.
+- Defaults: the visible-wild behaviours (0301-0305) and the doubles target hint (0306) ride on `wild_vis_alive` and `type_hint`,
+  which psp_ctru.c `kCfgDefaults` already turns ON (SoulSilver defaults since the 2026-11-25 sync). So they are ON for a config.txt
+  without those keys. Set Wild Pokemon behave OFF (HUNT) or Move type hint OFF (BATTLE) to rule them out. Rows 136-141 stay OFF.
+- Fixed in the review: logring cfgTab entries for fps60_battle, town_life, dexnav, daily_tasks (no more UNLISTED lines), use
+  counters for DexNav and tasks, route 216-217 task goals need 6 badges, unused tasks.c hash() removed, README defaults corrected.

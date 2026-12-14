@@ -168,6 +168,8 @@ static UseEnt useTab[] = {
     { "tracker_publishes", "[TRACK] daycare", 0 }, { "contest_updates", "[CONTEST] ", 0 }, { "breed_tab_opened", "[BREED] pane open", 0 }, { "ribbon_checklist_opened", "[RIBBON] checklist", 0 }, { "celebration_effects", "[CELEB] effect", 0 }, { "hunt_counter_increments", "[HUNT] species", 0 }, { "shiny_found", "[HUNT] SHINY species", 0 }, { "shiny_rate_rolls", "[HUNT] shiny_rate roll", 0 }, { "hunt_soft_resets", "[HUNT] soft reset", 0 }, { "hunt_page_opened", "[CATCH] hunt page", 0 },
     { "native_wide", "[NATIVE] 400x240 field", 0 },
     { "native_all", "[NATIVE] 1x fixed", 0 },
+    { "dexnav_searches", "[DEXNAV] search started", 0 }, { "dexnav_spawns", "[DEXNAV] spawn ", 0 }, { "dexnav_chains", "[DEXNAV] chain ", 0 }, /* SoulSilver 0313 */
+    { "task_done", "[TASK] DONE", 0 }, /* SoulSilver 0312 daily_tasks */
     { "wide_battle_entries", "[WIDE] battle entered", 0 }, { "wide_menu_screens", "[WIDE] menu screen", 0 },
     { "bottom_menu_taps", "[BMENU] tap ", 0 }, { "bottom_menu_game_touch", "[BMENU] game touch screen mode", 0 }, { "bottom_menu_actions", "[BMENU] request handled", 0 },
     { "minimap_mode_changes", "[MINIMAP] mode ", 0 }, { "minimap_new_cells", "[MINIMAP] new cell", 0 }, { "pgmap_wild_lists", "[PGMAP] card page wild", 0 }, { "pgmap_zoom", "[PGMAP] zoom ", 0 }, { "roamer_sprites", "[TRACK] roamer sprite", 0 }, { "phone_taps", "[PHONE] tap ", 0 }, { "pokegear_tab_switches", "[PHONE] panel ->", 0 },
@@ -239,7 +241,7 @@ static const CfgEnt cfgTab[] = {
     { "split_top", NODEF, 0 }, { "steal_b", NODEF, 0 }, { "stereo2d_par", NODEF, 0 }, { "stereo_c1", NODEF, 0 }, { "stereo_clamp", NODEF, 0 },
     { "stereo_depth", NODEF, 0 }, { "tearfix", NODEF, 0 }, { "tex_pagecheck", NODEF, 0 }, { "tex_postvblank", NODEF, 0 }, { "touch_latch", NODEF, 0 },
     { "verbose", NODEF, 0 }, { "verbose_boot", NODEF, 0 }, { "vsync", NODEF, 0 }, { "wide_cull", NODEF, 0 }, { "wide_fadefix", NODEF, 0 },
-    { "wide_fx", NODEF, 0 }, { "wide_haze", NODEF, 0 }, { "wideview", NODEF, 0 }, { "native_wide", 0, 0 }, { "bottom_1x", 0, 0 }, { "zone_prefetch", NODEF, 0 },
+    { "wide_fx", NODEF, 0 }, { "wide_haze", NODEF, 0 }, { "wideview", NODEF, 0 }, { "native_wide", 0, 0 }, { "bottom_1x", 0, 0 }, { "fps60_battle", 0, 0 }, { "town_life", 0, 0 }, { "dexnav", 0, 0 }, { "daily_tasks", 0, 0 }, { "zone_prefetch", NODEF, 0 },
     /* generic settings rows read through the menu table (render3ds.cpp genGet) */
     { "hm_free", 1, 0 }, { "battle_anim_speed", 0, 0 }, { "text_hold_b", NODEF, 0 }, { "text_auto", NODEF, 0 }, { "g3_reuse", NODEF, 0 },
     { "cheat_money", NODEF, 0 }, { "cheat_catch", NODEF, 0 }, { "cheat_shiny", NODEF, 0 }, { "cheat_eggs", NODEF, 0 }, { "cheat_exp", NODEF, 0 }, { "cheat_candy", NODEF, 0 },

@@ -298,11 +298,11 @@ mobile_pc=0          (1 = SoulSilver's Mobile PC: the settings Quick menu gets a
                       app (Move Pokemon, like a Pokemon Center PC) from the field once you are in the Hall of Fame. Not in the
                       Mystery Zone, Great Marsh, Pal Park or Distortion World. Reads the Hall of Fame flag only; writes nothing)
 mobile_pc_dev=0      (Debug: 1 = Mobile PC before the Hall of Fame, runtime only; never sets any flag)
-wild_vis_alive=0     (1 = visible wild Pokemon behave (SoulSilver): each has a pace, they look around, curious ones come over when
+wild_vis_alive=1     (default 1, the SoulSilver default in psp_ctru.c kCfgDefaults; 0 = off. 1 = visible wild Pokemon behave (SoulSilver): each has a pace, they look around, curious ones come over when
                       you stand still and stop next to you, lively ones step away when you come close, and they go home when the
                       time of day changes. Always on with wild_vis now: they never walk onto people, step aside when someone
                       walks onto them, and spawns differ after a Continue)
-wild_vis_cries=0     (1 = visible wild Pokemon within 7 tiles call now and then, panned and quieter further away)
+wild_vis_cries=1     (default 1, SoulSilver default; 1 = visible wild Pokemon within 7 tiles call now and then, panned and quieter further away)
                      (2026-12-14 second sync, SoulSilver 0301-0305, with wild_vis_alive: more behaviours. Water ones stay on water,
                       some charge a lead that is weaker and back off from a stronger one, one of the kind you have with you comes
                       over and tags along, parents come back for young ones, Abra teleports, Ditto drops its disguise, Hoothoot
@@ -470,7 +470,7 @@ Crash log: unclean previous run kept as log_crash.txt; clean exit rotates to log
 Quit: write/close save BEFORE tearing down threads (SS run 102).
 
 ==== Run 123 (SoulSilver Batch 3 + Gabe menu APIs) ====
-TYPE_HINT (type_hint) — default OFF. FIGHT-menu effectiveness badges when P3DS_MoveHint is filled (battle hook not yet on Platinum; toggle is inert until then).
+TYPE_HINT (type_hint) — default ON (SoulSilver default in psp_ctru.c kCfgDefaults). FIGHT-menu effectiveness badges from P3DS_MoveHint (battle_subscreen.c hook), and in double battles SUPER / RESIST pills on the target buttons (P3DS_TargetHint, 2026-12-14). Pictures only.
   2026-12-14 (SoulSilver 0306): in a double battle the target-select screen also gets the pill on each target (SUPER / RESIST / NO EFFECT
   for the move you pressed). Log [HINT] target menu.
 RIBBON_CHECK — default OFF. X on summary for ribbon checklist (needs summary glue; inert until hook).

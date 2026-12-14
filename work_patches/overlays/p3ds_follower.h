@@ -891,10 +891,10 @@ static void P3DS_FollowerFrame(FieldSystem *fieldSystem)
    removed. wild_vis_test=1: one wild_vis_species standing 2 tiles in front of the player (drawing test, no battle). */
 /* SoulSilver phase 2 (0281-0283, ported 2026-11-25): wilds never walk onto an NPC or another wild (a moving one keeps
    its old tile until the step ends); an NPC walking onto one makes it step aside, or slip away if boxed in; spawn
-   randomness is mixed with the console clock at boot and on every map entry. wild_vis_alive=1 (default 0): each spawn
+   randomness is mixed with the console clock at boot and on every map entry. wild_vis_alive=1 (default 1, psp_ctru.c kCfgDefaults): each spawn
    gets a pace (calm, lazy, lively), unbothered ones often just turn and look around, curious ones (one in three) come over
    when the player stands still for 3 s and stop next to them, lively ones step away from a player 2 tiles off, and when
-   the time of day changes the old ones go home one by one. wild_vis_cries=1 (default 0): one within 7 tiles calls now
+   the time of day changes the old ones go home one by one. wild_vis_cries=1 (default 1): one within 7 tiles calls now
    and then (panned and quieter with distance, never over another cry). */
 /* SoulSilver 0301-0305 (ported 2026-12-14, all inside wild_vis_alive=1): the visible wilds notice you ("!", or "?" for the
    dazed ones), size up your lead (the same species comes over, a much stronger lead scares them off, a clearly stronger wild

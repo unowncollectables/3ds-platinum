@@ -80,11 +80,10 @@ static int daysFromCivil(int y, int m, int d) { y -= m <= 2; const int era = (y 
 static int nowDay(int *secsToMidnight) { time_t t = time(NULL); struct tm *lt = localtime(&t); if (!lt) { if (secsToMidnight) *secsToMidnight = 3600; return 0; }
   if (secsToMidnight) *secsToMidnight = 86400 - (lt->tm_hour * 3600 + lt->tm_min * 60 + lt->tm_sec);
   return daysFromCivil(lt->tm_year + 1900, lt->tm_mon + 1, lt->tm_mday); } /* days since 1970-01-01 */
-static unsigned hash(unsigned x) { x ^= x >> 16; x *= 0x7feb352dU; x ^= x >> 15; x *= 0x846ca68bU; x ^= x >> 16; return x; }
 /* gym badges (0..8) from the game side: every goal stays doable at that point of the game */
 static int badges(void) { return curBadges; }
 /* Sinnoh routes 201..223 by the badges usually needed to reach them (224..230 are after the League: never offered) */
-static const unsigned char kRouteBadge[23] = { 0, 0, 0, 0, 1, 2, 1, 2, 3, 3, 2, 3, 4, 4, 3, 5, 5, 6, 7, 7, 7, 7, 8 };
+static const unsigned char kRouteBadge[23] = { 0, 0, 0, 0, 1, 2, 1, 2, 3, 3, 2, 3, 4, 4, 3, 6, 6, 6, 7, 7, 7, 7, 8 }; /* 216-217: after Byron (6th), on the way to Snowpoint */
 static int routeOk(int r) { return r >= 201 && r <= 223 && badges() >= kRouteBadge[r - 201]; }
 static int typeOk(int t) { const int b = badges();
   if (t == 0 || t == 2 || t == 3 || t == 4 || t == 6 || t == 11 || t == 12 || t == 13) return 1; /* Normal Flying Poison Ground Bug Water Grass Electric */

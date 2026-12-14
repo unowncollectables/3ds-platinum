@@ -26,6 +26,12 @@
 
 Dated entries, newest first. See AGENTS.md for the rules and PROGRESS.md for the full run log.
 
+## 2026-12-14 — PR #48 review before merge (Claude)
+- Differential syntax check of all changed platform files against main (no new errors), patches apply clean, strict game checks
+  pass, tasks host test passes. Fixes: cfgTab keys for the four new rows, DexNav/task use counters, routes 216-217 at 6 badges,
+  README defaults for wild_vis_alive / wild_vis_cries / type_hint (they are ON via kCfgDefaults, so 0301-0306 are ON by default).
+  Details: docs/SOULSILVER_SYNC.md "Review before merge". **Still not built.**
+
 ## 2026-12-14 — Third SoulSilver check (Claude, branch `claude/project-thread-u1gbx7`, PR #48)
 - SoulSilver main 5a81efe..99f91b2 (3 commits). Ported 44ffa78 (wide weather: hidden sprites no longer wrapped into the border) and
   99f91b2 (notifications wrap, sit below the location banner, long ones stay 3 s; DexNav no longer trims at 23) into `render3ds.cpp`
