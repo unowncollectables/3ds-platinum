@@ -86,6 +86,7 @@ PICTURE
                     the overworld, not mirrored, not blurred; fades/brightness follow). Sprites are not continued.
                     Costs about 0.3-1 ms per frame (unchanged frames reuse the last strips). 0 = off (wide_fill / black
                     bars as before). Default 1.
+  wide_weather=1    "Weather in strips": row moved to the hidden DEBUG tab 2026-12-15 (SELECT in the app shows it); unchanged otherwise.
   native_wide=0     (2026-12 SoulSilver sync) Experimental. L+R+Y > LOOK > Native wide. Needs wideview=1.
                     OFF (0) keeps the usual 1.25x picture. FIELD (1) shows the 400x240 overworld at 1:1 (more world,
                     sprites look smaller). ALL (2) also shows battles, menus and movies at 1:1 on the top screen
@@ -455,7 +456,7 @@ G3_SHARP (g3_sharp) — Debug, default OFF. 0 off / 1 SHARP (res3d=2) /
 
 AUDIO_STYLE (audio_limiter) — default DS RAW (3). 0 OFF / 1 CLEAN / 2 LIGHT / 3 DS RAW.
   DS RAW = plain s16 hard clip, no gain riding (closest to the DS).
-AUDIO_STALLFADE (audio_stallfade) — default ON. Fades out after ~0.5 s with no
+AUDIO_STALLFADE (audio_stallfade) — default ON. Row moved to the hidden DEBUG tab 2026-12-15 (SELECT in the app shows it). Fades out after ~0.5 s with no
   game sound pump; fades in on resume / wake. DSP re-apply after sleep + watchdog.
 AUDIO_GAIN — live volume 4..10 (default 10).
 
@@ -477,7 +478,7 @@ RIBBON_CHECK — default OFF. X on summary for ribbon checklist (needs summary g
 CELEBRATIONS — default OFF. Holiday/birthday particles (Platinum map ids since 2026-12-15; use celeb_test=N to force).
 ACH_TOASTS — default ON, as in SoulSilver (the menu row read OFF until 2026-12-15 while toasts were on; the row now shows ON). Achievement unlocks need publish hook.
 TRACKER — default OFF. Roamer/daycare (HGSS Johto map UI; data publish hook not on Platinum yet).
-PM_SHORTCUTS — default OFF. Pokemon-menu X/Y shortcuts (needs SS hook 0123 equivalent).
+PM_SHORTCUTS — no effect on Platinum yet (needs a game hook like SoulSilver 0123). Row removed from the settings app 2026-12-15; the key is still read.
 Gabe lower-menu panel APIs: SetPanel/SetTabs/SetPanelRuns/etc. stubbed in lowermenu.c (from pokeplatinum-3ds); full bag/party/save/options panels need Gabe game patches 0035-0041.
 Settings already had scrolling tabs+tooltips (runApp); new rows use that.
 

@@ -2103,7 +2103,7 @@ struct PAppTab{int n;PAppRow r[kPMaxRows];};
 enum{kPPlayerTabs=5,kPTotalTabs=6};
 static const char*const kPTabNm[kPTotalTabs]={"LOOK","BATTLE","PLAY","PALS","SYSTEM","DEBUG"};
 static const PAppTab kPTabs[kPTotalTabs]={
- {20,{{9,"Camera zoom","Overworld camera distance. 0 is the original; minus is closer, plus is farther."},
+ {19,{{9,"Camera zoom","Overworld camera distance. 0 is the original; minus is closer, plus is farther."},
      {133,"Ambient weather","Weekly seasons bring showers to clear towns and routes, and snow in winter. Only the picture: battles see the real weather."},
      {134,"Seasonal trees","Tree leaves change with the weekly season: blossom, summer green, autumn orange, winter frost. Applies when an area loads."},
      {10,"3D strength","How deep the 3D slider looks: 1X is normal, 2X is stronger."},
@@ -2115,7 +2115,6 @@ static const PAppTab kPTabs[kPTotalTabs]={
      {136,"Native wide","Experimental, top screen only. FIELD shows the overworld at 1x on the whole 400x240 screen with a wider camera. ALL also shows battles and menus at 1x, centred."},
      {137,"Bottom size","FULL fills the touch screen with sharp scaling. 1:1 centres the original DS pixels. The bottom icon menu stays full size."},
      {71,"Wide menu layouts","Battle, menus and boxes spread over the whole wide screen."},
-     {42,"Weather in strips","Rain, snow and sand also fall in the wide side strips."},
      {64,"Time-of-day tint","The overworld gets warmer in the evening and darker at night."},
      {59,"Distortion 3D depth","3D depth in the Distortion World."},
      {60,"Distortion debris","Drifting debris and dust over the Distortion World."},
@@ -2148,7 +2147,7 @@ static const PAppTab kPTabs[kPTotalTabs]={
      {106,"Low battery warning","Warns when the battery is low and saves the hunt file."},
      {120,"Tracker","Follows the roaming Pokemon and the Day-Care pair (egg chance, Masuda)."},
      {L_TRACK,"Roamers & Day Care","Opens the tracker page: where each roaming Pokemon is now, and the Day-Care."}}},
- {31,{{23,"Reusable TMs","TMs are not used up when you teach a move."},
+ {30,{{23,"Reusable TMs","TMs are not used up when you teach a move."},
      {135,"Event Pokemon w/o event","Darkrai, Shaymin, Arceus and the Rotom room work without the Mystery Gift items. The story conditions still apply."},
      {141,"Daily tasks","Small goals each day and week (catch, battle, walk, fish, hatch) that pay out an item into your bag. TEST gives tiny goals. Progress is kept in tasks.txt."},
      {L_TASKS,"Task list","Opens today's and this week's tasks with their progress and rewards."},
@@ -2158,7 +2157,6 @@ static const PAppTab kPTabs[kPTotalTabs]={
      {117,"Ribbon checklist (X)","Press X on a summary screen to see which ribbons it has and is missing."},
      {118,"Celebrations","Little celebrations for milestones (badges, shinies, the League)."},
      {119,"Achievement toasts","Pop-up on the top screen when you unlock an achievement."},
-     {121,"Pokemon menu X/Y","In the Pokemon menu, X opens the Move Reminder and Y the Move Tutor."},
      {22,"Fast text","Speeds up text boxes: 2X, 4X, or instant. Never skips a prompt."},
      {69,"Hold B skips text","Holding B prints text instantly and moves on. Never picks a choice."},
      {70,"Auto-advance text","Text boxes move on by themselves after a moment."},
@@ -2192,7 +2190,7 @@ static const PAppTab kPTabs[kPTotalTabs]={
      {40,"Follower gap","Your follower keeps a step's distance."},
      {41,"Behind player","Your follower always walks behind you."},
      {139,"Town life","SHOPS: Poke Marts close from 10 PM to 4 AM. PARTNER: your follower has moods and hops. FESTIVALS: holiday days with toasts, confetti, fireworks and guests. ALL: everything."}}},
- {16,{{3,"C-stick","What the C-stick does: OFF, flick up/down to switch Poketch apps, or act as a second D-pad."},
+ {15,{{3,"C-stick","What the C-stick does: OFF, flick up/down to switch Poketch apps, or act as a second D-pad."},
      {4,"ZL run toggle","ZL switches running on and off."},
      {5,"ZR = item (Y)","ZR uses your registered item (then ZR hunt stats is off)."},
      {6,"Circle pad D-pad","The circle pad acts as the D-pad."},
@@ -2205,17 +2203,17 @@ static const PAppTab kPTabs[kPTotalTabs]={
      {18,"Menu music","The game's music keeps playing in this menu."},
      {111,"Audio style","CLEAN, LIGHT or the raw DS mix."},
      {113,"Audio gain","Overall loudness."},
-     {112,"Audio stall fade","Fades the sound instead of a buzz when the game stalls."},
      {8,"Log detail","How much the log file records."},
      {52,"Log size limit","How big the log file may grow."}}},
- {38,{{11,"Fast upload","Debug."},{12,"Fast 3D convert","Debug."},{15,"GPU compose","Debug."},{19,"GPU compose 3D","Debug."},{13,"Split top (mono)","Debug."},
+ {40,{{11,"Fast upload","Debug."},{12,"Fast 3D convert","Debug."},{15,"GPU compose","Debug."},{19,"GPU compose 3D","Debug."},{13,"Split top (mono)","Debug."},
      {7,"Wide view FX","Debug."},{21,"Wide haze","Debug."},{43,"Edge fill","Debug."},{44,"Side fill in menus","Debug."},{78,"Load-hitch profiler","Debug."},
      {79,"Fast heap free","Debug."},{80,"Skip game cache flushes","Debug."},{82,"Hunt file bg save","Debug."},{73,"Wide layout early","Debug."},{81,"Wide 3D fade-in","Debug."},
      {74,"Wide layout 3D depth","Debug."},{75,"Wide redraw changed lines","Debug."},{76,"Ignore timing registers","Debug."},{83,"Wide compose on 2 cores","Debug."},{85,"Battle frame log","Debug."},
      {87,"3D convert on 2 cores","Debug."},{88,"Flat 3D when slow","Debug."},{89,"Wide view windows","Debug."},{91,"GPU blend by 3D","Debug."},{92,"GPU 3D direct","Debug."},
      {93,"Wide on GPU","Debug: the wide battle and menu layout drawn on the GPU."},{94,"GPU fades","Debug."},{95,"Wide GPU blend check","Debug."},{96,"Wide Pokedex","Debug."},{97,"Copy eye when 3D empty","Debug."},
      {104,"RNG info (hunt stats)","Debug."},{109,"Speed tweaks","Debug: 1-7, higher = more speed shortcuts."},{110,"Sharp 3D","Debug: SHARP, FAST 3D or FAST AUTO."},{114,"Stereo depth","Debug."},{126,"Mobile PC before League","Debug: Mobile PC before the Hall of Fame (runtime only)."},
-     {49,"Visible wild test","Debug: one test sprite in front of you."},{45,"Side fill","Debug."},{86,"Right eye split","Debug."}}},
+     {49,"Visible wild test","Debug: one test sprite in front of you."},{45,"Side fill","Debug."},{86,"Right eye split","Debug."},
+     {42,"Weather in strips","Debug: rain, snow and sand also fall in the wide side strips (default ON)."},{112,"Audio stall fade","Debug: fades the sound instead of a buzz when the game stalls (default ON)."}}},
 };
 static void runApp(const u32*top,int mode,bool gpu){
  const size_t PX=256*192;u32*base=(u32*)malloc(PX*4*3);if(!base){PSPNativeMemLog("[APP] no memory");return;}u32*img=base+PX,*bimg=img+PX;memcpy(base,top,PX*4);
