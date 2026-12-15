@@ -750,6 +750,7 @@ static void P3DS_FollowerFrame(FieldSystem *fieldSystem)
     int hide = state != PLAYER_AVATAR_WALKING || FieldMap_InDistortionWorld(fieldSystem) == TRUE
         || MapObjMan_GetLocalMapObjByMovementType(fieldSystem->mapObjMan, MOVEMENT_TYPE_FOLLOW_PLAYER) != NULL
         || SystemFlag_CheckHasPartner(SaveData_GetVarsFlags(fieldSystem->saveData))
+        || SystemFlag_CheckSafariGameActive(SaveData_GetVarsFlags(fieldSystem->saveData)) /* 2026-12-15 sweep */
         || MapObject_IsHidden(pl);
     /* a map header change alone is not a warp (Route 212 north/south etc. are seamless); warps are caught by the
        tile jump / field task tests below */

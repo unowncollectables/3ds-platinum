@@ -1,3 +1,15 @@
+# 2026-12-15 — Whole-port bug sweep (branch claude/project-thread-2i58af, not built)
+
+- Place names were all "-": the Nov 24 sync swapped p3ds_areanames.h for SoulSilver's empty table; Platinum's 593-name table restored
+- celebrate.c used HGSS map ids; now Platinum ids from generated/map_headers.txt (Twinleaf home, Jubilife, Hearthome, Eterna Forest, Canalave, Route 209/Lost Tower, Snowpoint)
+- DexNav: a chain now belongs to one species (chainsp= in dexnav.txt); a new target starts at 0
+- Daily tasks: turning tasks back on no longer credits steps/catches made while off
+- Tracker: 6 roamer slots (Platinum has 6), compact rows when more than 3 roam
+- Battle damage hint: physical/special from the move's own class (Gen 4 split), not the type
+- Visible wilds: no plain wild battle during the Great Marsh Safari Game (it zeroed Safari Balls) or with a partner; spawns hidden in the Safari Game; a visible-wild battle clears the Poke Radar chain like any wild battle
+- Wireless: ignore a malformed welcome packet / out-of-range aid; clamp beacon game-info length
+- Reported, not changed: psp_ctru.c big lock TryLock test inverted (threading; needs hardware), sdl_ctru.c semaphore TryAcquire inverted (no callers in repo; pspoke may use it), logring flush race, config.txt rewrite not atomic, ~85 keys missing from README_settings.txt
+
 # Run 123 — SoulSilver Batch 3 + Gabe lower-menu API stubs
 
 - Ported ribbons/celebrate/achievements/tracker modules (paths -> platinum3ds); toggles default OFF
