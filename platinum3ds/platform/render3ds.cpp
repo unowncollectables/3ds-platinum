@@ -737,8 +737,8 @@ extern "C" void P3DS_FolSay(const char*t,int ms){snprintf(folText,sizeof folText
 /* summary_ivs=1 (default 0 in SoulSilver): on the Pokemon summary screen, Y toggles a read-only IV / EV box over the ability
    text (order HP/Atk/Def/SpA/SpD/Spe). Values copied by the summary screen; nothing is written to the Pokemon. */
 extern "C" volatile int P3DS_SumIV[6],P3DS_SumEV[6],P3DS_SumAlive;extern "C" volatile int P3DS_SumOpen;volatile int P3DS_SumOpen;static int sumShow;
-static int sumIvCfg(void);static void drawSumIV(u32*img){int cfg=sumIvCfg();
- static int alive;if(img){if(P3DS_SumAlive>0){alive=P3DS_SumAlive--;}else alive=0;P3DS_SumOpen=alive>0;}
+static int sumIvCfg(void);static void drawSumIV(u32*img,int eye=0){int cfg=sumIvCfg();
+ static int alive;if(img&&!eye){ /* 2026-12-15 sweep: count down once per frame, not once per eye */if(P3DS_SumAlive>0){alive=P3DS_SumAlive--;}else alive=0;P3DS_SumOpen=alive>0;}
  {static int la;if((alive>0)!=la){la=alive>0;PSPNativeMemLog("[UI] summary skills page %d",la);}}
  if(!cfg||!alive){sumShow=0;return;}
  {static u32 prevK;u32 k=hidKeysHeld();if((k&KEY_Y)&&!(prevK&KEY_Y)&&!(k&(KEY_L|KEY_R))){sumShow^=1;PSPNativeMemLog("[UI] summary IV/EV box %d",sumShow);}prevK=k;}
@@ -922,6 +922,7 @@ static void shift3D(int dx){ /* dx>0 moves content right; vacated pixels transpa
        tiled into the strips with the DS 256 px wrap (left strip <- columns 224..255, right strip <- 0..31): the BG
        layers really repeat every 256 px, sprite weather is spread evenly. Rows where that band is mostly covered by
        an opaque panel (text box / menu) are skipped. Off (0): run 52 register fade (wide_fadefix). */
+static int wideFxReal; /* 2026-12-15 sweep: 1/2 only when the real wide_fx pass ran this frame (the edge fill also sets P3DS_WideFxOn) */
 extern "C" { int P3DS_WideFxOn; u32 P3DS_WideFxBuf[2][64*192]; extern int G3G_Wide,G3G_StripValid; extern u32 G3G_Strip[2][64*192]; extern int P3DS_InField; }
 extern "C" int P3DS_WideFxCfg(void);static int wideFxCfg(){return P3DS_WideFxCfg();}
 static int wideFxV=-1;extern "C" int P3DS_WideFxCfg(void){int&v=wideFxV;if(v<0){v=0;FILE*f=fopen("sdmc:/3ds/platinum3ds/config.txt","r");char l[64];int x;if(f){while(fgets(l,sizeof l,f))if(sscanf(l,"wide_fx=%d",&x)==1)v=x!=0;fclose(f);}PSPNativeMemLog("[WIDE] wide_fx=%d",v);}return v;}
@@ -1654,7 +1655,7 @@ static void menuSet(int i,int v){if(i>=33){genGet(0);genV[i-33]=v;static const i
   if(!strcmp(mItems[i].key,"audio_stallfade")){P3DS_SetAudioStallFade(v);P3DS_CfgWrite("audio_stallfade",v);return;}
   if(!strcmp(mItems[i].key,"audio_gain")){static const int kG[7]={4,5,6,7,8,9,10};P3DS_SetAudioGain(kG[v]);P3DS_CfgWrite("audio_gain",kG[v]);return;}
   if(!strcmp(mItems[i].key,"stereo_depth")){extern void P3DS_SetStereoDepth(int);P3DS_SetStereoDepth(v);P3DS_CfgWrite("stereo_depth",v);return;}
-  if(!strcmp(mItems[i].key,"save_export")){if(v){extern int P3DS_SaveExport(void);P3DS_SaveExport();}genV[i-33]=0;return;}
+  if(!strcmp(mItems[i].key,"save_export")){if(v){extern int P3DS_SaveExport(void);P3DS_SaveExport();}genV[i-33]=0;P3DS_CfgWrite("save_export",0);return;} /* 2026-12-15 sweep: a one-shot, so it must not stay 1 in config.txt */
   if(!strcmp(mItems[i].key,"type_hint")){P3DS_CfgWrite("type_hint",v);return;}
   if(!strcmp(mItems[i].key,"ribbon_check")){P3DS_RibbonSetOn(v);return;}
   if(!strcmp(mItems[i].key,"celebrations")){P3DS_CelebSetOn(v);return;}
@@ -1932,7 +1933,7 @@ static void runAppPages(const u32*top,int mode,bool gpu){ /* the pre-2026-11-25 
    else{static const char*const nat[25]={"Hardy","Lonely","Brave","Adamant","Naughty","Bold","Docile","Relaxed","Impish","Lax","Timid","Hasty","Serious","Jolly","Naive","Modest","Mild","Quiet","Bashful","Rash","Calm","Gentle","Sassy","Careful","Quirky"};
     char l[96];const int sp=ci[1],ab=ci[6];
     snprintf(l,sizeof l,"%s  Lv%d  %s%s",sp>0&&sp<494?kP3dsSpec[sp]:"?",ci[2],ci[16]?"(caught before)":"(new)",P3DS_HuntOn()&&ci[18]?"  SHINY":"");gtxt(bimg,8,24,l,valC,valSh);
-    snprintf(l,sizeof l,"Nature: %s   Ability: %s",nat[ci[7]%25],ab>=0&&ab<124?kP3dsAbil[ab]:"?");gtxt(bimg,8,42,l,kMsgFg,kMsgSh);
+    snprintf(l,sizeof l,"Nature: %s   Ability: %s",nat[((unsigned)ci[7])%25],ab>=0&&ab<124?kP3dsAbil[ab]:"?");gtxt(bimg,8,42,l,kMsgFg,kMsgSh);
     int tot=0;for(int k=0;k<6;k++)tot+=ci[9+k];
     snprintf(l,sizeof l,"IVs %d/%d/%d/%d/%d/%d",ci[9],ci[10],ci[11],ci[12],ci[13],ci[14]);gtxt(bimg,8,60,l,kMsgFg,kMsgSh);
     snprintf(l,sizeof l,"(HP/Atk/Def/SpA/SpD/Spe)  %s",tot>=151?"Outstanding":tot>=121?"Relatively superior":tot>=91?"Above average":"Decent");gtxt(bimg,8,76,l,0x00787878u,0x00D0D0D0u);
@@ -2300,7 +2301,7 @@ static void cyGather(CyData&D,bool*trainer,int*kinds,int*n){
  for(int i=0;i<20;i++)D.w.c[i]=P3DS_CatchInfo[i];for(int i=0;i<40;i++)D.fo.f[i]=P3DS_FoeInfo[i];for(int i=0;i<32;i++)D.dm.d[i]=P3DS_DmgInfo[i];
  const int*c=D.w.c;const int*f=D.fo.f;const int*d=D.dm.d;const bool tr=!c[0]&&f[0];*trainer=tr;
  D.huntPg=!tr&&P3DS_HuntOn()&&c[1]>0;D.dmgPg=P3DS_CfgInt("dmg_check",0)&&d[0];
- snprintf(D.wn,sizeof D.wn,"%s",c[1]>0&&c[1]<494?kP3dsSpec[c[1]]:"?");D.w.name=D.wn;D.w.ability=c[6]>=0&&c[6]<124?kP3dsAbil[c[6]]:"?";D.w.nature=nat[c[7]%25];
+ snprintf(D.wn,sizeof D.wn,"%s",c[1]>0&&c[1]<494?kP3dsSpec[c[1]]:"?");D.w.name=D.wn;D.w.ability=c[6]>=0&&c[6]<124?kP3dsAbil[c[6]]:"?";D.w.nature=nat[((unsigned)c[7])%25];
  D.w.metOn=P3DS_CfgInt("hunt_counter",0)!=0;D.w.met=D.w.metOn?P3DS_HuntCount(c[1]):0;
  snprintf(D.fn,sizeof D.fn,"%s",f[4]>0&&f[4]<494?kP3dsSpec[f[4]]:"?");D.fo.name=D.fn;D.fo.ability=f[9]>=0&&f[9]<124?kP3dsAbil[f[9]]:"?";
  D.fo.moves=kP3dsMove;D.fo.nMoves=468;D.fo.spec=kP3dsSpec;D.fo.nSpec=494;D.fo.moveType=nullptr;
@@ -2911,8 +2912,8 @@ static int PresentFrame(bool){
  {extern int P3DS_HazeOn;P3DS_HazeOn=0;if(P3DS_WideHazeCfg()&&(!wideFxCfg()||G3G_NativeEyes)&&G3G_Wide&&(G3G_StripValid>=1||G3G_NativeEyes)&&P3DS_InField&&(power&0x8000))wideHaze(display[0],GPU3D::NativeFrame);}
  P3DS_WideFxOn=0;if(wideFxCfg()&&G3G_Wide&&G3G_StripValid>=1&&P3DS_InField&&(power&0x8000)){u64 tw=svcGetSystemTick();wideFx(display[0],GPU3D::NativeFrame,G3G_StripValid>=2?2:1);P3DS_WideFxOn=G3G_StripValid>=2?2:1;
   {static u64 acc;static unsigned n;acc+=svcGetSystemTick()-tw;if(++n==600){PSPNativeMemLog("[WIDE] wide_fx avg %u us/frame",(unsigned)(acc/600/268));acc=0;n=0;}}}
- const u64 tOv0=svcGetSystemTick();pfT[PF_WPREP]+=tOv0-tComp;
- {u64 nowT=svcGetSystemTick();u32*tt=(u32*)(stereo?eyeL:top);drawSaveBox(tt,nowT);if(stereo)drawSaveBox((u32*)eyeR,nowT);drawToast(tt,nowT);if(stereo)drawToast((u32*)eyeR,nowT);drawAchToast(tt,0);if(stereo)drawAchToast((u32*)eyeR,1);drawListCursor(tt);drawShinyFlash(tt,nowT);if(stereo)drawShinyFlash((u32*)eyeR,nowT);drawTodTint(tt);if(stereo)drawTodTint((u32*)eyeR);drawDwRoll(tt);if(stereo)drawDwRoll((u32*)eyeR);drawFolTalk(tt,nowT);drawFolEmote(tt,nowT);drawDwDebris(tt,0);if(stereo)drawDwDebris((u32*)eyeR,1);if(stereo)drawFolEmote((u32*)eyeR,nowT);drawSumIV(tt);drawPrompt(tt);if(stereo)drawPrompt((u32*)eyeR);if(stereo&&sumShow)drawSumIV((u32*)eyeR);if(stereo)drawFolTalk((u32*)eyeR,nowT);
+ wideFxReal=P3DS_WideFxOn;const u64 tOv0=svcGetSystemTick();pfT[PF_WPREP]+=tOv0-tComp;
+ {u64 nowT=svcGetSystemTick();u32*tt=(u32*)(stereo?eyeL:top);drawSaveBox(tt,nowT);if(stereo)drawSaveBox((u32*)eyeR,nowT);drawToast(tt,nowT);if(stereo)drawToast((u32*)eyeR,nowT);drawAchToast(tt,0);if(stereo)drawAchToast((u32*)eyeR,1);drawListCursor(tt);drawShinyFlash(tt,nowT);if(stereo)drawShinyFlash((u32*)eyeR,nowT);drawTodTint(tt);if(stereo)drawTodTint((u32*)eyeR);drawDwRoll(tt);if(stereo)drawDwRoll((u32*)eyeR);drawFolTalk(tt,nowT);drawFolEmote(tt,nowT);drawDwDebris(tt,0);if(stereo)drawDwDebris((u32*)eyeR,1);if(stereo)drawFolEmote((u32*)eyeR,nowT);drawSumIV(tt);drawPrompt(tt);if(stereo)drawPrompt((u32*)eyeR);if(stereo&&sumShow)drawSumIV((u32*)eyeR,1);if(stereo)drawFolTalk((u32*)eyeR,nowT);
   drawTypeHint((u32*)bot);if(P3DS_RibbonOn()){P3DS_RibbonFrame(hidKeysHeld());P3DS_RibbonDraw((unsigned*)bot);}
   if(P3DS_CelebOn()){P3DS_CelebDraw((unsigned*)(stereo?eyeL:top),0);if(stereo)P3DS_CelebDraw((unsigned*)eyeR,1);}
  } P3DS_St[7]=svcGetSystemTick();
@@ -2968,7 +2969,7 @@ static int PresentFrame(bool){
   if(!P3DS_WideStrip[0]&&wnReady&&gpuOk==1){P3DS_WideStrip[0]=P3DS_WideFillBuf;P3DS_WideStrip[1]=stereo?P3DS_WideFillBuf:nullptr;} /* run 65 wide_menus (fade applied in strips()) */
   /* 2026-11-05: only the real wide_fx pass fills P3DS_WideFxBuf; the edge fill also sets WideFxOn (= fades already in the picture),
      and this swap used to replace its strips with the empty wide_fx buffer: edge fill always showed black bars */
-  if(wideFxCfg()&&P3DS_WideFxOn>=1&&P3DS_WideStrip[0])P3DS_WideStrip[0]=P3DS_WideFxBuf[0];if(wideFxCfg()&&P3DS_WideFxOn>=2&&P3DS_WideStrip[1])P3DS_WideStrip[1]=P3DS_WideFxBuf[1];
+  if(wideFxCfg()&&wideFxReal>=1&&P3DS_WideStrip[0])P3DS_WideStrip[0]=P3DS_WideFxBuf[0];if(wideFxCfg()&&wideFxReal>=2&&P3DS_WideStrip[1])P3DS_WideStrip[1]=P3DS_WideFxBuf[1];
   if(act){static bool retried;if(P3DS_GcWideRelease()||!retried){retried=true;G3G_WideRetry();}} /* run 112: the field wide view gets the VRAM back from wide_gpu */
   G3G_Wide=act;
   /* run 45 wide_cull=1 (default; only while wideview is active): the game's box test (map props / buildings) uses a

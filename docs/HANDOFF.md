@@ -8,6 +8,8 @@
 - Battle damage hint: physical/special from the move's own class (Gen 4 split), not the type
 - Visible wilds: no plain wild battle during the Great Marsh Safari Game (it zeroed Safari Balls) or with a partner; spawns hidden in the Safari Game; a visible-wild battle clears the Poke Radar chain like any wild battle
 - Wireless: ignore a malformed welcome packet / out-of-range aid; clamp beacon game-info length
+- GPU/renderer pass: fps60_vram release shows a waiting real picture first (was a NULL-target crash path); quiesce to mode 0 also finishes a pending fps60 flip; GcMidReserve keeps an eye target already made (VRAM leak); compositor 3D quad capacity check; wide plan row index kept below 255 (byte); g3soft texture decode size check; save_export no longer stays 1 in config.txt; wide_fx strip swap only after the real wide_fx pass (edge fill showed stale strips); summary IV overlay counts down once per frame in 3D; nature index unsigned
+- Run 190 log: RGBA8 scale-target FAILED x10 is the designed RGB565 fallback (VRAM ~3.2 MB free but fragmented), not a leak; g3-ready -> waitirq hitches are the 3D worker, not addressed
 - Reported, not changed: psp_ctru.c big lock TryLock test inverted (threading; needs hardware), sdl_ctru.c semaphore TryAcquire inverted (no callers in repo; pspoke may use it), logring flush race, config.txt rewrite not atomic, ~85 keys missing from README_settings.txt
 
 # Run 123 — SoulSilver Batch 3 + Gabe lower-menu API stubs
