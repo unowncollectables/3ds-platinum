@@ -475,7 +475,7 @@ TYPE_HINT (type_hint) — default ON (SoulSilver default in psp_ctru.c kCfgDefau
   for the move you pressed). Log [HINT] target menu.
 RIBBON_CHECK — default OFF. X on summary for ribbon checklist (needs summary glue; inert until hook).
 CELEBRATIONS — default OFF. Holiday/birthday particles (Platinum map ids since 2026-12-15; use celeb_test=N to force).
-ACH_TOASTS — default OFF (code and menu row agree since 2026-12-15; the module used to default ON while the row read OFF). Achievement unlocks need publish hook.
+ACH_TOASTS — default ON, as in SoulSilver (the menu row read OFF until 2026-12-15 while toasts were on; the row now shows ON). Achievement unlocks need publish hook.
 TRACKER — default OFF. Roamer/daycare (HGSS Johto map UI; data publish hook not on Platinum yet).
 PM_SHORTCUTS — default OFF. Pokemon-menu X/Y shortcuts (needs SS hook 0123 equivalent).
 Gabe lower-menu panel APIs: SetPanel/SetTabs/SetPanelRuns/etc. stubbed in lowermenu.c (from pokeplatinum-3ds); full bag/party/save/options panels need Gabe game patches 0035-0041.

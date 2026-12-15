@@ -106,7 +106,7 @@ int P3DS_AchTotal(int cat, int *max) {
   LOCK(); load(); int s = 0, m = 0;
   for (int i = 0; i < ACH_COUNT; i++) if (cat < 0 || kAch[i].i.cat == cat) { m += kAch[i].i.pts; if (date[i]) s += kAch[i].i.pts; }
   UNLOCK(); if (max) *max = m; return s; }
-int P3DS_AchToastsOn(void) { if (onV < 0) { onV = P3DS_CfgInt("ach_toasts", 0) != 0; /* 2026-12-15: 0 to match the settings row and README (was 1, so the row read OFF while toasts were on) */ PSPNativeMemLog("[ACH] ach_toasts=%d (list always works; informational only, never touches the save)", onV); } return onV; }
+int P3DS_AchToastsOn(void) { if (onV < 0) { onV = P3DS_CfgInt("ach_toasts", 1) != 0; PSPNativeMemLog("[ACH] ach_toasts=%d (list always works; informational only, never touches the save)", onV); } return onV; }
 void P3DS_AchSetToasts(int v) { onV = v != 0; P3DS_CfgWrite("ach_toasts", onV); PSPNativeMemLog("[ACH] ach_toasts=%d from settings", onV); }
 int P3DS_AchUnviewed(void) { return unviewed; }
 void P3DS_AchViewed(void) { unviewed = 0; }
