@@ -474,9 +474,41 @@ TYPE_HINT (type_hint) — default ON (SoulSilver default in psp_ctru.c kCfgDefau
   2026-12-14 (SoulSilver 0306): in a double battle the target-select screen also gets the pill on each target (SUPER / RESIST / NO EFFECT
   for the move you pressed). Log [HINT] target menu.
 RIBBON_CHECK — default OFF. X on summary for ribbon checklist (needs summary glue; inert until hook).
-CELEBRATIONS — default OFF. Holiday/birthday particles (map IDs still HGSS-oriented; use celeb_test=N to force).
-ACH_TOASTS — default OFF in menu row (module default was ON in SS; Platinum menu default OFF). Achievement unlocks need publish hook.
+CELEBRATIONS — default OFF. Holiday/birthday particles (Platinum map ids since 2026-12-15; use celeb_test=N to force).
+ACH_TOASTS — default OFF (code and menu row agree since 2026-12-15; the module used to default ON while the row read OFF). Achievement unlocks need publish hook.
 TRACKER — default OFF. Roamer/daycare (HGSS Johto map UI; data publish hook not on Platinum yet).
 PM_SHORTCUTS — default OFF. Pokemon-menu X/Y shortcuts (needs SS hook 0123 equivalent).
 Gabe lower-menu panel APIs: SetPanel/SetTabs/SetPanelRuns/etc. stubbed in lowermenu.c (from pokeplatinum-3ds); full bag/party/save/options panels need Gabe game patches 0035-0041.
 Settings already had scrolling tabs+tooltips (runApp); new rows use that.
+
+==== Keys not described above (listed 2026-12-15) ====
+The code reads these keys too. Defaults are what the code uses when the line is missing (Dec 15 2026). Most are
+diagnostic switches kept from past runs: leave them out of config.txt unless you are testing that part.
+Settings-app rows (shown in the app, not described above):
+  ambient_weather=1  event_any_mon=1  follower_emotes=1  follower_friend_talk=1  follower_idle=1  gts_picker=1
+  hm_free=1  log_max_kb=1024  seasonal_trees=1
+3D engine and 60 fps (g3soft/g3gpu):
+  cull3d=1  fog_hole=1  fps60_area_dbg=0  fps60_hold=1  fps60_pipe=1  fps60_strips=1  fps60_vram=1  g3_batchcull=1
+  g3_boxtest_force=0  g3_fast_bounds=1  g3_fastxform=1  g3_front_bg=1  g3_front_ov=1  g3_gputime_dbg=0
+  g3_guardclip=0  g3_packets=1  g3_prof=0  g3_raw_split=0  g3_reuse=1  g3_smooth_dbg=0  g3_stereo_gpu=1
+  g3_stereo_share=1  g3_thr_texfence=2  g3_thr_texsafe=1  g3_thread=1  g3_wake=1  g3_wbuf=1  g3_wmax=(see code)
+  g3_wmode=2  g3_xf_map=0  g3_xfcache=1  gpu3d_async=(see code)  gpu3d_cpuclip=1  gpu3d_flipy=(see code)
+  gpu3d_texflip=(see code)  gpu3d_zinv=(see code)  res3d_lindepth=0  sprite_depth=0  stereo_clamp=1  tex_pagecheck=0
+  vram_frame_gen=1
+Screen, GPU compositor and wide layouts:
+  async2d=1  bottom_bump=1  bottom_menu=1  comp_excl=0  core1_limit=(see code)  fast_tabs=1  gc_direct=1
+  gpu_b_fades=1  gpu_blend=1  gpu_compose_b=1  gpu_compose_stereo_nf=1  gpu_direct3d_wide=1  gpu_obj_affine=1
+  map_zoom=0  menu_button=1  menu_grey_unsupported=1  mode0_border=1  present_pace=1  scalesrc_dbl=1  sharp_text=1
+  stereo2d_par=1  stereo_fake=0  stereo_fake_toggle=0  vsync=0  wide_battle=0  wide_boxes=0  wide_gpu_verify=0  wide_menu_screens=0
+  wide_pc=0  wide_pokedex=0
+Audio:
+  audio_ceiling=14000  audio_even=1  audio_interp=1  audio_rate=(see code)  audio_volramp=1  steady_music=1
+ROM cache, boot and logging:
+  boot_prefetch=1  dump_eyes=-1  dump_frame=(see code)  rom_ra_kb=(see code)  verbose=(see code)  verbose_boot=0
+Network:
+  gts_server=0 (1 = use the server chosen in the GTS picker)
+Debug / test switches (leave out of config.txt):
+  dbg_onehit=0  dbg_wild_double=0  follower_items_test=0  player_trace=0  repel_prompt_test=0
+SoulSilver carry-overs with no Platinum effect yet:
+  breed_tab=0  contest_helper=0  panel_live=0  panel_party=0  pg_extras=1  pg_find=0  pg_flytap=0  pg_kanto=0
+  pokewalker=(see code)  roamer_sprites=0
