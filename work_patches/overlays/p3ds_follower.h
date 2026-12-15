@@ -473,17 +473,17 @@ static void P3DS_TaskFieldFrame(FieldSystem *fieldSystem)
 /* SoulSilver 0120 roamer + Day-Care tracker, Platinum version (tracker=1): every 2 s in the field the roaming Pokemon (Mesprit,
    Cresselia, the legendary birds ...) with their level, HP and current place, and the Day-Care pair, egg chance and egg go to the
    platform (tracker.c; settings app page "Roamers & Day Care"). Read only. */
-char P3DS_TrkPlace[4][24];
+char P3DS_TrkPlace[6][24]; /* one per roamer slot (Platinum ROAMING_SLOT_MAX = 6; tracker.h P3DS_TRK_ROAMERS) */
 static void P3DS_TrkFieldFrame(FieldSystem *fieldSystem)
 {
     extern int P3DS_TrkOn(void);
     extern void P3DS_TrkPublish(const int *r, const int *d);
-    static unsigned t; static int lastMap[4] = { -1, -1, -1, -1 };
+    static unsigned t; static int lastMap[6] = { -1, -1, -1, -1, -1, -1 };
     if (!fieldSystem || !fieldSystem->saveData || FieldSystem_IsRunningTask(fieldSystem) || ++t % 120 || !P3DS_TrkOn()) return;
     SpecialEncounter *se = SaveData_GetSpecialEncounters(fieldSystem->saveData);
-    int r[4 * 6], d[7], k = 0;
+    int r[6 * 6], d[7], k = 0;
     memset(r, 0, sizeof r);
-    for (int i = 0; i < 6 && k < 4; i++) {
+    for (int i = 0; i < 6 && k < 6; i++) {
         if (!SpecialEncounter_IsRoamerActive(se, (u8)i)) continue;
         Roamer *m = SpecialEncounter_GetRoamer(se, (u8)i);
         const int map = (int)Roamer_GetData(m, ROAMER_DATA_MAP_ID);
@@ -750,6 +750,7 @@ static void P3DS_FollowerFrame(FieldSystem *fieldSystem)
     int hide = state != PLAYER_AVATAR_WALKING || FieldMap_InDistortionWorld(fieldSystem) == TRUE
         || MapObjMan_GetLocalMapObjByMovementType(fieldSystem->mapObjMan, MOVEMENT_TYPE_FOLLOW_PLAYER) != NULL
         || SystemFlag_CheckHasPartner(SaveData_GetVarsFlags(fieldSystem->saveData))
+        || SystemFlag_CheckSafariGameActive(SaveData_GetVarsFlags(fieldSystem->saveData)) /* 2026-12-15 sweep */
         || MapObject_IsHidden(pl);
     /* a map header change alone is not a warp (Route 212 north/south etc. are seamless); warps are caught by the
        tile jump / field task tests below */

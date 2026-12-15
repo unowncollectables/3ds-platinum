@@ -57,7 +57,7 @@
      Pokemon *newEncounter = Pokemon_New(HEAP_ID_FIELD2);
      Pokemon_Init(newEncounter);
      BOOL hasRandomGender = TRUE;
-@@ -1556,3 +1571,90 @@
+@@ -1556,3 +1571,93 @@
  
      encounterFieldParams->trainerID = TrainerInfo_ID(SaveData_GetTrainerInfo(fieldSystem->saveData));
  }
@@ -105,6 +105,9 @@
 +int P3DS_WildBattle(FieldSystem *fieldSystem, int species, int level)
 +{
 +    extern int P3DS_CheatNoEncCfg(void); if (P3DS_CheatNoEncCfg()) return 0;
++    /* 2026-12-15 sweep: never in the Great Marsh Safari Game (a plain wild battle there zeroed the Safari Balls and ended the game)
++       or with a partner (the game makes every wild battle a double with the partner) */
++    { VarsFlags *vf = SaveData_GetVarsFlags(fieldSystem->saveData); if (SystemFlag_CheckSafariGameActive(vf) || SystemFlag_CheckHasPartner(vf)) return 0; }
 +    Party *pt = SaveData_GetParty(fieldSystem->saveData); Pokemon *fm = Party_GetPokemonBySlotIndex(pt, 0);
 +    WildEncounters_FieldParams fp; EncounterSlot tb[MAX_GRASS_ENCOUNTERS];
 +    InitEncounterFieldParams(fieldSystem, fm, MapHeaderData_GetWildEncounters(fieldSystem), &fp);
@@ -113,7 +116,7 @@
 +    for (int i = 0; i < MAX_GRASS_ENCOUNTERS; i++) { tb[i].species = species; tb[i].maxLevel = tb[i].minLevel = level; }
 +    FieldBattleDTO *d = FieldBattleDTO_New(HEAP_ID_FIELD2, BATTLE_TYPE_WILD_MON); FieldBattleDTO_Init(d, fieldSystem);
 +    extern int P3DS_DexNavBattleMon(int, int); const int dex = P3DS_DexNavBattleMon(species, level); /* SoulSilver 0313 DexNav: the searched one */
-+    if (TryGenerateWildMon(fm, 0xff, &fp, tb, ENCOUNTER_TYPE_GRASS, 1, d)) { if (dex) P3DS_DexNavBoost(d); Encounter_NewVsWild(fieldSystem, d); return 1; }
++    if (TryGenerateWildMon(fm, 0xff, &fp, tb, ENCOUNTER_TYPE_GRASS, 1, d)) { if (dex) P3DS_DexNavBoost(d); RadarChain_Clear(fieldSystem->chain); /* like every non-radar wild battle */ Encounter_NewVsWild(fieldSystem, d); return 1; }
 +    FieldBattleDTO_Free(d); return 0;
 +}
 +/* SoulSilver 0301-0305 (wild_vis_alive) helpers: the lead's species (*level; 0 = no lead), water and tall grass tiles, and the

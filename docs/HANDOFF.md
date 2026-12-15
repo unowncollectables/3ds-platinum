@@ -1,3 +1,22 @@
+# 2026-12-15 — Whole-port bug sweep (branch claude/project-thread-2i58af, not built)
+
+- Place names were all "-": the Nov 24 sync swapped p3ds_areanames.h for SoulSilver's empty table; Platinum's 593-name table restored
+- celebrate.c used HGSS map ids; now Platinum ids from generated/map_headers.txt (Twinleaf home, Jubilife, Hearthome, Eterna Forest, Canalave, Route 209/Lost Tower, Snowpoint)
+- DexNav: a chain now belongs to one species (chainsp= in dexnav.txt); a new target starts at 0
+- Daily tasks: turning tasks back on no longer credits steps/catches made while off
+- Tracker: 6 roamer slots (Platinum has 6), compact rows when more than 3 roam
+- Battle damage hint: physical/special from the move's own class (Gen 4 split), not the type
+- Visible wilds: no plain wild battle during the Great Marsh Safari Game (it zeroed Safari Balls) or with a partner; spawns hidden in the Safari Game; a visible-wild battle clears the Poke Radar chain like any wild battle
+- Wireless: ignore a malformed welcome packet / out-of-range aid; clamp beacon game-info length
+- GPU/renderer pass: fps60_vram release shows a waiting real picture first (was a NULL-target crash path); quiesce to mode 0 also finishes a pending fps60 flip; GcMidReserve keeps an eye target already made (VRAM leak); compositor 3D quad capacity check; wide plan row index kept below 255 (byte); g3soft texture decode size check; save_export no longer stays 1 in config.txt; wide_fx strip swap only after the real wide_fx pass (edge fill showed stale strips); summary IV overlay counts down once per frame in 3D; nature index unsigned
+- Net/wireless/slot2 pass: GTS name lookup only takes a real DNS answer; an HTTP reply cut short (Content-Length) fails cleanly instead of passing half a body; the callback gets a copy of the body; the net log no longer syncs SD + sleeps 150 ms when logging is off; a wireless connect retry stops when a new command or quit arrives; GBA slot sector writes report a failed SD write instead of claiming success; a pak index past the list leaves the slot empty (was pak 1); game-text lock initialised statically (no lazy-init race)
+- Settings rows now show what the code does: wide_fill row ON (code default was already 1), audio_gain row 7 (code 7, row said 6), ach_toasts row ON (code default 1, as in SoulSilver); logring [CFG] NON-DEFAULT table aligned with the code defaults for 18 keys (log marks only)
+- README_settings.txt: appendix listing ~105 keys the code reads that were not described; CELEBRATIONS line updated for Platinum ids
+- Settings app trim (Nathan: the list is very long): "Pokemon menu X/Y" row removed (pm_shortcuts has no Platinum hook; P3DS_PmShortcutsCfg is never called); "Weather in strips" and "Audio stall fade" (both default ON for months) moved to the hidden DEBUG tab. Keys, defaults, mItems indices and kGenDef unchanged
+- For SoulSilver (checked against SS main 99f91b2, not changed there): the same code is in SS for gpuscale.c (fps60_vram release/quiesce flush), gpucomp.c (GcMidReserve leak, 3D quad check), widecomp.c (row byte limit), g3soft.cpp (texture size check), render3ds.cpp (save_export reset, wide_fx strips, IV overlay in 3D, nature index), wm_uds.c (welcome/aid check, beacon length), uds_ctru.c (connect abort), ss3ds_net.c (DNS reply, Content-Length, body copy, soctr SD sync), ss3ds_gametext.c (static lock), tasks.c (baseline on re-enable), ss3ds_dexnav.h (chain after a stop), ss3ds_catchui.h (move class; SS needs its own battle hook to pass it). Worth checking in SS: visible-wild battles in the Safari Zone. Platinum-only: area names, celebrate ids, 6 roamers, slot2 (SS slot2 is different code)
+- Run 190 log: RGBA8 scale-target FAILED x10 is the designed RGB565 fallback (VRAM ~3.2 MB free but fragmented), not a leak; g3-ready -> waitirq hitches are the 3D worker, not addressed
+- Reported, not changed: psp_ctru.c big lock TryLock test inverted (threading; needs hardware), sdl_ctru.c semaphore TryAcquire inverted (no callers in repo; pspoke may use it), logring flush race, config.txt rewrite not atomic, ~85 keys missing from README_settings.txt
+
 # Run 123 — SoulSilver Batch 3 + Gabe lower-menu API stubs
 
 - Ported ribbons/celebrate/achievements/tracker modules (paths -> platinum3ds); toggles default OFF

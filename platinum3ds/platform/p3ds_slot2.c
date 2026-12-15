@@ -74,13 +74,16 @@ static u8 sHeader[0xC0];
 static unsigned sWrites;
 
 /* only the changed bytes go to the work copy (a migrate writes ~28 sectors) */
-static void persistRange(u32 off, u32 size) {
-    if (!sPresent || !sWorkPath[0] || !size || off + size > FLASH_SIZE) return;
+/* 2026-12-15 sweep: returns 0 when the SD write failed, so the game sees a flash error instead of a migrate that only happened in RAM */
+static int persistRange(u32 off, u32 size) {
+    if (!sPresent || !sWorkPath[0] || !size || off + size > FLASH_SIZE) return 0;
     FILE *f = fopen(sWorkPath, "r+b");
-    if (!f) { PSPNativeMemLog("[SLOT2] work copy open FAILED %s", sWorkPath); return; }
-    if (fseek(f, (long)off, SEEK_SET) != 0 || fwrite(sFlash + off, 1, size, f) != size)
-        PSPNativeMemLog("[SLOT2] work copy write FAILED off=%05x size=%u", (unsigned)off, (unsigned)size);
-    fflush(f); fclose(f);
+    if (!f) { PSPNativeMemLog("[SLOT2] work copy open FAILED %s", sWorkPath); return 0; }
+    int ok = fseek(f, (long)off, SEEK_SET) == 0 && fwrite(sFlash + off, 1, size, f) == size;
+    if (fflush(f)) ok = 0;
+    if (fclose(f)) ok = 0;
+    if (!ok) PSPNativeMemLog("[SLOT2] work copy write FAILED off=%05x size=%u", (unsigned)off, (unsigned)size);
+    return ok;
 }
 static void eject(void) {
     if (sPresent && sWrites) PSPNativeMemLog("[SLOT2] eject: %u flash sector(s) were written to the work copy", sWrites);
@@ -150,7 +153,8 @@ static void ensureAttached(void) {
     if (d) { struct dirent *e; while ((e = readdir(d)) && n < SLOT2_MAX) if (e->d_name[0] != '.' && endsWith(e->d_name, ".gba") && strlen(e->d_name) < 90) snprintf(names[n++], 96, "%s", e->d_name); closedir(d); }
     if (!n) { PSPNativeMemLog("[SLOT2] slot is empty: no .gba in " SLOT2_DIR); return; }
     qsort(names, n, sizeof names[0], cmpName);
-    const int k = pakCfg() < n ? pakCfg() : 0;
+    if (pakCfg() >= n) { PSPNativeMemLog("[SLOT2] slot2_pak=%d but only %d pak(s) in the folder: slot left empty", pakCfg() + 1, n); return; } /* 2026-12-15 sweep: was pak #1 under the wrong number */
+    const int k = pakCfg();
     char rom[256], src[256], work[256], sav[96];
     snprintf(sav, sizeof sav, "%s", names[k]); memcpy(sav + strlen(sav) - 4, ".sav", 4);
     snprintf(rom, sizeof rom, SLOT2_DIR "/%s", names[k]); snprintf(src, sizeof src, SLOT2_DIR "/%s", sav); snprintf(work, sizeof work, SLOT2_WORK "/%s", sav);
@@ -203,7 +207,8 @@ static u32 writeSector(u16 sec, const u8 *src, u32 verify) {
     const u32 off = (u32)sec << FLASH_SHIFT;
     memcpy(sFlash + off, src, FLASH_SECTOR);
     if (verify && verify <= FLASH_SECTOR && memcmp(sFlash + off, src, verify)) return 0x8000;
-    persistRange(off, FLASH_SECTOR); sWrites++;
+    if (!persistRange(off, FLASH_SECTOR)) return 0x8000;
+    sWrites++;
     return 0;
 }
 u32 __wrap_CTRDG_WriteAndVerifyAgbFlash(u16 sec, u8 *src, u32 verify) { return writeSector(sec, src, verify); }
@@ -215,7 +220,7 @@ u16 __wrap_CTRDG_WriteAgbFlashSector(u16 sec, u8 *src) { return (u16)writeSector
 void __wrap_CTRDG_WriteAgbFlashSectorAsync(u16 sec, u8 *src, CTRDG_TASK_FUNC cb) { __wrap_CTRDG_WriteAndVerifyAgbFlashAsync(sec, src, FLASH_SECTOR, cb); }
 u16 __wrap_CTRDG_EraseAgbFlashSector(u16 sec) {
     if (!sPresent || sec >= FLASH_COUNT) return 0x8000;
-    const u32 off = (u32)sec << FLASH_SHIFT; memset(sFlash + off, 0xFF, FLASH_SECTOR); persistRange(off, FLASH_SECTOR); return 0;
+    const u32 off = (u32)sec << FLASH_SHIFT; memset(sFlash + off, 0xFF, FLASH_SECTOR); return persistRange(off, FLASH_SECTOR) ? 0 : 0x8000;
 }
 void __wrap_CTRDG_EraseAgbFlashSectorAsync(u16 sec, CTRDG_TASK_FUNC cb) {
     static CTRDGTaskInfo info; const u16 r = __wrap_CTRDG_EraseAgbFlashSector(sec);

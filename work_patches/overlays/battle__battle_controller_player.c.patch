@@ -1,6 +1,6 @@
 --- a/battle__battle_controller_player.c
 +++ b/battle__battle_controller_player.c
-@@ -284,6 +284,97 @@
+@@ -284,6 +284,101 @@
      BattleSystem_SetCommandSelectionFlags(battleSys, 0);
      BattleSystem_LoadFightOverlay(battleSys, TRUE);
  
@@ -82,12 +82,16 @@
 +            P3DS_DmgInfo[16] = de->status;
 +            P3DS_DmgInfo[17] = de->species;
 +            P3DS_DmgInfo[30] = de->maxHP;
++            int cls = 0x100; /* bit 8: the move classes below are valid */
 +            for (i = 0; i < 4; i++) {
 +                u16 dmv = dm->moves[i];
 +                P3DS_DmgInfo[18 + i] = dmv;
 +                P3DS_DmgInfo[22 + i] = dmv ? (int)MoveTable_LoadParam(dmv, MOVEATTRIBUTE_TYPE) : 255;
 +                P3DS_DmgInfo[26 + i] = dmv ? (int)MoveTable_LoadParam(dmv, MOVEATTRIBUTE_POWER) : 0;
++                /* Gen 4: each move has its own physical/special class (CLASS_PHYSICAL 0, CLASS_SPECIAL 1, CLASS_STATUS 2) */
++                cls |= (dmv ? ((int)MoveTable_LoadParam(dmv, MOVEATTRIBUTE_CLASS) & 3) : 2) << (2 * i);
 +            }
++            P3DS_DmgInfo[31] = cls;
 +            P3DS_DmgInfo[1] = P3DS_DmgInfo[1] + 1;
 +            P3DS_DmgInfo[0] = 1;
 +        } else {
@@ -98,7 +102,7 @@
      battleCtx->command = BATTLE_CONTROL_COMMAND_SELECTION_INPUT;
  }
  
-@@ -2286,6 +2377,7 @@
+@@ -2286,6 +2381,7 @@
      if (ATTACKER_TURN_FLAGS.ppDecremented == FALSE && ATTACKER_TURN_FLAGS.struggling == FALSE) {
          ATTACKER_TURN_FLAGS.ppDecremented = 1;
  
