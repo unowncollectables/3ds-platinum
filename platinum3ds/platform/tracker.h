@@ -10,7 +10,10 @@ typedef struct { int n, sp[2], compat, masuda, egg, toCheck; } P3DS_TrkDaycare; 
 extern volatile unsigned P3DS_TrkStepTick; /* Day-Care step counter changed (card text only) */
 extern volatile unsigned P3DS_TrkTick;  /* bumps whenever the published data changed (the bottom screen repaints) */
 extern volatile int P3DS_TrkReady;
-extern P3DS_TrkRoamer P3DS_TrkRoam[4];  /* 0 Raikou, 1 Entei, 2 Latias, 3 Latios (the game's roamer slots) */
+/* Platinum has 6 roamer slots (ROAMING_SLOT_MAX: Mesprit, Cresselia, unused Darkrai, Moltres, Zapdos, Articuno); the field
+   publisher packs the active ones in order. Was 4 (SoulSilver's Raikou/Entei/Latias/Latios) until 2026-12-15. */
+#define P3DS_TRK_ROAMERS 6
+extern P3DS_TrkRoamer P3DS_TrkRoam[P3DS_TRK_ROAMERS];
 extern P3DS_TrkDaycare P3DS_TrkDc;
 int P3DS_TrkOn(void);
 /* contest_helper=1 (Settings > Input "Contest helper", default ON when the key is absent; hook 0229): Bug-Catching Contest card on the Bottom menu panel while a contest runs.

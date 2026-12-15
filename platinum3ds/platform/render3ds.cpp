@@ -2040,7 +2040,7 @@ static void runOnlineSettings(const u32*top,int mode,bool gpu){
 
 /* SoulSilver 0120 tracker page (Platinum): the roaming Pokemon and the Day-Care, from the field publisher in p3ds_follower.h */
 #include "tracker.h"
-extern "C" char P3DS_TrkPlace[4][24];
+extern "C" char P3DS_TrkPlace[P3DS_TRK_ROAMERS][24];
 static void runTrackerPage(const u32*top,int mode,bool gpu){
  u32*bottom=(u32*)malloc(256*192*sizeof(u32));if(!bottom)return;
  P3DS_MenuOpen=1;P3DS_LowerMenuDraw=0;u32 held=hidKeysHeld();
@@ -2048,8 +2048,13 @@ static void runTrackerPage(const u32*top,int mode,bool gpu){
   suiBackground(bottom);gtxt(bottom,12,6,"Roamers & Day Care",kMsgFg,kMsgSh);char l[64];int y=28;
   if(!P3DS_TrkOn()){gtxt(bottom,12,44,"Turn on Tracker (BATTLE tab).",kMsgFg,kMsgSh);}
   else if(!P3DS_TrkReady){gtxt(bottom,12,44,"Walk around a little first.",kMsgFg,kMsgSh);}
-  else{int any=0;
-   for(int i=0;i<4;i++){const P3DS_TrkRoamer&rm=P3DS_TrkRoam[i];if(!rm.active)continue;any=1;
+  else{int any=0,na=0;for(int i=0;i<P3DS_TRK_ROAMERS;i++)if(P3DS_TrkRoam[i].active)na++;
+   /* 2026-12-15: Platinum can have 5 roamers at once (Mesprit, Cresselia, three birds); with more than 3 each gets one short
+      row so the Day-Care panel stays on the 192-line screen */
+   if(na>3)for(int i=0;i<P3DS_TRK_ROAMERS;i++){const P3DS_TrkRoamer&rm=P3DS_TrkRoam[i];if(!rm.active)continue;any=1;
+    suiPanel(bottom,4,y,252,y+18,kSuiCell,kSuiCellLo,kSuiEdge,false);
+    snprintf(l,sizeof l,"%s Lv.%d  %s",rm.species>0&&rm.species<494?kP3dsSpec[rm.species]:"?",rm.level,P3DS_TrkPlace[i][0]?P3DS_TrkPlace[i]:"?");suiDrawS(bottom,10,y+2,l,kSuiName,kSuiNameSh);y+=20;}
+   else for(int i=0;i<P3DS_TRK_ROAMERS;i++){const P3DS_TrkRoamer&rm=P3DS_TrkRoam[i];if(!rm.active)continue;any=1;
     suiPanel(bottom,4,y,252,y+30,kSuiCell,kSuiCellLo,kSuiEdge,false);
     snprintf(l,sizeof l,"%s  Lv.%d  HP %d",rm.species>0&&rm.species<494?kP3dsSpec[rm.species]:"?",rm.level,rm.hp);gtxt(bottom,10,y+1,l,kSuiName,kSuiNameSh);
     suiDrawS(bottom,10,y+17,P3DS_TrkPlace[i][0]?P3DS_TrkPlace[i]:"somewhere in Sinnoh",kSuiVal,kSuiValSh);y+=33;}

@@ -5,14 +5,15 @@
  *
  * Birthdays (list in the player's own sdmc:/3ds/platinum3ds/config.txt only; never in the repo, docs or code):
  *     birthdays=10-27,03-14,07-02        MM-DD (or MM/DD), up to 32 entries
- *   Always the shiny-style star sparkle, always in the same place: Sprout Tower (violet city, all 3 floors), with New Bark
- *   Town as the fallback place. A birthday beats any holiday that day. The dates are never written to log.txt (count only).
+ *   Always the shiny-style star sparkle, always in the same place: Twinleaf Town and the player's house (1F, 2F).
+ *   A birthday beats any holiday that day. The dates are never written to log.txt (count only).
  * Holidays (public dates, in code), place per holiday:
- *   Jan 1 fireworks, Goldenrod City   Feb 14 pink hearts, Cherrygrove City   Mar 17 green sparkle rain, Ilex Forest
- *   Jul 1 red and white sparkles, Olivine City   Oct 31 purple wisps, Lavender Town   Dec 25 snowflakes, Mahogany Town
+ *   Jan 1 fireworks, Jubilife City   Feb 14 pink hearts, Hearthome City and Amity Square   Mar 17 green sparkle rain, Eterna Forest
+ *   Jul 1 red and white sparkles, Canalave City   Oct 31 purple wisps, Route 209 and the Lost Tower   Dec 25 snowflakes, Snowpoint City
  *   (Easter / Thanksgiving: not included; the dates move.)
  * Test without waiting for the date: config.txt celeb_test=N forces effect N (1 birthday, 2 fireworks, 3 hearts, 4 green
- * rain, 5 red/white, 6 wisps, 7 snow) on every map in the overworld. Log: [CELEB]. Map ids = pokeheartgold maps.h. */
+ * rain, 5 red/white, 6 wisps, 7 snow) on every map in the overworld. Log: [CELEB]. Map ids = pokeplatinum generated/map_headers.txt (line number - 1); until
+ * 2026-12-15 they were SoulSilver's ids, which in Platinum are gates, gym rooms and shops (Halloween never fired). */
 #include <stdio.h>
 #include <string.h>
 #include <math.h>
@@ -62,11 +63,14 @@ static int effectNow(int *placeOnly) {
   if (md == cachedDay && map == cachedMap) return cached;
   cachedDay = md; cachedMap = map; int e = E_NONE;
   for (int i = 0; i < bdayN; i++) if (bdayMD[i] == md) { e = E_BDAY; break; }
-  if (e == E_BDAY) { if (!(map == 110 || map == 155 || map == 156 || map == 60)) e = E_NONE; } /* Sprout Tower 1F-3F, fallback New Bark Town */
+  if (e == E_BDAY) { if (!(map == 411 || map == 414 || map == 415)) e = E_NONE; } /* Twinleaf Town, player house 1F/2F */
   else switch (md) { /* birthday on this date -> handled above (personal beats generic) */
-    case 101: if (map == 76) e = E_FIREWORKS; break;  case 214: if (map == 67) e = E_HEARTS; break;
-    case 317: if (map == 117) e = E_GREEN; break;     case 701: if (map == 77) e = E_CANADA; break;
-    case 1031: if (map == 53) e = E_WISPS; break;     case 1225: if (map == 87) e = E_SNOW; break; }
+    case 101: if (map == 3) e = E_FIREWORKS; break;                 /* Jubilife City */
+    case 214: if (map == 86 || map == 253) e = E_HEARTS; break;     /* Hearthome City, Amity Square */
+    case 317: if (map == 203) e = E_GREEN; break;                   /* Eterna Forest */
+    case 701: if (map == 33) e = E_CANADA; break;                   /* Canalave City */
+    case 1031: if (map >= 356 && map <= 361) e = E_WISPS; break;    /* Route 209, Lost Tower 1F-5F */
+    case 1225: if (map == 165) e = E_SNOW; break; }                 /* Snowpoint City */
   *placeOnly = 0; cached = e;
   if (e != lastLogged) { lastLogged = e; if (e != E_NONE) { PSPNativeMemLog("[CELEB] effect '%s' active (map %d)", kEffName[e], map); if (achFor(e) >= 0) P3DS_AchUnlock(achFor(e)); } }
   return e; }
