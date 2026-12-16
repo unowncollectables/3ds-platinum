@@ -26,12 +26,13 @@
  }
  
  /* uordblks is the honest "bytes currently handed out by malloc": it covers the
-@@ -138,6 +123,8 @@
+@@ -138,6 +123,9 @@
          snprintf(tag, sizeof(tag), "enter app@%p", tmpl);
      }
      PSPNativeMemReport(tag);
 +    { extern volatile unsigned P3DS_SceneGen; P3DS_SceneGen++; } /* run 47 bottom_refresh */
 +    { extern int P3DS_InField; P3DS_InField = name && !strcmp(name, "gFieldMapTemplate"); } /* run 43 wideview: strips only in the overworld */
++    { extern void P3DS_AppStarted(const void *); P3DS_AppStarted(tmpl); } /* 2026-12-16: names the naming screen for sharp game text (p3ds_ssglue.c) */
  
      /* The one screen that kills real hardware. Every naming context in the
       * game - player, rival, nickname, PC box, Pal Pad, group - reaches it

@@ -709,8 +709,9 @@ static u32 heapGuard(u32 h, const char *k, u32 n, void *ra) {
     return h; }
 void *__wrap_Heap_Alloc(u32 h, u32 n) { h = heapGuard(h, "Heap_Alloc", n, __builtin_return_address(0)); void *p = __real_Heap_Alloc(h, n); hwChk("alloc", p, h, n, __builtin_return_address(0)); return p; }
 void *__wrap_Heap_AllocAtEnd(u32 h, u32 n) { h = heapGuard(h, "Heap_AllocAtEnd", n, __builtin_return_address(0)); void *p = __real_Heap_AllocAtEnd(h, n); hwChk("allocEnd", p, h, n, __builtin_return_address(0)); return p; }
-void __wrap_Heap_Free(void *p) { hwChk("free", p, 0, 0, __builtin_return_address(0)); __real_Heap_Free(p); }
-void __wrap_Heap_FreeExplicit(u32 h, void *p) { hwChk("freeX", p, h, 0, __builtin_return_address(0)); __real_Heap_FreeExplicit(h, p); }
+extern void P3DS_AppFreed(const void *); /* p3ds_ssglue.c: clears the naming screen name when its manager is freed */
+void __wrap_Heap_Free(void *p) { hwChk("free", p, 0, 0, __builtin_return_address(0)); P3DS_AppFreed(p); __real_Heap_Free(p); }
+void __wrap_Heap_FreeExplicit(u32 h, void *p) { hwChk("freeX", p, h, 0, __builtin_return_address(0)); P3DS_AppFreed(p); __real_Heap_FreeExplicit(h, p); }
 void __wrap_VramTransfer_Process(void) { __real_VramTransfer_Process(); vtProc++; if (vtPer > vtMaxPer) vtMaxPer = vtPer; vtPer = 0; vtLog(); }
 extern void __real_NNS_G3dTexLoad(void *t, int e);
 void __wrap_NNS_G3dTexLoad(void *t, int e) { static unsigned n; if ((n++ & 255) == 0) PSPNativeMemLog("[TEX] G3dTexLoad #%u tex=%p from %p", n, t, __builtin_return_address(0)); CRUMB("g3d-texload"); __real_NNS_G3dTexLoad(t, e); }

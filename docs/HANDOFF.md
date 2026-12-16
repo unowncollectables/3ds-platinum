@@ -1,3 +1,24 @@
+# 2026-12-16 — Naming keyboard: letters drawn off their keys (branch claude/project-thread-mvhyv0, not built)
+
+- Report (Discord tester, player name entry): letters hard to read; picking "e" entered "d" ("Blue" became "Blud")
+- Cause: sharp game text (sharp_game_text, ON on Platinum since 9bec60a via kCfgDefaults) draws each keyboard row as one run at the font's 1:1 spacing, so on the 320 px bottom screen a row is narrower than its keys and each letter right of "c" sits over the key to its left. SoulSilver fixed this on Nov 20 (91130b6: letters placed key by key while the screen is "naming"), and that code came over in the Platinum sync, but Platinum never set the screen name (p3ds_ssglue.c P3DS_WideScreenName stayed NULL), so the fix was never active here
+- Fix: memprobe's ApplicationManager_New hook (work_patches/native/native-audio-app_memprobe.c.patch, one line) calls P3DS_AppStarted(tmpl); p3ds_ssglue.c sets P3DS_WideScreenName to "naming" for gNamingScreenAppTemplate and "" for any other app; main3ds.c Heap_Free / Heap_FreeExplicit wraps call P3DS_AppFreed, which clears it when the naming screen's manager (template copy first, pokeplatinum overlay_manager.h) is freed, so the intro's player/rival naming does not leave it set. Only "naming" or "" is ever set: render3ds.cpp wideFill log and psp_ctru.c "starter" see no other change
+- Patch checked: applies cleanly to pspoke 7477648 memprobe.c after pspoke-patches (patch and git apply). Host test tools/naming_glue_test.c (all pass; prints old vs fixed letter positions: old "e" lands on the "d" key)
+- With bottom_1x ON (bottom at 1:1) letters were already on their keys; with sharp_game_text OFF the DS picture is used and was never affected
+- Log lines to look for: `[GTEXT] screen: naming (letters placed key by key)`, `[GTEXT] naming screen: letters placed one by one`, then `[GTEXT] screen: naming closed`
+- SoulSilver: no change needed. SS names the screen from its own OverlayManager_Run wrap (ss3ds_widescreens.c "naming"), and its ss3ds_gametext.c has the same letter-by-letter code (checked SS main 6685bc7)
+
+Test steps (name entry; back up platinum.sav first):
+1. New game (or a nickname / box name): open the name entry with default settings (sharp game text ON, bottom size FULL)
+2. Touch: tap every letter of each keyboard row (upper case page, lower case page, symbols page): the letter entered is the one under the stylus, and the letters are readable
+3. Buttons: move with the D-pad to each letter of each row and press A: the letter entered is the one the cursor box shows
+4. Name the player "Blue": the name field shows "Blue", not "Blud"; erase with B and type it again
+5. Finish the name; Rowan's next lines and the rival naming look normal (letters not spread out); log shows `naming closed`
+6. Repeat 2-4 with L+R+Y > LOOK > Bottom size 1X (bottom_1x=1)
+7. Repeat 2-4 with Native wide ON (native_wide=1 or 2, wideview=1)
+8. Repeat 2-4 with Sharp game text OFF (letters are the DS pixels; should already be right)
+9. Nickname a caught Pokemon after a battle: steps 2-3 once, then the field returns normally
+
 # 2026-12-15 — Whole-port bug sweep (branch claude/project-thread-2i58af, not built)
 
 - Place names were all "-": the Nov 24 sync swapped p3ds_areanames.h for SoulSilver's empty table; Platinum's 593-name table restored

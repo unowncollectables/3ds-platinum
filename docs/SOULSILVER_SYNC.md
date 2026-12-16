@@ -32,6 +32,7 @@ Platinum gameplay (cheats, visible wilds, shiny odds, HM-free, ...) keeps Platin
 ### Adapted, not copied
 
 * `p3ds_ssglue.c`: Platinum's answers to the hooks the shared layer expects (title/Pokewalker/intro state, list cursor, field weather ...). Zero means "that SoulSilver-only screen never happens here".
+  `P3DS_WideScreenName` is set to "naming" while the naming screen runs (2026-12-16, memprobe ApplicationManager_New hook + Heap_Free clear), so sharp game text places keyboard letters key by key as in SoulSilver; Platinum names no other screen.
 * `gpucomp.c`: SoulSilver's compositor. Platinum's `wide_gpu` (GPU wide battle layout), `frame_pacing`, `gpu_mbright`, `gpu_blend_3d`, `gc_atlas16` are not on it. `frame_pacing` is replaced by the overlap path, `gpu_mbright`/`gpu_blend_3d` by fps_tweaks 3/4. `wide_gpu` fell back to the CPU wide layout after phase 1; phase 2 puts it back on this compositor (see below).
 * `widecomp.c` is Platinum's (wide layouts, dirty lines, split). Added from SoulSilver: `WC_StripHash`, `WC_MapColumn` (sharp game text). `WC_ComposeObjStrips` (wide HP boxes) is a stub: Platinum has its own wide battle layout.
 * `render3ds.cpp`: SoulSilver's frame pipeline (H-blank lines, 60 fps in-between present, sharp text, overlay timing, `[PERF4]`) with Platinum's settings app, wide layout engine, lower menu, bottom strip and follower overlays kept.
