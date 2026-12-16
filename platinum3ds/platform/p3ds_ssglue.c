@@ -39,5 +39,26 @@ void P3DS_RomCallerInfo(char *b, int n) { if (b && n > 0) b[0] = 0; }
    writes through on every save transaction (run 44 save notify); nothing is pending here. */
 int PSPNative_SyncBackupIdle(const char *why) { (void)why; return 0; }
 
-/* ss3ds_widescreens.c names the HGSS screen that has a wide layout (sharp game text asks for "naming"); Platinum has none */
-const char *P3DS_WideScreenName;
+/* ss3ds_widescreens.c names the HGSS screen that has a wide layout. Platinum has no per-screen wide layouts, but sharp game text
+   (ss3ds_gametext.c) asks for "naming": there the keyboard keys and name-field cells are placed letter by letter so each letter
+   sits on the key the game takes the tap for (SoulSilver 91130b6, 2026-11-20, "tapping M enters L").
+   2026-12-16 (tester: naming the player "Blue" gave "Blud", letters hard to read): Platinum never set this name, so that fix was
+   never active here and, with sharp_game_text ON since 9bec60a, every keyboard row was drawn narrower than its keys (a letter
+   one key to the right of where it was drawn got entered). The memprobe ApplicationManager_New hook (work_patches/native,
+   P3DS_AppStarted) now names the naming screen; it is cleared when the next application starts or when the naming screen's
+   manager is freed (main3ds.c Heap_Free wrap -> P3DS_AppFreed), so it never outlives the screen. Only "naming" or "" is ever set:
+   the other readers (render3ds.cpp wideFill log, psp_ctru.c "starter") see no other change. */
+const char *P3DS_WideScreenName = "";
+extern const char gNamingScreenAppTemplate[];
+void P3DS_AppStarted(const void *tmpl) {
+    const char *nm = tmpl && (const char *)tmpl == gNamingScreenAppTemplate ? "naming" : "";
+    if (nm[0] || P3DS_WideScreenName[0]) PSPNativeMemLog("[GTEXT] screen: %s", nm[0] ? "naming (letters placed key by key)" : "naming closed (next app)");
+    P3DS_WideScreenName = nm;
+}
+/* ApplicationManager starts with a copy of its template (init, main, exit, overlay); the naming screen's manager is the block whose
+   first two words are the naming template's init and main. Read only while the naming screen is named, before the block is freed. */
+void P3DS_AppFreed(const void *p) {
+    if (!p || !P3DS_WideScreenName[0]) return;
+    const void *const *m = (const void *const *)p, *const *t = (const void *const *)(const void *)gNamingScreenAppTemplate;
+    if (m[0] == t[0] && m[1] == t[1]) { P3DS_WideScreenName = ""; PSPNativeMemLog("[GTEXT] screen: naming closed"); }
+}

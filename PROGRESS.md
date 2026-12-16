@@ -1531,3 +1531,11 @@ MAP -> Bag on Key Items; wide_dirty mismatch localised (battler sprite pixel, li
 - Fixed: logring cfgTab lists fps60_battle, town_life, dexnav, daily_tasks (they showed as UNLISTED); DexNav and task use counters;
   tasks.c routes 216-217 need 6 badges; unused hash() removed; README / comments gave wild_vis_alive, wild_vis_cries and type_hint
   as default 0 though psp_ctru.c kCfgDefaults makes them 1.
+
+## Naming keyboard fix (2026-12-16)
+- Tester: name entry letters hard to read, "Blue" entered as "Blud". Sharp game text drew each keyboard row at the font's 1:1
+  spacing on the 320 px bottom screen (row narrower than its keys); SoulSilver's Nov 20 per-key placement (gametext "naming")
+  never ran on Platinum because P3DS_WideScreenName was never set. Now set from memprobe's ApplicationManager_New hook
+  (P3DS_AppStarted) and cleared by the next app or the naming manager's Heap_Free (P3DS_AppFreed). Host test
+  tools/naming_glue_test.c: old placement puts "d".."j" one to three keys left; fixed placement puts every letter on its key.
+  Not built (no devkitARM). Test steps in docs/HANDOFF.md.
