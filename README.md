@@ -38,8 +38,9 @@
 > **Not everything on main has been played on a 3DS.** The November 2026 SoulSilver sync has had hardware runs from
 > testers, and their reports became fixes (settings app, game font, Black 2 sprites). The **December 2026 work has not**:
 > the second sync (native wide, bottom size, 60 fps battles, town life, DexNav, daily tasks, the doubles type hint), the
-> whole-port bug sweep, and the naming keyboard fix were checked with syntax checks, patch checks, and host tests, but
-> not built into a `.3dsx` or played. Keep a copy of your save off the SD card before trying a build from current main.
+> whole-port bug sweep, and the naming keyboard fix were checked with syntax checks, patch checks, and host tests. As of
+> 21 December 2026, main (`9cbdf4a`) also builds to a `.3dsx` and boots and plays in the Azahar emulator, but it has not
+> been run on real hardware. Keep a copy of your save off the SD card before trying a build from current main.
 
 ## Contents
 
@@ -124,59 +125,24 @@ for ROMs or builds.
 
 ## See it in play
 
-### A new view of Sinnoh
+### The in-game Settings app
 
-Sinnoh in Wide View across the full 400-pixel top screen, with your partner walking behind you and quick shortcuts along the bottom of the Pokétch.
-
-<table>
-  <tr>
-    <td align="center" width="50%" valign="top">
-      <img src="assets/screens/sunyshore-wide.png" alt="Sunyshore City in Wide View, with Tropius following and the Pokétch touch strip below" width="320"><br>
-      <sub>Sunyshore City: Wide View, Tropius following, and the Pokétch quick strip below.</sub>
-    </td>
-    <td align="center" width="50%" valign="top">
-      <img src="assets/screens/battle-wide.png" alt="Sunset wild battle in Wide View above the touch-screen battle command menu" width="320"><br>
-      <sub>Wild battle in Wide View, with the full touch-screen command menu below.</sub>
-    </td>
-  </tr>
-</table>
-
-### In-game settings and Pokédex
-
-Configure video, 3D depth, and gameplay toggles without leaving the game, and browse the Sinnoh Pokédex in Wide View.
+Press **L + R + Y** to open the settings app on the touch screen. It has six tabs (**Look / Battle / Play / Pals / System / Debug**), a help line for every row, and everything saves to `config.txt`. The hidden Debug tab appears when you press SELECT inside the app.
 
 <table>
   <tr>
     <td align="center" width="50%" valign="top">
-      <img src="assets/screens/settings.png" alt="The in-game Settings app showing Video toggles on the touch screen and help text above" width="320"><br>
-      <sub>Press L + R + Y for the in-game Settings app, with help text for every row.</sub>
+      <img src="assets/screens/settings.png" alt="The in-game Settings app on the Battle tab, showing the six tabs Look, Battle, Play, Pals, System and Debug" width="320"><br>
+      <sub>Battle tab: faster battles, the battle Y screen, damage check, move type hint and 60 fps battles. All six tabs sit along the top.</sub>
     </td>
     <td align="center" width="50%" valign="top">
-      <img src="assets/screens/pokedex-wide.png" alt="The Sinnoh Pokédex in Wide View with touch-screen controls below" width="320"><br>
-      <sub>Sinnoh Pokédex in Wide View with native-size touch controls.</sub>
+      <img src="assets/screens/settings-debug.png" alt="The in-game Settings app on the Debug tab, showing fast upload, GPU compose and wide view effect rows" width="320"><br>
+      <sub>Debug tab (hidden until you press SELECT): GPU and wide-view tuning rows, 40 settings in all.</sub>
     </td>
   </tr>
 </table>
 
-<details>
-<summary><strong>Take the scenic route · more from Sinnoh</strong></summary>
-
-<table>
-  <tr>
-    <td align="center" width="50%" valign="top">
-      <img src="assets/screens/spear-pillar.png" alt="Spear Pillar atop Mt. Coronet in Wide View with Girafarig following" width="320"><br>
-      <sub>Spear Pillar atop Mt. Coronet in Wide View with your partner.</sub>
-    </td>
-    <td align="center" width="50%" valign="top">
-      <img src="assets/screens/route210-rain.png" alt="Route 210 in Wide View in the rain with Girafarig following and the Pokétch Berry Map below" width="320"><br>
-      <sub>Route 210 in the rain, with Girafarig following and the Pokétch Berry Map below.</sub>
-    </td>
-  </tr>
-</table>
-
-</details>
-
-<sub>Captured 21 December 2026 in standard Azahar 2127.1.1 from the 2 November 2026 build using disposable test-save copies with the FPS counter off. Images show mono output; stereoscopic depth and hardware frame rate cannot be shown in static screenshots. Later November/December SoulSilver-sync additions (the six-tab settings layout, battle Y overlay, seasons/weather, DexNav, town life, and daily tasks) are not yet in these pictures. <a href="assets/screens/README.md">Capture notes</a>.</sub>
+<sub>Captured 21 December 2026 in standard Azahar 2127.1.1 from a build of `main` at commit 9cbdf4a, using disposable test-save copies with the FPS counter off. These are the touch screen only, at native 320x240. <a href="assets/screens/README.md">Capture notes</a>.</sub>
 
 ## New from SoulSilver
 
