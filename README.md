@@ -15,7 +15,7 @@
   &nbsp;
   <a href="#status"><img alt="Status: in active development" src="https://img.shields.io/badge/status%3A_in_active_development-8a6232?style=flat-square"></a>
   &nbsp;
-  <a href="#new-from-soulsilver"><img alt="SoulSilver sync: not yet on hardware" src="https://img.shields.io/badge/SoulSilver_sync-not_yet_on_hardware-8a6232?style=flat-square"></a>
+  <a href="#status"><img alt="December 2026 work: not yet on hardware" src="https://img.shields.io/badge/December_2026_work-not_yet_on_hardware-8a6232?style=flat-square"></a>
   &nbsp;
   <a href="#settings"><img alt="Wide View + stereo 3D" src="https://img.shields.io/badge/Wide_View_%2B_stereo_3D-3d5a80?style=flat-square"></a>
   &nbsp;
@@ -35,11 +35,11 @@
 </p>
 
 > [!IMPORTANT]
-> **The SoulSilver sync has not been run on a 3DS yet.** Main now carries SoulSilver's platform layer and eight
-> game-feature ports (battle Y screen, hunt stats, sharp text, Mobile PC, Black 2 sprites, wide GPU, GBA slot, livelier
-> visible wilds, renderer speed-ups). They compile and link into `platinum3ds_full.elf`, and that is all that has been
-> checked: none of it has been played on hardware or in an emulator. Keep a copy of your save off the SD card before
-> trying a build from current main.
+> **Not everything on main has been played on a 3DS.** The November 2026 SoulSilver sync has had hardware runs from
+> testers, and their reports became fixes (settings app, game font, Black 2 sprites). The **December 2026 work has not**:
+> the second sync (native wide, bottom size, 60 fps battles, town life, DexNav, daily tasks, the doubles type hint), the
+> whole-port bug sweep, and the naming keyboard fix were checked with syntax checks, patch checks, and host tests, but
+> not built into a `.3dsx` or played. Keep a copy of your save off the SD card before trying a build from current main.
 
 ## Contents
 
@@ -72,29 +72,33 @@ world and most of the 2D picture, so there is room for widescreen, stereo depth,
 
 | | |
 | --- | --- |
-| **Wide View** | More of the overworld at the sides, plus wide battle and menu layouts across the full 400-pixel top screen. With the 3D slider up, the wide battle and menu layouts are drawn on the GPU for both eyes. |
+| **Wide View** | More of the overworld at the sides, plus wide battle and menu layouts across the full 400-pixel top screen. With the 3D slider up, the wide battle and menu layouts are drawn on the GPU for both eyes. An experimental **Native wide** mode (off by default) shows the overworld at 400×240 at 1:1. |
 | **Stereoscopic 3D** | Depth from the 3D slider in the field and in battles, with adjustable strength and a choice of battle depth styles (Gentle, Strong, Foe Deeper). |
 | **GPU picture** | The GPU draws the 3D layer and composes both screens. SoulSilver's tuned speed setup (3D worker thread, in-between overworld frames, GPU fades) is the default. |
 | **Following Pokémon** | Your lead (or any party slot) walks behind you, HGSS style, and can talk, cry, find items, and pop out of its ball. Needs a `followers.bin` made from your own SoulSilver dump. |
-| **Settings app** | <kbd>L</kbd> + <kbd>R</kbd> + <kbd>Y</kbd> opens a touch settings app with help text for every row. Everything is saved to `config.txt`, never to the save. |
-| **Hunting tools** | Encounter counter, shiny hunt suite, shiny odds, visible shiny sparkle, "Wild Pokémon here" for the current map, and a battle Y screen with catch odds. |
+| **Settings app** | <kbd>L</kbd> + <kbd>R</kbd> + <kbd>Y</kbd> opens a touch settings app with help text for every row, in SoulSilver's design. Everything is saved to `config.txt`, never to the save. |
+| **Hunting tools** | Encounter counter, shiny hunt suite, shiny odds, visible shiny sparkle, "Wild Pokémon here" for the current map, a battle Y screen with catch odds, and an optional DexNav search with a chain. |
+| **Seasons and weather** | Showers and winter snow in clear towns and routes, and tree leaves that follow the season. Only the picture changes; battles and scripts see the game's own weather. |
 | **Quality of life** | Fast and auto-advance text, Repel prompt, IV/EV view on the summary, reusable TMs, HMs without learning, whole-party Exp. Share, auto-run, swap a catch into the party, touch quick menu and bottom icon menu. |
+| **Daily life** | Optional town life (Poké Marts close at night, festivals, a partner with moods) and daily and weekly tasks that pay items into your bag. |
 | **Distortion World** | Optional depth, drifting debris, camera roll, and an uneasy partner on the way to Giratina. |
 | **Saves** | Your save stays a normal 512 KiB Platinum save. The port keeps a validated chain of up to eight backups and can export a checked copy from Settings. |
 | **Wireless** | Union Room and Pokémon Center trades between two consoles running the port, over 3DS local wireless. Online GTS is in progress. |
 | **HOME Menu** | An optional `.cia` with an animated 3D banner, alongside the Homebrew Launcher `.3dsx`. |
 
-New in the SoulSilver sync, all **off** by default and all still untested on hardware:
+Brought over from the SoulSilver port in November and December 2026. Rows marked *on* start on, as in SoulSilver; the
+rest start **off**. Details and the switch for each are under [New from SoulSilver](#new-from-soulsilver).
 
-- **A battle companion.** Press <kbd>Y</kbd> in battle for an overlay with wild info and catch odds, or the trainer's team, moves, PP, ability, and item. An optional page adds a rough damage and speed check. The battle keeps running.
-- **Hunt stats on ZR.** <kbd>ZR</kbd> in the field opens the hunt stats as an overlay.
-- **Sharp game text.** Every game text window, on both screens, drawn at the 3DS's own resolution instead of the stretched DS picture.
-- **Mobile PC.** After the Hall of Fame, a **Boxes** tile in the Quick menu opens the PC boxes from the field.
-- **Animated Black 2 sprites.** The Black 2 / White 2 sprites in battle and in every other Pokémon picture, from a pack made out of your own Black 2 dump.
-- **A virtual GBA slot.** Migrate from a GBA game and Pal Park, read from your own GBA dump and a copy of its save.
-- **Livelier visible wild Pokémon.** They pace, look around, come over to you, step aside for NPCs, and call out.
-
-Details and the switch for each are under [New from SoulSilver](#new-from-soulsilver).
+- **A battle companion** *(on)*. Press <kbd>Y</kbd> in battle for an overlay with wild info and catch odds, or the trainer's team, moves, PP, ability, and item, plus a rough damage and speed check. In doubles, the target buttons show how effective your move is. The battle keeps running.
+- **Hunt stats on ZR** *(on)*. <kbd>ZR</kbd> in the field opens the hunt stats as an overlay.
+- **Sharp game text** *(on)*. Every game text window, on both screens, drawn at the 3DS's own resolution instead of the stretched DS picture.
+- **Livelier visible wild Pokémon** *(on)*. They pace, look around, come over to you, step aside for NPCs, and call out. More behaviours came in December: some charge or back off, parents return for young ones, Abra teleports, ghosts drift by.
+- **Seasons, weather, and event Pokémon without the event** *(on)*.
+- **Mobile PC**. After the Hall of Fame, a **Boxes** tile in the Quick menu opens the PC boxes from the field.
+- **Animated Black 2 sprites**. The Black 2 / White 2 sprites in battle and in every other Pokémon picture, from a pack made out of your own Black 2 dump.
+- **A virtual GBA slot**. Migrate from a GBA game and Pal Park, read from your own GBA dump and a copy of its save.
+- **Native wide, Bottom size, and 60 fps battles** *(December)*.
+- **Town life, DexNav, and Daily tasks** *(December)*.
 
 ## About
 
@@ -105,9 +109,9 @@ DS emulator and not a ROM hack: the game is compiled for the 3DS and launched fr
 a `.cia` on the HOME Menu, on a New 3DS, New 3DS XL, or New 2DS XL with custom firmware (Luma3DS). It needs the New 3DS's
 extra memory and CPU cores.
 
-It is the sister of the [HeartGold &amp; SoulSilver New 3DS port](https://github.com/unowncollectables/Pokemon-Soulsilver-New3ds).
-The two share one platform layer: it started here, SoulSilver forked it in October 2026, and the November 2026 sync
-brought SoulSilver's version back (see [For developers](#for-developers)).
+It is the sister of the [HeartGold &amp; SoulSilver New 3DS port](https://github.com/unowncollectables/Pokemon-HeartGold-SoulSilver-New3ds).
+The two share one platform layer: it started here, SoulSilver forked it in October 2026, and syncs in November and
+December 2026 brought SoulSilver's version back (see [For developers](#for-developers)).
 
 > [!NOTE]
 > **Independent project.** This port was made separately from, and independently of,
@@ -120,49 +124,55 @@ for ROMs or builds.
 
 ## New from SoulSilver
 
-Each feature below is a game-side port of a SoulSilver hook onto Platinum's own code. Every one has a settings row that
-starts **OFF**, none of them writes to the save, and none has been run on a 3DS or an emulator yet: each was checked by
-compiling the patched code and linking the game. The full mapping, hook by hook, is in
+Each feature below is a port of a SoulSilver feature onto Platinum's own code, with a settings row to switch it. Rows
+that start **on** follow SoulSilver's defaults; the rest start **off**. None of them writes to the save except through
+the game's own calls (daily task rewards go into the bag, and DexNav's boosted wild Pokémon are made by the game's own
+code). The November features were compiled and linked, then reached testers, who sent back fixes. The December features
+(native wide, bottom size, 60 fps battles, town life, DexNav, daily tasks, the doubles hint) were checked with syntax
+checks, patch checks, and host tests only and have **not been built or played**. The full mapping, hook by hook, is in
 [`docs/SOULSILVER_SYNC.md`](docs/SOULSILVER_SYNC.md).
 
 ### Battle Y screen and damage check
 
 | Settings row | Key | Tab |
 | --- | --- | --- |
-| Catch info (Y) | `catch_overlay` | Hunt |
-| Damage check (Y) | `dmg_check` | Hunt |
+| Battle Y screen | `catch_overlay` | Battle |
+| Damage check | `dmg_check` | Battle |
+| Move type hint | `type_hint` | Battle |
 
-With **Catch info (Y)** on, <kbd>Y</kbd> in battle opens SoulSilver's battle screen as an overlay while the battle keeps
-running. In a wild battle it shows the Pokémon's info, catch odds, and a hunt page; in a trainer battle it shows the
-foe's moves, PP, ability, and item, and its team's HP. **Damage check (Y)** adds a rough damage and speed page (singles
-only). The lower menu and bottom strip hide while the overlay is up, and <kbd>Y</kbd> in battle no longer opens the
+With **Battle Y screen** on (the default), <kbd>Y</kbd> in battle opens SoulSilver's battle screen as an overlay while the
+battle keeps running. In a wild battle it shows the Pokémon's info, catch odds, and a hunt page; in a trainer battle it shows the
+foe's moves, PP, ability, and item, and its team's HP. **Damage check** adds a rough damage and speed page (singles
+only). **Move type hint** shows SUPER and RESIST on the move buttons, and, since December, on the target buttons in
+doubles. The lower menu and bottom strip hide while the overlay is up, and <kbd>Y</kbd> in battle no longer opens the
 settings app.
 
 ### Hunt stats on ZR
 
 | Settings row | Key | Tab |
 | --- | --- | --- |
-| Hunt stats on ZR | `hunt_stats` | Hunt |
+| Hunt stats (ZR) | `hunt_stats` | Battle |
 
-<kbd>ZR</kbd> in the field opens the hunt stats overlay. It needs **Encounter counter** (`hunt_counter`) on, and because
-<kbd>ZR</kbd> is the item button by default, also turn off **ZR = item (Y)** on the Keys tab. The numbers live in
+<kbd>ZR</kbd> in the field opens the hunt stats overlay. It needs **Encounter counter** (`hunt_counter`) on, which is the
+default. If you turned on **ZR = item (Y)** on the System tab, turn it off, because it takes the <kbd>ZR</kbd> button. The numbers live in
 `hunt.txt`, next to `config.txt`, never in the save.
 
 ### Sharp game text
 
 | Settings row | Key | Tab |
 | --- | --- | --- |
-| Sharp game text | `sharp_game_text` | Video |
+| Sharp game text | `sharp_game_text` | Look |
 
 Every game text window on both screens is drawn at the 3DS's resolution. It needs a scale mode (**1.25X** or **FILL**)
-and applies to text already on screen when you toggle it. SoulSilver ships this on; Platinum starts it **OFF** until it
-has been seen on hardware. If text goes missing or looks doubled, turn it off.
+and applies to text already on screen when you toggle it. It starts **on**, as in SoulSilver. Since December, the naming
+screen's keyboard letters are placed key by key, so each letter sits on its own key. If text goes missing or looks
+doubled, turn it off.
 
 ### Mobile PC
 
 | Settings row | Key | Tab |
 | --- | --- | --- |
-| Mobile PC (Boxes) | `mobile_pc` | Game |
+| Mobile PC | `mobile_pc` | Play |
 | Mobile PC before League | `mobile_pc_dev` | Debug (testing only) |
 
 Once you are in the Hall of Fame, the Quick menu gets a **Boxes** tile. It fades out, opens the game's own PC box app
@@ -174,7 +184,7 @@ chip, so the Quick menu tile replaces it, and SoulSilver's one-time unlock fanfa
 
 | Settings row | Key | Tab |
 | --- | --- | --- |
-| Black 2 sprites | `b2_sprites` | Video |
+| Black 2 sprites | `b2_sprites` | Look |
 
 See [Black 2 battle sprites](#black-2-battle-sprites-optional) below.
 
@@ -188,15 +198,14 @@ Platinum's own GPU wide layout for battles and menus was dropped in the first ha
 SoulSilver's compositor. With the 3D slider up, wide battle and menu frames are drawn on the GPU for both eyes. Wide
 frames always wait for their own draw (no in-between frame or overlap), rotated or scaled sprites send the frame to the
 CPU wide path, and Foe Deeper's per-row shift is not applied on wide frames. **ALWAYS** also uses it with the slider
-down; **OFF** uses the CPU wide path. This is the one new row that starts on, because it restores Platinum's behaviour
-from before the sync.
+down; **OFF** uses the CPU wide path. It starts on because it restores Platinum's behaviour from before the sync.
 
 ### GBA slot and Pal Park
 
 | Settings row | Key | Tab |
 | --- | --- | --- |
-| GBA slot | `slot2` | Game |
-| GBA pak | `slot2_pak` | Game |
+| GBA slot | `slot2` | Play |
+| GBA pak | `slot2_pak` | Play |
 
 See [GBA slot and Pal Park](#gba-slot-and-pal-park-optional) below.
 
@@ -204,8 +213,9 @@ See [GBA slot and Pal Park](#gba-slot-and-pal-park-optional) below.
 
 | Settings row | Key | Tab |
 | --- | --- | --- |
-| Wild Pokémon behave | `wild_vis_alive` | Hunt |
-| Wild Pokémon call | `wild_vis_cries` | Hunt |
+| Visible wild Pokémon | `wild_vis` | Battle |
+| Wild Pokémon behave | `wild_vis_alive` | Battle |
+| Wild Pokémon call | `wild_vis_cries` | Battle |
 
 Platinum keeps its own visible wild Pokémon (`wild_vis`, grass only, drawn by the port) and gains the parts of
 SoulSilver's that fit it. Whenever **Visible wild Pokémon** is on, they no longer walk onto people or each other, step
@@ -214,8 +224,67 @@ Pokémon behave**, each one gets a pace (calm, lazy, or lively), looks around, c
 when you stand still, lively ones step away as you approach, and they go home when the time of day changes. With **Wild
 Pokémon call**, those within seven tiles call now and then, panned and quieter with distance.
 
+The December sync added more to **Wild Pokémon behave**: some charge a weaker lead and back off from a stronger one, one
+of a kind you have with you tags along, parents come back for young ones, Abra teleports, Ditto drops its disguise,
+Hoothoot hoots on the hour, ghosts drift by at night, swarm species parade, and there are shooting stars and rainbows.
+These change pictures and sounds only; the battle is the one the game would give for that species. There are no visible
+wilds during the Great Marsh Safari Game or with a partner.
+
 Not ported: herds and families, alarm calls, rain species and splashes, chases, cave fly-bys, surf and shore wilds, the
 Safari Zone, and scattering after a battle (Platinum's visible wilds all leave when a battle starts).
+
+### Seasons, weather, and event Pokémon
+
+| Settings row | Key | Tab | Starts as |
+| --- | --- | --- | --- |
+| Ambient weather | `ambient_weather` | Look | ON |
+| Seasonal trees | `seasonal_trees` | Look | ON |
+| Event Pokémon w/o event | `event_any_mon` | Play | ON |
+
+**Ambient weather** gives outdoor towns and routes that have clear weather showers (snow in winter, more often on Route
+210 north, Route 211 east, and Celestic Town), rolled once per area and three-hour window. **Seasonal trees** tints the
+leaves of the game's trees by the weekly season when an area loads. Only the picture changes: the saved weather is never
+written, so battles and scripts see the game's own weather. **Event Pokémon w/o event** counts the Member Card, Oak's
+Letter, Azure Flute, and Secret Key as in the bag, and the Darkrai, Shaymin, Arceus, and Rotom distributions as
+received, so those scenes can play without the event. Nothing is added to your bag.
+
+### Native wide, bottom size, and 60 fps battles
+
+| Settings row | Key | Tab | Starts as |
+| --- | --- | --- | --- |
+| Native wide | `native_wide` | Look | OFF |
+| Bottom size | `bottom_1x` | Look | FULL |
+| 60 fps battles | `fps60_battle` | Battle | OFF |
+
+*New in December 2026, not yet built or played.* **Native wide** (experimental, needs Wide view on) shows the 400×240
+overworld at 1:1 (**FIELD**), or also battles, menus, and movies at 1:1 with edge colours filling the sides (**ALL**).
+Some effects stop at the DS edges. **Bottom size** can centre the DS touch screen at its own 256×192 pixels (**1:1**)
+instead of filling the 320×240 screen; taps in the margins are ignored. **60 fps battles** uses the same in-between 3D
+pictures as the 60 fps overworld while a battle runs. The 3D slider also has a small dead zone now, so it stays flat at
+its lowest notch.
+
+### Town life, DexNav, and Daily tasks
+
+| Settings row | Key | Tab | Starts as |
+| --- | --- | --- | --- |
+| Town life | `town_life` | Pals | OFF |
+| DexNav search | `dexnav` | Battle | OFF |
+| Daily tasks | `daily_tasks` | Play | OFF |
+
+*New in December 2026, not yet built or played.* **Town life** can close Poké Mart doors from 10 PM to 4 AM (you just
+don't walk in), give the following Pokémon moods by weather, season, and place, and add holiday festivals with
+confetti or fireworks. **DexNav search** (needs **Visible wild Pokémon**) lets you tap a Pokémon on the "Wild Pokémon
+here" page to search for it: the next visible wild that steps out is that species, and winning or catching it raises a
+chain with extra shiny rolls, perfect IVs, egg moves, and held items. Run or cycle up to it and it flees. **Daily
+tasks** give three goals a day and two a week that follow your badges (walk, battle, catch, fish, plant berries, hatch
+eggs), shown on a Task list page, and pay an item into the bag. Chains and tasks are kept in `dexnav.txt` and
+`tasks.txt`, never in the save.
+
+### Also from SoulSilver
+
+Move type hint, GTS server picker, achievement toasts, the ribbon checklist, celebrations, and the roamer and Day-Care
+tracker are fed from Platinum's own game data and start on, as in SoulSilver. The tracker is on the **Battle** tab as
+**Tracker** (with a "Roamers & Day Care" page); the GTS picker is on the **System** tab.
 
 ### Renderer speed-ups
 
@@ -315,12 +384,13 @@ The port can swap the Pokémon sprites for the animated ones from Black 2 / Whit
    `tools/b2sprites/build_pack.sh`). This repository contains none of Black 2's art.
 2. Put the pack at `sdmc:/3ds/platinum3ds/b2sprites.bin`. If that folder has none, the game uses
    `sdmc:/3ds/soulsilver3ds/b2sprites.bin`, so one pack can serve both ports.
-3. In the game, open Settings (<kbd>L</kbd> + <kbd>R</kbd> + <kbd>Y</kbd>) → Video → **Black 2 sprites**.
+3. In the game, open Settings (<kbd>L</kbd> + <kbd>R</kbd> + <kbd>Y</kbd>) → Look → **Black 2 sprites**.
 
 In battle the sprites are full size, move more slowly at yellow or red HP, and hold still while asleep or frozen. Every
 other Pokémon picture uses them too, fitted into the game's 80×80 box. The pack is read once per battle; without it, the
-game's own sprites are used. The DP-style pictures that a few screens ask for keep the game's art. Not yet seen on
-Platinum in an emulator or on hardware.
+game's own sprites are used. The DP-style pictures that a few screens ask for keep the game's art. Testers have run
+it on hardware, and their reports led to fixes in November and December 2026 (back sprite size, flicker, stat-boost
+effects).
 
 ## GBA slot and Pal Park (optional)
 
@@ -328,7 +398,7 @@ A virtual GBA game pak in the DS's GBA slot, as on a DS Lite, so the game's own 
 off by default.
 
 1. Put your own GBA ROM dump and its save in `sdmc:/3ds/platinum3ds/slot2/` as `<name>.gba` and `<name>.sav`.
-2. In Settings → Game, turn on **GBA slot**. **GBA pak** picks which `.gba` is in the slot (1 = first by name).
+2. In Settings → Play, turn on **GBA slot**. **GBA pak** picks which `.gba` is in the slot (1 = first by name).
 3. Restart or soft reset: the main menu checks the slot at start.
 
 The first time, the save is copied to `slot2-work/<name>.sav`, and the game only ever reads and writes that copy. Your
@@ -356,20 +426,21 @@ the folder, and relaunch. This resets settings only; leave your `.sav` in place.
 <details>
 <summary><strong>Tabs and rows</strong></summary>
 
-Rows marked **new** came with the SoulSilver sync.
+Six tabs, in SoulSilver's layout. **Debug** is hidden until you press <kbd>SELECT</kbd> in the app.
 
 | Tab | Rows |
 | --- | --- |
-| Video | FPS counter, Wide view, Wide menu layouts, Scale, **Sharp game text** (new), **Black 2 sprites** (new), 3D strength, Battle 3D depth, Camera zoom, Time-of-day tint, Weather in strips, Distortion 3D depth, Distortion debris, Distortion camera roll, Uneasy Pokémon, Distant cry |
-| Game | Fast text, Hold B: fast text, Auto-advance text, Battle anim speed, Repel prompt, IV/EV on summary, Reusable TMs, HMs without learning, Hidden item ping, Save backups, Menu music, Local wireless (test), Exp. Share: whole party, Auto-run, Swap catch into party, **Mobile PC (Boxes)** (new), **GBA slot** (new), **GBA pak** (new) |
-| Keys | C-stick, ZL run toggle, ZR = item (Y), Circle pad D-pad, Touch quick menu, Bottom button strip, Bottom icon menu, Quick menu |
-| Pal | Following Pokémon, Follower slot, Follower talk, Follower cry, Finds items, Emote bubbles, Ball pop-out, Area talk, Friendship talk, Idle look-around, Follower gap, Behind player |
-| Hunt | Hunt stats (page), Wild Pokémon here (page), Shiny hunt suite, Skip intro on reset, Hold SELECT = reset (battle), Encounter counter, Catch info (Y), **Damage check (Y)** (new), **Hunt stats on ZR** (new), Visible wild Pokémon, Visible wild max, Only visible battle, **Wild Pokémon behave** (new), **Wild Pokémon call** (new), Shiny odds, Visible shiny sparkle, Low battery warning |
-| Cheats | No wild encounters, Infinite money, Always catch, Shiny wild, Fast eggs, EXP boost, Rare Candy 99, Infinite PP, Fast running (B), Walls: hold R, Time of day |
-| Debug | Speed, compose and logging switches, including **Wide on GPU** (back on the new compositor) and **Mobile PC before League** (new) |
+| Look | Camera zoom, Ambient weather, Seasonal trees, 3D strength, Battle 3D depth, Sharp game text, Black 2 sprites, Scale, Wide view, **Native wide**, **Bottom size**, Wide menu layouts, Time-of-day tint, Distortion 3D depth, Distortion debris, Distortion camera roll, Uneasy Pokémon, Distant cry, FPS counter |
+| Battle | Faster battles, Battle Y screen, Damage check, Move type hint, **60 fps battles**, SELECT = reset, Skip intro on reset, Shiny hunt suite, Shiny odds, Encounter counter, Hunt stats (ZR), Visible wild Pokémon, Visible at once, Wild Pokémon behave, Wild Pokémon call, **DexNav search**, Visible shiny sparkle, Only visible battle, Swap catch into party, Exp. Share: party, Low battery warning, Tracker |
+| Play | Reusable TMs, Event Pokémon w/o event, **Daily tasks**, Field moves w/o HM, Repel prompt, IV/EV on summary, Ribbon checklist (X), Celebrations, Achievement toasts, Fast text, Hold B skips text, Auto-advance text, Hidden item ping, Auto run, Mobile PC, GBA slot, GBA pak, and the cheats (No wild battles, Infinite money, Always catch, Shiny wild, Fast eggs, EXP boost, Rare Candy 99, Infinite PP, Fast running (B), Walls: hold R, Time of day) |
+| Pals | Following Pokémon, Follower slot, Follower talk, Follower cry, Finds items, Emote bubbles, Ball pop-out, Area talk, Friendship talk, Idle look-around, Follower gap, Behind player, **Town life** |
+| System | C-stick, ZL run toggle, ZR = item (Y), Circle pad D-pad, Touch quick menu, Bottom button strip, Bottom icon menu, GTS server picker, Save backups, Export save, Menu music, Audio style, Audio gain, Log detail, Log size limit |
+| Debug | Speed, compose, and logging switches, including Wide on GPU and Mobile PC before League |
 
-Wireless is now automatic (see [Wireless &amp; online](#wireless--online)); the **Local wireless (test)** row is left
-over from before the sync and no longer changes anything.
+Rows in **bold** came in the December 2026 sync. "Weather in strips" and "Audio stall fade" moved to Debug in December, and
+the "Pokémon menu X/Y" row was removed because Platinum has no hook for it. Their keys and defaults did not change.
+
+Wireless is automatic (see [Wireless &amp; online](#wireless--online)), so the old **Local wireless (test)** row is gone.
 
 </details>
 
@@ -381,28 +452,28 @@ otherwise the settings app's own default. A line already in the file always wins
 [settings reference](platinum3ds/full/README_settings.txt) lists every key; where it and the code disagree, the code is
 what the game reads.
 
-The sync brought over only SoulSilver's platform, speed, and display defaults. Anything that changes Platinum's gameplay
-keeps Platinum's own default, so an existing `config.txt` plays as before.
+Where a setting is shared with SoulSilver, Platinum uses SoulSilver's default. Heavier or experimental features start
+off.
 
 | If this line is missing | It starts as |
 | --- | --- |
-| Sharp game text (`sharp_game_text`) | OFF |
-| Black 2 sprites (`b2_sprites`) | OFF |
-| Mobile PC (`mobile_pc`, `mobile_pc_dev`) | OFF |
-| GBA slot (`slot2`), GBA pak (`slot2_pak`) | OFF, pak 1 |
-| Catch info (Y), Damage check (Y), Hunt stats on ZR | OFF |
-| Wild Pokémon behave, Wild Pokémon call | OFF |
+| Black 2 sprites (`b2_sprites`), Mobile PC (`mobile_pc`, `mobile_pc_dev`), GBA slot (`slot2`, pak 1) | OFF |
+| Native wide (`native_wide`), 60 fps battles (`fps60_battle`), Bottom size (`bottom_1x`) | OFF, OFF, FULL |
+| Town life (`town_life`), DexNav search (`dexnav`), Daily tasks (`daily_tasks`) | OFF |
+| Sharp game text (`sharp_game_text`), Sharp panel text (`sharp_text`), Wide menu layouts (`wide_layouts`) | ON |
+| Battle Y screen, Damage check, Move type hint, Hunt stats (ZR), Encounter counter, Shiny hunt suite | ON |
+| Visible wild Pokémon (up to 4 at once), Wild Pokémon behave, Wild Pokémon call, Visible shiny sparkle | ON |
+| Ambient weather, Seasonal trees, Event Pokémon w/o event, GTS server picker | ON |
+| Reusable TMs, Field moves w/o HM, Repel prompt, IV/EV on summary, SELECT = reset, Skip intro on reset, Fast text 2X, ZL run toggle, Low battery warning, Tracker, Ribbon checklist, Celebrations | ON |
 | Wide on GPU (`wide_gpu`) | SLIDER UP (on with the 3D slider up) |
-| Sharp panel text (`sharp_text`) | ON |
-| Wide menu layouts (`wide_layouts`) | ON |
 | 60 fps field (`fps60` and its parts) | ON, with SoulSilver's tuned speed setup (3D worker thread, packets, transform cache, stereo right eye on the GPU) |
 | Second screen GPU (`gpu_compose_b`), GPU sprite rotation (`gpu_obj_affine`), GPU fades (`gpu_b_fades`) | ON |
 | Speed tweaks (`fps_tweaks`) | L7 |
 | Sharp 3D (`g3_sharp`) | FAST AUTO |
-| FPS counter | OFF |
+| FPS counter | ON |
 | Save backups | ON (eight-deep validated chain) |
 | Audio style | DS RAW |
-| Cheats, visible wild Pokémon, following Pokémon | OFF |
+| ZR = item (Y), Cheats, Following Pokémon | OFF |
 
 </details>
 
@@ -419,11 +490,13 @@ Test wireless with copies of your save on both consoles: a trade writes the save
 
 ## Status
 
-**In active development.** Before the sync, the port was played on a New 3DS: the core game, wide view, stereo 3D, and
-the GPU compositor have run on hardware across many test runs, logged in
-[`PROGRESS.md`](PROGRESS.md). On 25 November 2026, SoulSilver's platform layer and eight game-feature ports were merged
-into main. That merge has been compiled and linked only. **None of it has been run on a 3DS or in an emulator yet**, so
-treat current main as untested.
+**In active development.** Before the SoulSilver syncs, the port was played on a New 3DS: the core game, wide view, stereo
+3D, and the GPU compositor have run on hardware across many test runs, logged in [`PROGRESS.md`](PROGRESS.md). SoulSilver's
+platform layer and eight game-feature ports were merged on 25 November 2026, and testers have since run that build on
+hardware. Their reports (on Discord) led to fixes to the settings app, the game font, and Black 2 sprites. **The December
+2026 work has not been built or played**: the second sync (13 to 14 December), the bug sweep (15 December), and the naming
+keyboard fix (16 December) were checked with syntax checks, patch checks, and host tests. Treat current main as untested,
+and keep a copy of your save.
 
 When [reporting an issue](https://github.com/unowncollectables/3ds-platinum/issues), include your console model and
 `log.txt` or `log_crash.txt` from `sdmc:/3ds/platinum3ds/`. Never attach ROMs or saves.
@@ -432,15 +505,46 @@ When [reporting an issue](https://github.com/unowncollectables/3ds-platinum/issu
 ROMs, dumps, BIOS files, keys, or saves.
 
 <details>
+<summary><strong>Recent changes · December 2026</strong></summary>
+
+None of this has been built or played yet.
+
+- **Second SoulSilver sync (13 to 14 December):** [Native wide, bottom size, and 60 fps battles](#native-wide-bottom-size-and-60-fps-battles),
+  a small 3D slider dead zone, `[HITCH]` log lines for slow frames, and the battle Y screen only while a battle is live.
+- **Game features:** [livelier visible wilds](#livelier-visible-wild-pokémon) with more behaviours, a type hint on doubles
+  targets, and [Town life, DexNav, and Daily tasks](#town-life-dexnav-and-daily-tasks).
+- **SoulSilver follow-ups (14 December):** weather sprites no longer park in the native wide border, and long notices wrap
+  instead of cutting off.
+- **Bug sweep (15 December):** Platinum's own place names are back (they had all shown as "-"), celebrations use Platinum's
+  maps, a DexNav chain belongs to one species, turning daily tasks back on no longer credits steps made while they were
+  off, the tracker has six roamer slots, the damage hint uses each move's own physical or special class, and there are no
+  plain wild battles during the Great Marsh Safari Game. Also fixed: a wireless packet check, GPU and renderer leaks, and
+  GTS name lookups and half-received replies. A failed GBA slot SD write is now reported instead of claimed as done.
+  Settings rows now show what the code does, and about 105 keys are documented in the
+  [settings reference](platinum3ds/full/README_settings.txt).
+- **Settings app trimmed (15 December):** the "Pokémon menu X/Y" row is gone, and "Weather in strips" and "Audio stall
+  fade" moved to the hidden Debug tab.
+- **Naming keyboard (16 December):** with sharp game text on, a tester found that picking "e" entered "d". The naming screen
+  now places each letter on its own key.
+
+</details>
+
+<details>
 <summary><strong>Recent changes · November 2026</strong></summary>
 
 - **SoulSilver platform layer:** the overworld 60 fps path, the 3D worker thread, GPU compose for the second screen,
   exact fades, sharp panel text, H-blank line scrolls (the water battle intro no longer crashes), the DS-exact audio
   mixer timing and DSP watchdog, a safer soft-reset order, a crash screen, and automatic wireless. Platinum keeps its own
   save backup chain, wide layouts, settings app, lower menu, and follower overlays.
+- **SoulSilver-style settings app**, with its defaults (25 November), then fixes after the first hardware run: a crash
+  opening the System tab, the game's own font and message box, and corner touches that the sync had dropped.
 - **Battle Y screen and damage check**, **hunt stats on ZR**, **sharp game text**, **Mobile PC**, **Black 2 sprites**,
   **GBA slot / Pal Park**, **livelier visible wilds**, and **renderer speed-ups**, as described under
   [New from SoulSilver](#new-from-soulsilver).
+- **Seasons and weather**, **event Pokémon without the event**, and the type hint, achievements, tracker, ribbons, and GTS
+  picker fed from Platinum's own game data.
+- **Black 2 sprites** (1 to 2 December, after tester reports): back sprites at Black 2's size, no flicker, stat-boost
+  effects, and a back sprite size row.
 - **Wide on GPU** restored on SoulSilver's compositor.
 - `P3DS_InBattle` is now set from the first frame of every battle, not only once a wild battle's command menu opens.
 
@@ -449,12 +553,15 @@ ROMs, dumps, BIOS files, keys, or saves.
 <details>
 <summary><strong>Experimental features and known issues</strong></summary>
 
-- **Everything from the SoulSilver sync.** Compiled and linked only. Each feature has its own switch and starts OFF
-  (except Wide on GPU, which restores the old behaviour). If something breaks, turn that row off or delete its line from
-  `config.txt`.
+- **The December 2026 work.** Not built or played yet: native wide, bottom size, 60 fps battles, town life, DexNav, daily
+  tasks, the doubles type hint, the bug sweep, and the naming keyboard fix. Each new feature has its own switch and starts
+  OFF. If something breaks, turn that row off or delete its line from `config.txt`.
+- **The November sync.** Hardware runs by testers found and fixed several problems, but not every feature has been
+  confirmed on a console. Mobile PC, the GBA slot, and Online GTS are the least tested.
 - **60 fps and speed defaults.** These are SoulSilver's tuned values. Their frame rates were measured on SoulSilver
   hardware, not on Platinum.
-- **Sharp game text.** Off until it has been seen on hardware. Needs 1.25X or FILL scale.
+- **Sharp game text.** On by default. Needs 1.25X or FILL scale. If text goes missing or looks doubled, turn it off.
+- **Native wide.** Experimental. Some effects stop at the DS edges, and ALL mode shows some screens with black borders.
 - **Wide on GPU.** Rotated or scaled sprites fall back to the CPU wide path; Foe Deeper's per-row depth is not applied on
   wide frames.
 - **GBA slot.** The pak is picked in Settings and only read at start or after a soft reset.
@@ -471,8 +578,8 @@ See [`docs/HANDOFF.md`](docs/HANDOFF.md) and [`PROGRESS.md`](PROGRESS.md) for te
 - Black screen at start: check that `platinum.nds` is in `sdmc:/3ds/platinum3ds/` and that you are on a *New* 3DS or
   New 2DS XL.
 - Something looks or sounds wrong after a settings change: delete that line from `config.txt`, or the whole file.
-- A new SoulSilver feature misbehaves: turn its row off (see [New from SoulSilver](#new-from-soulsilver)) and send the
-  log.
+- A feature from the SoulSilver syncs misbehaves: turn its row off (see [New from SoulSilver](#new-from-soulsilver)) and
+  send the log.
 
 ## For developers
 
@@ -513,6 +620,10 @@ was kept where it still applied. A few files were adapted rather than copied:
   bottom strip, and follower overlays.
 - Save backups stay Platinum's: SoulSilver's chain validates HGSS save footers, so it is not used.
 
+**Second sync (December 2026)** ported SoulSilver's later platform work (native wide, bottom size, 60 fps battles) by hand
+into Platinum's renderer, plus the game-side features that came after phase 2, and was reviewed against SoulSilver's main
+on 14 December.
+
 **Phase 2** ported the game features. SoulSilver's game hooks are Python scripts that edit pokeheartgold sources;
 Platinum has no hook runner, so each one became a unified diff of the matching generated pokeplatinum source under
 `work_patches/overlays/`. Each feature was its own stacked branch and is listed hook by hook in
@@ -527,8 +638,8 @@ Platinum has no hook runner, so each one became a unified diff of the matching g
 - [IbrahimIrfan/pspoke](https://github.com/IbrahimIrfan/pspoke) is the base this port is built on.
 - [pret/pokeplatinum](https://github.com/pret/pokeplatinum) is the Platinum decompilation.
 - [melonDS](https://github.com/melonDS-emu/melonDS) provides the 2D renderer, used through pspoke.
-- The sister [HeartGold &amp; SoulSilver New 3DS port](https://github.com/unowncollectables/Pokemon-Soulsilver-New3ds)
-  is where the shared platform layer grew up and where every feature in the November 2026 sync came from.
+- The sister [HeartGold &amp; SoulSilver New 3DS port](https://github.com/unowncollectables/Pokemon-HeartGold-SoulSilver-New3ds)
+  is where the shared platform layer grew up and where every feature in the November and December 2026 syncs came from.
 - [GabeSud0/pokeplatinum-3ds](https://github.com/GabeSud0/pokeplatinum-3ds) inspired some lower-menu and menu layout
   ideas, borrowed later; this port was developed independently.
 - [devkitPro](https://devkitpro.org/), libctru, citro3d, and [Azahar](https://azahar-emu.org/) provide tooling for
