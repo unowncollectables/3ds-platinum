@@ -46,7 +46,7 @@
 <table>
   <tr>
     <td width="33%"><a href="#features">Features</a></td>
-    <td width="33%"><a href="#about">About</a></td>
+    <td width="33%"><a href="#about">About</a> · <a href="#see-it-in-play">See it in play</a></td>
     <td width="33%"><a href="#new-from-soulsilver">New from SoulSilver</a></td>
   </tr>
   <tr>
@@ -121,6 +121,62 @@ December 2026 brought SoulSilver's version back (see [For developers](#for-devel
 This repository holds source code, patches, tooling, and documentation. It contains no ROMs, keys, extracted game data,
 saves, or prebuilt builds. You build your own copy from a legally dumped Platinum cartridge you own. Please do not ask
 for ROMs or builds.
+
+## See it in play
+
+### A new view of Sinnoh
+
+Sinnoh in Wide View across the full 400-pixel top screen, with your partner walking behind you and quick shortcuts along the bottom of the Pokétch.
+
+<table>
+  <tr>
+    <td align="center" width="50%" valign="top">
+      <img src="assets/screens/sunyshore-wide.png" alt="Sunyshore City in Wide View, with Tropius following and the Pokétch touch strip below" width="320"><br>
+      <sub>Sunyshore City: Wide View, Tropius following, and the Pokétch quick strip below.</sub>
+    </td>
+    <td align="center" width="50%" valign="top">
+      <img src="assets/screens/battle-wide.png" alt="Sunset wild battle in Wide View above the touch-screen battle command menu" width="320"><br>
+      <sub>Wild battle in Wide View, with the full touch-screen command menu below.</sub>
+    </td>
+  </tr>
+</table>
+
+### In-game settings and Pokédex
+
+Configure video, 3D depth, and gameplay toggles without leaving the game, and browse the Sinnoh Pokédex in Wide View.
+
+<table>
+  <tr>
+    <td align="center" width="50%" valign="top">
+      <img src="assets/screens/settings.png" alt="The in-game Settings app showing Video toggles on the touch screen and help text above" width="320"><br>
+      <sub>Press L + R + Y for the in-game Settings app, with help text for every row.</sub>
+    </td>
+    <td align="center" width="50%" valign="top">
+      <img src="assets/screens/pokedex-wide.png" alt="The Sinnoh Pokédex in Wide View with touch-screen controls below" width="320"><br>
+      <sub>Sinnoh Pokédex in Wide View with native-size touch controls.</sub>
+    </td>
+  </tr>
+</table>
+
+<details>
+<summary><strong>Take the scenic route · more from Sinnoh</strong></summary>
+
+<table>
+  <tr>
+    <td align="center" width="50%" valign="top">
+      <img src="assets/screens/spear-pillar.png" alt="Spear Pillar atop Mt. Coronet in Wide View with Girafarig following" width="320"><br>
+      <sub>Spear Pillar atop Mt. Coronet in Wide View with your partner.</sub>
+    </td>
+    <td align="center" width="50%" valign="top">
+      <img src="assets/screens/route210-rain.png" alt="Route 210 in Wide View in the rain with Girafarig following and the Pokétch Berry Map below" width="320"><br>
+      <sub>Route 210 in the rain, with Girafarig following and the Pokétch Berry Map below.</sub>
+    </td>
+  </tr>
+</table>
+
+</details>
+
+<sub>Captured 21 December 2026 in standard Azahar 2127.1.1 from the 2 November 2026 build using disposable test-save copies with the FPS counter off. Images show mono output; stereoscopic depth and hardware frame rate cannot be shown in static screenshots. Later November/December SoulSilver-sync additions (the six-tab settings layout, battle Y overlay, seasons/weather, DexNav, town life, and daily tasks) are not yet in these pictures. <a href="assets/screens/README.md">Capture notes</a>.</sub>
 
 ## New from SoulSilver
 
