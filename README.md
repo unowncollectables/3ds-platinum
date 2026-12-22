@@ -125,24 +125,50 @@ for ROMs or builds.
 
 ## See it in play
 
-### The in-game Settings app
-
-Press **L + R + Y** to open the settings app on the touch screen. It has six tabs (**Look / Battle / Play / Pals / System / Debug**), a help line for every row, and everything saves to `config.txt`. The hidden Debug tab appears when you press SELECT inside the app.
+### Wide View, following Pokémon, and the Settings app
 
 <table>
   <tr>
     <td align="center" width="50%" valign="top">
-      <img src="assets/screens/settings.png" alt="The in-game Settings app on the Battle tab, showing the six tabs Look, Battle, Play, Pals, System and Debug" width="320"><br>
-      <sub>Battle tab: faster battles, the battle Y screen, damage check, move type hint and 60 fps battles. All six tabs sit along the top.</sub>
+      <img src="assets/screens/sunyshore-wide.png" alt="Sunyshore City in Wide View with Tropius following, ambient rain, and the Pokétch quick-menu strip below" width="400"><br>
+      <sub>Sunyshore City in Wide View with Tropius following, ambient rain, and the Pokétch plus quick-menu strip below.</sub>
     </td>
     <td align="center" width="50%" valign="top">
-      <img src="assets/screens/settings-debug.png" alt="The in-game Settings app on the Debug tab, showing fast upload, GPU compose and wide view effect rows" width="320"><br>
-      <sub>Debug tab (hidden until you press SELECT): GPU and wide-view tuning rows, 40 settings in all.</sub>
+      <img src="assets/screens/battle-wide.png" alt="Sunset wild battle in Wide View with sharp game text and the touch-screen command menu below" width="400"><br>
+      <sub>Sunset wild battle in Wide View with sharp game text and the full touch-screen command menu below.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%" valign="top">
+      <img src="assets/screens/settings.png" alt="The in-game Settings app on the Battle tab with all six tabs and top-screen help box" width="400"><br>
+      <sub>In-game Settings app (<strong>L + R + Y</strong>) on the Battle tab, with all six tabs (Look, Battle, Play, Pals, System, Debug) and the top-screen help box.</sub>
+    </td>
+    <td align="center" width="50%" valign="top">
+      <img src="assets/screens/bag-wide.png" alt="Bag screen Items pocket in Wide View with sharp game text and touch-screen pocket wheel below" width="400"><br>
+      <sub>Bag screen (Items pocket) in Wide View with sharp game text and the touch-screen pocket wheel below.</sub>
     </td>
   </tr>
 </table>
 
-<sub>Captured 21 December 2026 in standard Azahar 2127.1.1 from a build of `main` at commit 9cbdf4a, using disposable test-save copies with the FPS counter off. These are the touch screen only, at native 320x240. <a href="assets/screens/README.md">Capture notes</a>.</sub>
+<details>
+<summary><strong>More scenic shots</strong> — Spear Pillar &amp; Route 210 in the rain</summary>
+
+<table>
+  <tr>
+    <td align="center" width="50%" valign="top">
+      <img src="assets/screens/spear-pillar.png" alt="Spear Pillar atop Mt. Coronet with Girafarig following and the Pokétch quick-menu strip below" width="400"><br>
+      <sub>Spear Pillar atop Mt. Coronet with Girafarig following and the Pokétch quick-menu strip below.</sub>
+    </td>
+    <td align="center" width="50%" valign="top">
+      <img src="assets/screens/route210-rain.png" alt="Route 210 in the rain in Wide View with seasonal trees, Girafarig following, and the Pokétch Berry Map below" width="400"><br>
+      <sub>Route 210 in the rain in Wide View with seasonal trees, Girafarig following, and the Pokétch Berry Map below.</sub>
+    </td>
+  </tr>
+</table>
+
+</details>
+
+<sub>Captured 21 December 2026 in standard Azahar 2127.1.1 from a fresh build of <code>main</code> (<code>9cbdf4a</code>) using disposable test-save copies with the FPS counter off. Paired native 3DS screens (400×240 top, 320×240 bottom), no touch-ups. <a href="assets/screens/README.md">Capture notes</a>.</sub>
 
 ## New from SoulSilver
 
