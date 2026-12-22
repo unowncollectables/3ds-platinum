@@ -38,15 +38,16 @@
 > **Not everything on main has been played on a 3DS.** The November 2026 SoulSilver sync has had hardware runs from
 > testers, and their reports became fixes (settings app, game font, Black 2 sprites). The **December 2026 work has not**:
 > the second sync (native wide, bottom size, 60 fps battles, town life, DexNav, daily tasks, the doubles type hint), the
-> whole-port bug sweep, and the naming keyboard fix were checked with syntax checks, patch checks, and host tests, but
-> not built into a `.3dsx` or played. Keep a copy of your save off the SD card before trying a build from current main.
+> whole-port bug sweep, and the naming keyboard fix were checked with syntax checks, patch checks, and host tests. As of
+> 21 December 2026, main (`9cbdf4a`) also builds to a `.3dsx` and boots and plays in the Azahar emulator, but it has not
+> been run on real hardware. Keep a copy of your save off the SD card before trying a build from current main.
 
 ## Contents
 
 <table>
   <tr>
     <td width="33%"><a href="#features">Features</a></td>
-    <td width="33%"><a href="#about">About</a></td>
+    <td width="33%"><a href="#about">About</a> · <a href="#see-it-in-play">See it in play</a></td>
     <td width="33%"><a href="#new-from-soulsilver">New from SoulSilver</a></td>
   </tr>
   <tr>
@@ -121,6 +122,53 @@ December 2026 brought SoulSilver's version back (see [For developers](#for-devel
 This repository holds source code, patches, tooling, and documentation. It contains no ROMs, keys, extracted game data,
 saves, or prebuilt builds. You build your own copy from a legally dumped Platinum cartridge you own. Please do not ask
 for ROMs or builds.
+
+## See it in play
+
+### Wide View, following Pokémon, and the Settings app
+
+<table>
+  <tr>
+    <td align="center" width="50%" valign="top">
+      <img src="assets/screens/sunyshore-wide.png" alt="Sunyshore City in Wide View with Tropius following, ambient rain, and the Pokétch quick-menu strip below" width="400"><br>
+      <sub>Sunyshore City in Wide View with Tropius following, ambient rain, and the Pokétch plus quick-menu strip below.</sub>
+    </td>
+    <td align="center" width="50%" valign="top">
+      <img src="assets/screens/battle-wide.png" alt="Sunset wild battle in Wide View with sharp game text and the touch-screen command menu below" width="400"><br>
+      <sub>Sunset wild battle in Wide View with sharp game text and the full touch-screen command menu below.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%" valign="top">
+      <img src="assets/screens/settings.png" alt="The in-game Settings app on the Battle tab with all six tabs and top-screen help box" width="400"><br>
+      <sub>In-game Settings app (<strong>L + R + Y</strong>) on the Battle tab, with all six tabs (Look, Battle, Play, Pals, System, Debug) and the top-screen help box.</sub>
+    </td>
+    <td align="center" width="50%" valign="top">
+      <img src="assets/screens/bag-wide.png" alt="Bag screen Items pocket in Wide View with sharp game text and touch-screen pocket wheel below" width="400"><br>
+      <sub>Bag screen (Items pocket) in Wide View with sharp game text and the touch-screen pocket wheel below.</sub>
+    </td>
+  </tr>
+</table>
+
+<details>
+<summary><strong>More scenic shots</strong> — Spear Pillar &amp; Route 210 in the rain</summary>
+
+<table>
+  <tr>
+    <td align="center" width="50%" valign="top">
+      <img src="assets/screens/spear-pillar.png" alt="Spear Pillar atop Mt. Coronet with Girafarig following and the Pokétch quick-menu strip below" width="400"><br>
+      <sub>Spear Pillar atop Mt. Coronet with Girafarig following and the Pokétch quick-menu strip below.</sub>
+    </td>
+    <td align="center" width="50%" valign="top">
+      <img src="assets/screens/route210-rain.png" alt="Route 210 in the rain in Wide View with seasonal trees, Girafarig following, and the Pokétch Berry Map below" width="400"><br>
+      <sub>Route 210 in the rain in Wide View with seasonal trees, Girafarig following, and the Pokétch Berry Map below.</sub>
+    </td>
+  </tr>
+</table>
+
+</details>
+
+<sub>Captured 21 December 2026 in standard Azahar 2127.1.1 from a fresh build of <code>main</code> (<code>9cbdf4a</code>) using disposable test-save copies with the FPS counter off. Paired native 3DS screens (400×240 top, 320×240 bottom), no touch-ups. <a href="assets/screens/README.md">Capture notes</a>.</sub>
 
 ## New from SoulSilver
 
