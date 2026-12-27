@@ -19,7 +19,7 @@
   &nbsp;
   <a href="#settings"><img alt="Wide View + stereo 3D" src="https://img.shields.io/badge/Wide_View_%2B_stereo_3D-3d5a80?style=flat-square"></a>
   &nbsp;
-  <a href="https://discord.gg/wMVpZcK7X"><img alt="Join the Discord" src="https://img.shields.io/badge/Discord-Unown_Collectables-5865f2?style=flat-square"></a>
+  <a href="https://discord.gg/VbCzqKkJcU"><img alt="Join the Discord" src="https://img.shields.io/badge/Discord-Unown_Collectables-5865f2?style=flat-square"></a>
 </p>
 
 <p align="center">
@@ -31,7 +31,7 @@
   &nbsp;·&nbsp;
   <a href="#settings"><strong>Settings</strong></a>
   &nbsp;·&nbsp;
-  <a href="https://discord.gg/wMVpZcK7X"><strong>Join the Discord</strong></a>
+  <a href="https://discord.gg/VbCzqKkJcU"><strong>Join the Discord</strong></a>
 </p>
 
 > [!IMPORTANT]
@@ -549,7 +549,7 @@ and keep a copy of your save.
 When [reporting an issue](https://github.com/unowncollectables/3ds-platinum/issues), include your console model and
 `log.txt` or `log_crash.txt` from `sdmc:/3ds/platinum3ds/`. Never attach ROMs or saves.
 
-**Discord.** Ask for help and post bug reports as pasted text on [Unown Collectables](https://discord.gg/wMVpZcK7X). No
+**Discord.** Ask for help and post bug reports as pasted text on [Unown Collectables](https://discord.gg/VbCzqKkJcU). No
 ROMs, dumps, BIOS files, keys, or saves.
 
 <details>
