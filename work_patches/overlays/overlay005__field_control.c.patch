@@ -97,8 +97,8 @@
 +        return FALSE; /* wait until the player stands still */
 +    }
 +    P3DS_MobilePcReq = 0;
-+    if (!clear && !P3DS_MobilePcDevCfg()) {
-+        PSPNativeMemLog("[MPC] open ignored: no Hall of Fame yet and mobile_pc_dev is off");
++    if (Party_GetCurrentCount(SaveData_GetParty(fieldSystem->saveData)) < 1) { /* no Hall of Fame gate (SoulSilver 0331) */
++        PSPNativeMemLog("[MPC] open ignored: no Pokemon in the party yet");
 +        return FALSE;
 +    }
 +    if (FieldSystem_IsInValidLocation(fieldSystem) != TRUE

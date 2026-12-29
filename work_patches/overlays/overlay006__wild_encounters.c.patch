@@ -1,6 +1,122 @@
 --- a/overlay006__wild_encounters.c
 +++ b/overlay006__wild_encounters.c
-@@ -252,6 +252,15 @@
+@@ -12,6 +12,8 @@
+ #include "generated/gender_ratios.h"
+ #include "generated/genders.h"
+ #include "generated/items.h"
++#include "generated/map_headers.h"
++#include "generated/pokemon_types.h"
+ #include "generated/species_data_params.h"
+ 
+ #include "struct_defs/special_encounter.h"
+@@ -73,6 +75,106 @@
+     u16 minLevel;
+ } EncounterSlot;
+ 
++/* SoulSilver 0320/0321 Wild mix, Platinum version (2026-12-29; L+R+Y > PLAY > Wild mix, wild_mix, default OFF): a few of the rarest
++   grass, cave, surf and Good/Super Rod slots get a Kanto, Johto or Hoenn Pokemon that fits the place (SoulSilver adds Hoenn and
++   Sinnoh ones). The place type comes from the Pokemon already there. Only slots whose own Pokemon also appears in another slot,
++   and never a slot the game itself swapped (swarm, time of day, Trophy Garden, GBA slot), so nothing the game has goes away.
++   About 10% of grass encounters (5% surf/fish), 15% (10%/20%) after the Hall of Fame, when a few rarer ones join. Fixed per
++   map, slot and time of day, so battles, visible wild Pokemon, DexNav and the Wild Pokemon list agree. Never: the Great Marsh,
++   the Trophy Garden, Unown rooms, the Old Chateau, buildings, Poke Radar patches, the Old Rod, honey trees. Never writes the save. */
++extern int P3DS_WildMixCfg(void);
++typedef struct { u16 species; u8 lv1; u16 sp1; u8 lv2; u16 sp2; u8 flags; } P3DSMixMon; /* flags: 1 morning, 2 day, 4 night (none = any), 8 = after the Hall of Fame */
++static const P3DSMixMon kMixMons[] = {
++    /* forest */ { 273, 14, 274, 0, 0, 0 }, { 285, 23, 286, 0, 0, 0 }, { 290, 20, 291, 0, 0, 0 }, { 46, 24, 47, 0, 0, 0 }, { 102, 0, 0, 0, 0, 3 }, { 165, 18, 166, 0, 0, 3 }, { 167, 22, 168, 0, 0, 4 }, { 48, 31, 49, 0, 0, 4 }, { 191, 0, 0, 0, 0, 3 }, { 204, 31, 205, 0, 0, 0 }, { 313, 0, 0, 0, 0, 4 }, { 314, 0, 0, 0, 0, 4 }, { 287, 18, 288, 0, 0, 8 }, { 127, 0, 0, 0, 0, 8 }, { 352, 0, 0, 0, 0, 8 }, { 357, 0, 0, 0, 0, 11 },
++    /* field */ { 261, 18, 262, 0, 0, 0 }, { 263, 20, 264, 0, 0, 0 }, { 276, 22, 277, 0, 0, 3 }, { 161, 15, 162, 0, 0, 3 }, { 163, 20, 164, 0, 0, 4 }, { 179, 15, 180, 30, 181, 0 }, { 209, 23, 210, 0, 0, 0 }, { 56, 28, 57, 0, 0, 0 }, { 300, 0, 0, 0, 0, 0 }, { 309, 26, 310, 0, 0, 0 }, { 311, 0, 0, 0, 0, 3 }, { 312, 0, 0, 0, 0, 3 }, { 316, 26, 317, 0, 0, 0 }, { 327, 0, 0, 0, 0, 0 }, { 96, 26, 97, 0, 0, 4 }, { 353, 37, 354, 0, 0, 4 }, { 234, 0, 0, 0, 0, 8 }, { 335, 0, 0, 0, 0, 8 }, { 336, 0, 0, 0, 0, 8 }, { 359, 0, 0, 0, 0, 8 },
++    /* rocky */ { 27, 22, 28, 0, 0, 0 }, { 218, 38, 219, 0, 0, 0 }, { 231, 25, 232, 0, 0, 0 }, { 296, 24, 297, 0, 0, 0 }, { 322, 33, 323, 0, 0, 0 }, { 324, 0, 0, 0, 0, 3 }, { 325, 32, 326, 0, 0, 0 }, { 328, 35, 329, 45, 330, 0 }, { 331, 32, 332, 0, 0, 0 }, { 343, 36, 344, 0, 0, 0 }, { 227, 0, 0, 0, 0, 8 }, { 246, 30, 247, 55, 248, 8 }, { 359, 0, 0, 0, 0, 8 },
++    /* snow */ { 86, 34, 87, 0, 0, 0 }, { 225, 0, 0, 0, 0, 0 }, { 361, 42, 362, 0, 0, 0 }, { 363, 32, 364, 44, 365, 0 },
++    /* cave */ { 27, 22, 28, 0, 0, 0 }, { 50, 26, 51, 0, 0, 0 }, { 206, 0, 0, 0, 0, 0 }, { 293, 20, 294, 40, 295, 0 }, { 302, 0, 0, 0, 0, 0 }, { 303, 0, 0, 0, 0, 0 }, { 304, 32, 305, 42, 306, 0 }, { 343, 36, 344, 0, 0, 0 }, { 355, 37, 356, 0, 0, 4 }, { 246, 30, 247, 55, 248, 8 }, { 337, 0, 0, 0, 0, 8 }, { 338, 0, 0, 0, 0, 8 }, { 371, 30, 372, 50, 373, 8 }, { 374, 20, 375, 45, 376, 8 },
++    /* icecave */ { 86, 34, 87, 0, 0, 0 }, { 361, 42, 362, 0, 0, 0 }, { 363, 32, 364, 44, 365, 0 },
++    /* surf sea */ { 116, 32, 117, 0, 0, 0 }, { 170, 27, 171, 0, 0, 0 }, { 320, 40, 321, 0, 0, 0 },
++    /* surf fresh */ { 60, 25, 61, 0, 0, 0 }, { 270, 14, 271, 0, 0, 0 }, { 283, 22, 284, 0, 0, 0 },
++    /* fish sea */ { 98, 28, 99, 0, 0, 0 }, { 116, 32, 117, 0, 0, 0 }, { 222, 0, 0, 0, 0, 0 }, { 318, 30, 319, 0, 0, 0 }, { 366, 0, 0, 0, 0, 8 }, { 369, 0, 0, 0, 0, 8 },
++    /* fish fresh */ { 60, 25, 61, 0, 0, 0 }, { 341, 30, 342, 0, 0, 0 }, { 147, 30, 148, 55, 149, 8 },
++};
++enum { MIX_FOREST, MIX_FIELD, MIX_ROCKY, MIX_SNOW, MIX_CAVE, MIX_ICECAVE, MIX_SURF_SEA, MIX_SURF_FRESH, MIX_FISH_SEA, MIX_FISH_FRESH, MIX_COUNT };
++static const u8 kMixStart[MIX_COUNT + 1] = { 0, 16, 36, 49, 53, 67, 70, 73, 76, 82, 85 };
++static int MixHasType(int sp, int type) { return (int)SpeciesData_GetSpeciesValue(sp, SPECIES_DATA_TYPE_1) == type || (int)SpeciesData_GetSpeciesValue(sp, SPECIES_DATA_TYPE_2) == type; }
++static int MixIsSea(int sp)
++{
++    static const u16 kSea[] = { 72, 73, 90, 91, 98, 99, 116, 117, 120, 121, 170, 171, 211, 222, 223, 224, 226, 278, 279, 318, 319, 320, 321, 366, 369, 370, 422, 423, 456, 457, 458 };
++    for (unsigned i = 0; i < sizeof kSea / sizeof kSea[0]; i++) if (kSea[i] == sp) return 1;
++    return 0;
++}
++/* kind 0 grass (12 slots), 1 surfing (5), 2 Good or Super Rod (5). base = the map's own table (NULL: slots are it). Changes tb in
++   place; returns how many slots changed. tod: 1 morning, 2 day, 4 night. */
++static int MixApply(FieldSystem *fieldSystem, int kind, EncounterSlot *tb, const WildEncounters *ed, int tod)
++{
++    static const u8 kLand[12] = { 20, 20, 10, 10, 10, 10, 5, 5, 4, 4, 1, 1 }, kSurf[5] = { 60, 30, 5, 4, 1 }, kFish[5] = { 40, 40, 15, 4, 1 };
++    static const u8 kTryLand[6] = { 11, 10, 9, 8, 7, 6 }, kTryWater[3] = { 4, 3, 2 };
++    const int map = fieldSystem->location->mapHeaderID, late = SystemFlag_CheckGameCompleted(SaveData_GetVarsFlags(fieldSystem->saveData)) ? 1 : 0;
++    const int cave = MapHeader_IsCave(map) && map != MAP_HEADER_ETERNA_FOREST;
++    const int n = kind ? 5 : 12, ntries = kind ? 3 : 6, budget = kind == 0 ? (late ? 15 : 10) : kind == 1 ? (late ? 10 : 5) : (late ? 20 : 5);
++    const u8 *rate = kind == 0 ? kLand : kind == 1 ? kSurf : kFish, *tries = kind ? kTryWater : kTryLand;
++    if (!MapHeader_IsCave(map) && !MapHeader_IsOutdoors(map)) return 0; /* Lost Tower, buildings */
++    if (MapHeader_IsTrophyGarden(map) || (map >= MAP_HEADER_OLD_CHATEAU && map <= MAP_HEADER_OLD_CHATEAU_BACK_EAST_ROOM) || (map >= MAP_HEADER_GREAT_MARSH_1 && map <= MAP_HEADER_GREAT_MARSH_6)) return 0;
++    int ice = 0, rocky = 0, forest = 0, sea = 0, biome;
++    for (int i = 0; i < n; i++) { const int sp = kind == 0 && i < 2 ? ed->grassEncounters.encounters[i].species : tb[i].species; /* 0-1: not the swarm */
++        if (sp <= 0 || sp > 493 || sp == 201) return 0; /* empty or a special table, Unown rooms */
++        if (kind) { sea |= MixIsSea(sp); continue; }
++        if (MixHasType(sp, TYPE_ICE)) ice += rate[i];
++        if (MixHasType(sp, TYPE_ROCK) || MixHasType(sp, TYPE_GROUND) || MixHasType(sp, TYPE_FIGHTING) || MixHasType(sp, TYPE_STEEL)) rocky += rate[i];
++        if (MixHasType(sp, TYPE_BUG) || MixHasType(sp, TYPE_GRASS)) forest += rate[i]; }
++    if (kind == 1) biome = sea ? MIX_SURF_SEA : MIX_SURF_FRESH;
++    else if (kind == 2) biome = sea ? MIX_FISH_SEA : MIX_FISH_FRESH;
++    else if (cave) biome = ice > 0 ? MIX_ICECAVE : MIX_CAVE;
++    else if (map == MAP_HEADER_ETERNA_FOREST) biome = MIX_FOREST;
++    else if (ice >= 10) biome = MIX_SNOW;
++    else if (rocky >= 30 && rocky >= forest) biome = MIX_ROCKY;
++    else biome = forest >= 30 ? MIX_FOREST : MIX_FIELD;
++    u8 pool[24], taken[24] = { 0 }, gone[12] = { 0 }; int np = 0, used = 0, changed = 0;
++    for (int i = kMixStart[biome]; i < kMixStart[biome + 1] && np < 24; i++) { const int f = kMixMons[i].flags;
++        if (((f & 8) && !late) || ((f & 7) && !(f & tod))) continue;
++        pool[np++] = (u8)i; }
++    for (int t = 0; t < ntries && changed < np; t++) { const int s = tries[t]; int keep = 0;
++        if (used + rate[s] > budget || (kind == 0 && tb[s].species != ed->grassEncounters.encounters[s].species)) continue;
++        for (int j = 0; j < n; j++) keep |= j != s && !gone[j] && tb[j].species == tb[s].species; /* its Pokemon also lives in a slot that stays */
++        if (!keep) continue;
++        u32 h = ((u32)map + 1) * 2654435761u ^ (u32)(s * 40503 + kind * 977 + 12345); h ^= h >> 15;
++        int pick = (int)(h % (u32)np); while (taken[pick]) pick = (pick + 1) % np; /* changed < np: there is a free one */
++        taken[pick] = 1;
++        const P3DSMixMon *m = &kMixMons[pool[pick]]; const int lv = tb[s].minLevel > 0 ? tb[s].minLevel : tb[s].maxLevel;
++        tb[s].species = m->lv2 && lv >= m->lv2 ? m->sp2 : m->lv1 && lv >= m->lv1 ? m->sp1 : m->species;
++        gone[s] = 1; used += rate[s]; changed++; }
++    return changed;
++}
++static int MixTod(void) { const int t = GetTimeOfDay(); return t == TIMEOFDAY_MORNING ? 1 : t == TIMEOFDAY_NIGHT || t == TIMEOFDAY_LATE_NIGHT ? 4 : 2; }
++/* right after the game filled a table */
++static void P3DS_WildMix(FieldSystem *fieldSystem, int kind, EncounterSlot *tb, const WildEncounters *ed)
++{
++    extern void PSPNativeMemLog(const char *, ...); static int logKey = -1;
++    if (!P3DS_WildMixCfg() || !fieldSystem || !fieldSystem->location || !ed || SystemFlag_CheckSafariGameActive(SaveData_GetVarsFlags(fieldSystem->saveData))) return;
++    const int tod = MixTod(), got = MixApply(fieldSystem, kind, tb, ed, tod), key = (int)fieldSystem->location->mapHeaderID * 64 + kind * 8 + tod;
++    if (got && key != logKey) { logKey = key; const int a = kind ? 4 : 11;
++        PSPNativeMemLog("[WILDMIX] map %d %s tod %d: %d slots, rarest %d %d %d", fieldSystem->location->mapHeaderID, kind == 0 ? "grass" : kind == 1 ? "surf" : "rod", tod, got, tb[a].species, tb[a - 1].species, tb[a - 2].species); }
++}
++/* for the Wild Pokemon list (p3ds_follower.h p3dsMapSnap): the species Wild mix puts in this map's own table. sec 0 grass, 1 surf,
++   3 Good Rod, 4 Super Rod; night: the snapshot's time of day. sp[i] = 0 where the game's Pokemon stays. */
++void P3DS_WildMixList(FieldSystem *fieldSystem, const WildEncounters *ed, int sec, int night, u16 *sp)
++{
++    EncounterSlot tb[MAX_GRASS_ENCOUNTERS]; const int n = sec ? 5 : 12;
++    for (int i = 0; i < 12; i++) sp[i] = 0;
++    if (sec == 2 || !P3DS_WildMixCfg() || SystemFlag_CheckSafariGameActive(SaveData_GetVarsFlags(fieldSystem->saveData))) return;
++    const WaterEncounters *we = sec == 1 ? &ed->surfEncounters : sec == 3 ? &ed->goodRodEncounters : &ed->superRodEncounters;
++    for (int i = 0; i < n; i++) {
++        if (sec == 0) { tb[i].species = ed->grassEncounters.encounters[i].species; tb[i].minLevel = tb[i].maxLevel = ed->grassEncounters.encounters[i].level; }
++        else { tb[i].species = we->encounters[i].species; tb[i].minLevel = we->encounters[i].minLevel; tb[i].maxLevel = we->encounters[i].maxLevel; } }
++    if (sec == 0) WildEncounters_ReplaceTimedEncounters(ed, &tb[2].species, &tb[3].species);
++    const int tod = MixTod();
++    int was[12]; for (int i = 0; i < n; i++) was[i] = tb[i].species;
++    if (!MixApply(fieldSystem, sec == 0 ? 0 : sec == 1 ? 1 : 2, tb, ed, (tod == 4) == (night != 0) ? tod : night ? 4 : 2)) return;
++    for (int i = 0; i < n; i++) if (tb[i].species != was[i]) sp[i] = (u16)tb[i].species;
++}
++
+ typedef struct WildEncounters_FieldParams {
+     u32 trainerID;
+     BOOL repelActive;
+@@ -252,6 +354,15 @@
  
      u8 encounterRate = GetTileEncounterRateAndType(fieldSystem, tileBehavior, &encounterType);
  
@@ -16,7 +132,23 @@
      if (encounterRate == 0) {
          return FALSE;
      }
-@@ -387,6 +396,7 @@
+@@ -339,6 +450,7 @@
+         WildEncounters_ReplaceSwarmEncounters(fieldSystem, encounterData, &encounterTable[0].species, &encounterTable[1].species);
+         WildEncounters_ReplaceTrophyGardenEncounters(fieldSystem, nationalDexObtained, &encounterTable[6].species, &encounterTable[7].species);
+         WildEncounters_ReplaceDualSlotEncounters(encounterData, nationalDexObtained, &encounterTable[8].species, &encounterTable[9].species);
++        if (!radarData.isRadarEncounter) P3DS_WildMix(fieldSystem, 0, encounterTable, encounterData); /* SoulSilver 0320 wild_mix */
+ 
+         if (!withPartner) {
+             WildEncounters_ReplaceGreatMarshDailyEncounters(fieldSystem, safariGameActive, nationalDexObtained, encounterTable);
+@@ -356,6 +468,7 @@
+             encounterTable[i].minLevel = encounterData->surfEncounters.encounters[i].minLevel;
+         }
+ 
++        P3DS_WildMix(fieldSystem, 1, encounterTable, encounterData); /* SoulSilver 0320 wild_mix */
+         encounterSuccess = TryGenerateSurfEncounter(fieldSystem, firstPartyMon, battleParams, encounterTable, &encounterFieldParams);
+     } else {
+         GF_ASSERT(FALSE);
+@@ -387,6 +500,7 @@
  
      u8 encounterRate = GetFishingEncounterRate(fieldSystem, fishingRodType);
  
@@ -24,7 +156,15 @@
      if (encounterRate == 0) {
          return FALSE;
      }
-@@ -469,6 +479,7 @@
+@@ -441,6 +555,7 @@
+             encounterTable[i].maxLevel = fishingEncounters[i].maxLevel;
+             encounterTable[i].minLevel = fishingEncounters[i].minLevel;
+         }
++        if (fishingRodType != FISHING_TYPE_OLD_ROD) P3DS_WildMix(fieldSystem, 2, encounterTable, encounterData); /* SoulSilver 0320 wild_mix */
+     }
+ 
+     if (!TryGenerateFishingEncounter(fieldSystem, firstPartyMon, *battleParams, encounterTable, &encounterFieldParams, fishingRodType)) {
+@@ -469,6 +584,7 @@
  
      u8 encounterRate = GetTileEncounterRateAndType(fieldSystem, tileBehavior, &encounterType);
  
@@ -32,7 +172,23 @@
      if (encounterRate == 0) {
          return FALSE;
      }
-@@ -580,6 +591,7 @@
+@@ -526,6 +642,7 @@
+         WildEncounters_ReplaceSwarmEncounters(fieldSystem, encounterData, &encounterTable[0].species, &encounterTable[1].species);
+         WildEncounters_ReplaceTrophyGardenEncounters(fieldSystem, nationalDexObtained, &encounterTable[6].species, &encounterTable[7].species);
+         WildEncounters_ReplaceDualSlotEncounters(encounterData, nationalDexObtained, &encounterTable[8].species, &encounterTable[9].species);
++        if (!radarData.isRadarEncounter) P3DS_WildMix(fieldSystem, 0, encounterTable, encounterData); /* SoulSilver 0320 wild_mix */
+ 
+         if (!withPartner) {
+             WildEncounters_ReplaceGreatMarshDailyEncounters(fieldSystem, safariGameActive, nationalDexObtained, encounterTable);
+@@ -543,6 +660,7 @@
+             encounterTable[i].minLevel = encounterData->surfEncounters.encounters[i].minLevel;
+         }
+ 
++        P3DS_WildMix(fieldSystem, 1, encounterTable, encounterData); /* SoulSilver 0320 wild_mix */
+         encounterSuccess = TryGenerateSurfEncounter(fieldSystem, firstPartyMon, battleParams, encounterTable, &encounterFieldParams);
+     } else {
+         GF_ASSERT(FALSE);
+@@ -580,6 +698,7 @@
  
      u8 encounterRate = GetTileEncounterRateAndType(fieldSystem, tileBehavior, &encounterType);
  
@@ -40,7 +196,15 @@
      if (encounterRate == 0) {
          return FALSE;
      }
-@@ -791,6 +803,8 @@
+@@ -656,6 +775,7 @@
+         WildEncounters_ReplaceSwarmEncounters(fieldSystem, encounterData, &encounterTable[0].species, &encounterTable[1].species);
+         WildEncounters_ReplaceTrophyGardenEncounters(fieldSystem, nationalDexObtained, &encounterTable[6].species, &encounterTable[7].species);
+         WildEncounters_ReplaceDualSlotEncounters(encounterData, nationalDexObtained, &encounterTable[8].species, &encounterTable[9].species);
++        if (!radarData.isRadarEncounter) P3DS_WildMix(fieldSystem, 0, encounterTable, encounterData); /* SoulSilver 0320 wild_mix */
+ 
+         if (!withPartner) {
+             WildEncounters_ReplaceGreatMarshDailyEncounters(fieldSystem, safariGameActive, nationalDexObtained, encounterTable);
+@@ -791,6 +911,8 @@
  // Returns encounter rate. Assigns encounter type to third parameter.
  static u8 GetTileEncounterRateAndType(FieldSystem *fieldSystem, u8 tileBehavior, u8 *encounterType)
  {
@@ -49,7 +213,7 @@
      if (TileBehavior_HasEncounters(tileBehavior)) {
          if (TileBehavior_IsSurfable(tileBehavior)) {
              *encounterType = ENCOUNTER_TYPE_SURF;
-@@ -1056,6 +1070,7 @@
+@@ -1056,6 +1178,7 @@
  
  static void CreateWildMon(u16 species, u8 level, const int partyDest, const WildEncounters_FieldParams *encounterFieldParams, Pokemon *firstPartyMon, FieldBattleDTO *battleParams)
  {
@@ -57,7 +221,7 @@
      Pokemon *newEncounter = Pokemon_New(HEAP_ID_FIELD2);
      Pokemon_Init(newEncounter);
      BOOL hasRandomGender = TRUE;
-@@ -1556,3 +1571,93 @@
+@@ -1556,3 +1679,95 @@
  
      encounterFieldParams->trainerID = TrainerInfo_ID(SaveData_GetTrainerInfo(fieldSystem->saveData));
  }
@@ -81,6 +245,7 @@
 +    WildEncounters_ReplaceTimedEncounters(ed, &tb[2].species, &tb[3].species);
 +    WildEncounters_ReplaceSwarmEncounters(fieldSystem, ed, &tb[0].species, &tb[1].species);
 +    WildEncounters_ReplaceDualSlotEncounters(ed, nd, &tb[8].species, &tb[9].species);
++    P3DS_WildMix(fieldSystem, 0, tb, ed); /* SoulSilver 0320 wild_mix */
 +    unsigned v = r % 100, acc = 0; int k = 0;
 +    for (k = 0; k < MAX_GRASS_ENCOUNTERS - 1; k++) { acc += kRate[k]; if (v < acc) break; }
 +    if (!tb[k].species) return 0;
@@ -148,6 +313,7 @@
 +    WildEncounters_ReplaceTimedEncounters(ed, &tb[2].species, &tb[3].species);
 +    WildEncounters_ReplaceSwarmEncounters(fieldSystem, ed, &tb[0].species, &tb[1].species);
 +    WildEncounters_ReplaceDualSlotEncounters(ed, nd, &tb[8].species, &tb[9].species);
++    P3DS_WildMix(fieldSystem, 0, tb, ed); /* SoulSilver 0320 wild_mix */
 +    int lv = 0; for (int i = 0; i < MAX_GRASS_ENCOUNTERS; i++) if (tb[i].species == species && tb[i].maxLevel > lv) lv = tb[i].maxLevel;
 +    return lv;
 +}

@@ -252,13 +252,13 @@ static void p3dsMapSnap(FieldSystem *fieldSystem)
        the player stands still; nothing is written to the game. */
     typedef struct { unsigned short species; unsigned char lo, hi, pct, sec; } Ent;
     extern volatile int P3DS_MapId, P3DS_MapEntN, P3DS_MapTod; extern Ent P3DS_MapEnt[48]; extern int P3DS_MapIconMem[48], P3DS_MapIconPal[48], P3DS_MapIconPalFile; extern volatile int P3DS_MapGen;
-    static int last = -1, still, sx = -1, sz = -1, lastTod = -1;
+    static int last = -1, still, sx = -1, sz = -1, lastTod = -1, lastMix = -1; extern int P3DS_WildMixCfg(void); extern void P3DS_WildMixList(FieldSystem *, const WildEncounters *, int, int, u16 *); const int mix = P3DS_WildMixCfg(); /* SoulSilver 0321 wild_mix */
     if (!fieldSystem->location || !fieldSystem->playerAvatar) return;
     const int tod = GetTimeOfDay() >= 3 ? 1 : 0;
-    if (fieldSystem->location->mapHeaderID == last && tod == lastTod) return;
+    if (fieldSystem->location->mapHeaderID == last && tod == lastTod && mix == lastMix) return;
     { MapObject *pl = PlayerAvatar_GetMapObject(fieldSystem->playerAvatar); if (!pl) return; int x = MapObject_GetX(pl), z = MapObject_GetZ(pl);
       if (x != sx || z != sz || FieldSystem_IsRunningTask(fieldSystem)) { sx = x; sz = z; still = 0; return; } if (++still < 30) return; }
-    last = fieldSystem->location->mapHeaderID; lastTod = tod;
+    last = fieldSystem->location->mapHeaderID; lastTod = tod; lastMix = mix;
     u64 t0 = OS_GetTick();
     static const u8 kGrass[12] = { 20, 20, 10, 10, 10, 10, 5, 5, 4, 4, 1, 1 }, kSurf[5] = { 60, 30, 5, 4, 1 }, kRod[5] = { 40, 40, 15, 4, 1 };
     int n = 0;
@@ -267,11 +267,13 @@ static void p3dsMapSnap(FieldSystem *fieldSystem)
         const WaterEncounters *we = sec == 1 ? &w->surfEncounters : sec == 2 ? &w->oldRodEncounters : sec == 3 ? &w->goodRodEncounters : sec == 4 ? &w->superRodEncounters : NULL;
         int rate = sec == 0 ? w->grassEncounters.encounterRate : we->encounterRate; if (!rate) continue;
         const int cnt = sec == 0 ? MAX_GRASS_ENCOUNTERS : MAX_WATER_ENCOUNTERS; const int first = n;
+        u16 mx[12]; P3DS_WildMixList(fieldSystem, w, sec, tod, mx);
         for (int i = 0; i < cnt; i++) {
             int sp, lo, hi, pc;
             if (sec == 0) { sp = w->grassEncounters.encounters[i].species; lo = hi = w->grassEncounters.encounters[i].level; pc = i < 12 ? kGrass[i] : 0;
                 if (i == 2 || i == 3) { int t = tod ? w->nightEncounters[i - 2] : w->dayEncounters[i - 2]; if (t) sp = t; } }
             else { sp = we->encounters[i].species; lo = we->encounters[i].minLevel; hi = we->encounters[i].maxLevel; pc = sec <= 2 ? kSurf[i] : kRod[i]; }
+            if (mx[i]) sp = mx[i]; /* 0321 */
             sp &= 0x7FF; if (!sp || !pc) continue;
             int j; for (j = first; j < n; j++) if (P3DS_MapEnt[j].species == sp) break;
             if (j == n) { if (n == 48) continue; P3DS_MapEnt[n].species = sp; P3DS_MapEnt[n].lo = lo; P3DS_MapEnt[n].hi = hi; P3DS_MapEnt[n].pct = pc; P3DS_MapEnt[n].sec = sec; n++; }
@@ -650,12 +652,14 @@ int P3DS_TownShopClosed(FieldSystem *fieldSystem, int dir)
     }
     return 0;
 }
+static void p3dsSeasonFrame(FieldSystem *fieldSystem);
 static void P3DS_FollowerFrame(FieldSystem *fieldSystem)
 {
     P3DS_TrkFieldFrame(fieldSystem); /* SoulSilver 0120 */
     P3DS_AchFieldFrame(fieldSystem); /* SoulSilver 0145/0213 */
     P3DS_TaskFieldFrame(fieldSystem); /* SoulSilver 0312 daily_tasks */
     P3DS_AmbientWeatherFrame(fieldSystem); /* SoulSilver ambient weather */
+    p3dsSeasonFrame(fieldSystem); /* SoulSilver 0319 weather_fx */
     if (fieldSystem) p3dsMapSnap(fieldSystem);
     P3DS_HuntGameFrame(fieldSystem);
     { extern int P3DS_MapOutdoor; if (fieldSystem && fieldSystem->location) P3DS_MapOutdoor = MapHeader_IsOutdoors(fieldSystem->location->mapHeaderID) != 0; } /* run 73 wide_edgefill */
@@ -1235,10 +1239,297 @@ static int p3dsAliveMove(FieldSystem *fieldSystem, MapObject *pl, int i, int x, 
     (void)still;
     return 0;
 }
+/* SoulSilver 0319 Weather look (weather_fx, L+R+Y > LOOK, default NEW), ported 2026-12-29: a soft rainbow (needs Wild Pokemon behave, as the
+   old one) and seasonal particles on clear days (petals in spring, seed fluff in summer, leaves in autumn, flakes in the northern
+   highlands in winter; needs Ambient weather). CLASSIC: the old rainbow and no particles, as before. Untextured, a few dozen small
+   draws, both eyes and the wide sides see the same world positions. Pictures only, nothing saved. */
+extern int P3DS_WeatherFxCfg(void);
+static int p3dsBowDouble; /* a faint second bow, one rainbow in three */
+enum { SEASON_SPRING, SEASON_SUMMER, SEASON_AUTUMN, SEASON_WINTER };
+static int p3dsBowT; /* 0305: frames left of the rainbow */
+static const s16 kP3dsFxSinQ[65] = {
+    0, 101, 201, 301, 401, 501, 601, 700, 799, 897, 995, 1092, 1189, 1285, 1380, 1474, 1567, 1660, 1751, 1842, 1931, 2019,
+    2106, 2191, 2276, 2359, 2440, 2520, 2598, 2675, 2751, 2824, 2896, 2967, 3035, 3102, 3166, 3229, 3290, 3349, 3406, 3461,
+    3513, 3564, 3612, 3659, 3703, 3745, 3784, 3822, 3857, 3889, 3920, 3948, 3973, 3996, 4017, 4036, 4052, 4065, 4076, 4085,
+    4091, 4095, 4096
+};
+// sine of a / 256 of a turn, in 1/4096
+static s32 p3dsFxSin(int a) {
+    a &= 255;
+    if (a < 64) return kP3dsFxSinQ[a];
+    if (a < 128) return kP3dsFxSinQ[128 - a];
+    if (a < 192) return -kP3dsFxSinQ[a - 128];
+    return -kP3dsFxSinQ[256 - a];
+}
+static s32 p3dsFxCos(int a) {
+    return p3dsFxSin(a + 64);
+}
+// a colour at num / 32 of its brightness (num above 32 lightens toward white)
+static GXRgb p3dsFxShade(GXRgb c, int num) {
+    int r = c & 31, g = (c >> 5) & 31, b = (c >> 10) & 31;
+    if (num <= 32) {
+        r = r * num / 32;
+        g = g * num / 32;
+        b = b * num / 32;
+    } else {
+        int k = num - 32 > 32 ? 32 : num - 32;
+        r += (31 - r) * k / 32;
+        g += (31 - g) * k / 32;
+        b += (31 - b) * k / 32;
+    }
+    return GX_RGB(r, g, b);
+}
+// one vertex at (x, y) in fx16, squeezed to sx / 4096 across, turned by (co, si) / 4096
+static void p3dsFxVtx(s32 x, s32 y, s32 sx, s32 co, s32 si) {
+    x = x * sx / 4096;
+    G3_Vtx((fx16)((x * co - y * si) / 4096), (fx16)((x * si + y * co) / 4096), 0);
+}
+static int p3dsFxSmooth(int t) { // 0..4096 -> eased 0..4096
+    if (t <= 0) return 0;
+    if (t >= 4096) return 4096;
+    return (int)(((s64)t * t / 4096) * (3 * 4096 - 2 * t) / 4096);
+}
+
+// One ring of the rainbow: n Gouraud strips between radii r[0] (outside) .. r[n] (inside), coloured col[0..n],
+// each strip with its own weight (alpha). The 16 segments go in 10 groups (single ones near the feet, which fade
+// out step by step); every (strip, group) is its own small draw (at most 18 vertices) with its own matrix (a 1/4096
+// step in depth), so the 60 fps in-between pairs each one and none of them moves its camera estimate.
+static void p3dsRainbowRing(int n, const s16 *r, const GXRgb *col, const u8 *w, int peak) {
+    static const u8 kFeet[10] = { 4, 8, 12, 15, 16, 16, 15, 12, 8, 4 };
+    static const u8 kFirst[11] = { 0, 1, 2, 3, 6, 8, 10, 13, 14, 15, 16 };
+    for (int s = 0; s < n; s++) {
+        for (int g = 0; g < 10; g++) {
+            int a = (peak * w[s] / 32) * kFeet[g] / 16 / 4096; // peak is alpha in 1/4096
+            if (a < 1) a = 1;
+            if (a > 30) a = 30;
+            G3_Translate(0, 0, 1); // a new matrix: ends the draw before this one
+            G3_PolygonAttr(GX_LIGHTMASK_NONE, GX_POLYGONMODE_MODULATE, GX_CULL_NONE, 7, a, GX_POLYGON_ATTR_MISC_FOG);
+            G3_Begin(GX_BEGIN_QUADS);
+            for (int k = kFirst[g]; k < kFirst[g + 1]; k++) {
+                s32 c0 = p3dsFxCos(k * 8), s0 = p3dsFxSin(k * 8), c1 = p3dsFxCos(k * 8 + 8), s1 = p3dsFxSin(k * 8 + 8);
+                s32 ro = r[s], ri = r[s + 1]; // pixels; G3_Scale(32) below, so a vertex is r * cos / 32
+                G3_Color(col[s]);
+                G3_Vtx((fx16)(ro * c0 / 32), (fx16)(ro * s0 / 32), 0);
+                G3_Color(col[s + 1]);
+                G3_Vtx((fx16)(ri * c0 / 32), (fx16)(ri * s0 / 32), 0);
+                G3_Vtx((fx16)(ri * c1 / 32), (fx16)(ri * s1 / 32), 0);
+                G3_Color(col[s]);
+                G3_Vtx((fx16)(ro * c1 / 32), (fx16)(ro * s1 / 32), 0);
+            }
+            G3_End();
+        }
+    }
+}
+
+// 0319: the soft rainbow. Same place and timing as 0305 (an arc 9 tiles north of the player, 1800 frames),
+// smooth: 16 segments, colours blended across the band, soft outer and inner edges, the feet
+// fading into the ground, a slow fade in and out, and sometimes a faint second bow with the colours reversed.
+// 70 small draws (110 with the second bow), the 0305 one was 6.
+static void p3dsRainbowSoftDraw(const VecFx32 *v) {
+    static const s16 kR[8] = { 118, 114, 110, 106, 102, 98, 94, 90 };
+    static const GXRgb kCol[8] = { GX_RGB(24, 4, 10), GX_RGB(31, 6, 6), GX_RGB(31, 17, 3), GX_RGB(31, 29, 7),
+        GX_RGB(9, 28, 9), GX_RGB(5, 19, 31), GX_RGB(13, 8, 30), GX_RGB(22, 11, 30) };
+    static const u8 kW[7] = { 12, 26, 32, 32, 32, 26, 15 };
+    static const s16 kR2[5] = { 148, 143, 138, 133, 128 };
+    static const GXRgb kCol2[5] = { GX_RGB(22, 11, 30), GX_RGB(5, 19, 31), GX_RGB(9, 28, 9), GX_RGB(31, 22, 5), GX_RGB(31, 6, 6) };
+    static const u8 kW2[4] = { 8, 11, 11, 8 };
+    int t = p3dsBowT, age = 1800 - t;
+    int env = p3dsFxSmooth(age * 4096 / 300) * p3dsFxSmooth(t * 4096 / 450) / 4096;
+    int peak = 14 * env; // in 1/4096
+    G3_MtxMode(GX_MTXMODE_POSITION_VECTOR);
+    G3_PushMtx();
+    G3_Identity();
+    G3_Translate(v->x, v->y, v->z);
+    G3_Scale(32 * FX32_ONE, 32 * FX32_ONE, 32 * FX32_ONE);
+    G3_TexImageParam(GX_TEXFMT_NONE, GX_TEXGEN_NONE, GX_TEXSIZE_S8, GX_TEXSIZE_T8, GX_TEXREPEAT_NONE, GX_TEXFLIP_NONE, GX_TEXPLTTCOLOR0_USE, 0);
+    if (p3dsBowDouble) {
+        p3dsRainbowRing(4, kR2, kCol2, kW2, peak);
+    }
+    p3dsRainbowRing(7, kR, kCol, kW, peak);
+    G3_Color(GX_RGB(31, 31, 31));
+    G3_PopMtx(1);
+}
+static unsigned p3dsSeasonCalls; /* every call; a gap means the scene was left */
+static void p3dsSeasonParticlesSoft(FieldSystem *fieldSystem, int season, int map) {
+    enum { MAX_PARTICLES = 9, LIFE = 168 };
+    static VecFx32 origin[MAX_PARTICLES];
+    static u32 seedOf[MAX_PARTICLES];
+    static unsigned frame, lastCall;
+    static int lastMap = -1, lastSeason = -1;
+    static const GXRgb kPetal[2][3] = { // tip, sides, base
+        { GX_RGB(31, 28, 29), GX_RGB(31, 20, 24), GX_RGB(27, 13, 19) },
+        { GX_RGB(31, 31, 31), GX_RGB(31, 25, 28), GX_RGB(29, 18, 23) }
+    };
+    static const GXRgb kLeaf[3] = { GX_RGB(29, 15, 4), GX_RGB(26, 7, 4), GX_RGB(30, 22, 6) };
+    static const int baseCount[] = { 5, 4, 6, 6 };
+    int count = baseCount[season];
+    if (season == SEASON_SPRING || season == SEASON_AUTUMN) { /* more petals and leaves on the wooded routes, in Floaroma Town (spring) and Eterna City (autumn) */
+        static const u16 kWood[] = { MAP_HEADER_ROUTE_203, MAP_HEADER_ROUTE_204_SOUTH, MAP_HEADER_ROUTE_204_NORTH, MAP_HEADER_ROUTE_205_NORTH, MAP_HEADER_ROUTE_212_NORTH,
+            MAP_HEADER_ROUTE_214, MAP_HEADER_ROUTE_215, MAP_HEADER_ROUTE_221, MAP_HEADER_ROUTE_229, MAP_HEADER_ROUTE_230 };
+        for (unsigned k = 0; k < sizeof kWood / sizeof kWood[0]; k++) if (kWood[k] == map) count = MAX_PARTICLES;
+        if (map == (season == SEASON_SPRING ? MAP_HEADER_FLOAROMA_TOWN : MAP_HEADER_ETERNA_CITY)) count = MAX_PARTICLES;
+    }
+    const BOOL entered = map != lastMap || season != lastSeason || lastCall + 1 != p3dsSeasonCalls;
+    lastCall = p3dsSeasonCalls;
+    if (entered) {
+        frame = 0;
+        lastMap = map;
+        lastSeason = season;
+        PSPNativeMemLog("[WEATHER] seasonal particles season %d map %d (soft)", season, map);
+    }
+    const int gustPhase = (frame + (unsigned)map * 53u) % 780;
+    const int gustRamp = gustPhase < 48 ? gustPhase : 96 - gustPhase;
+    const fx32 gustOffset = gustRamp > 0 ? gustRamp * (FX32_ONE / 12) : 0;
+    VecFx32 pv; MapObject_GetPosPtr(PlayerAvatar_GetMapObject(fieldSystem->playerAvatar), &pv); const VecFx32 *player = &pv;
+    NNS_G3dGeFlushBuffer();
+    G3_MtxMode(GX_MTXMODE_POSITION_VECTOR);
+    G3_TexImageParam(GX_TEXFMT_NONE, GX_TEXGEN_NONE, GX_TEXSIZE_S8, GX_TEXSIZE_T8, GX_TEXREPEAT_NONE, GX_TEXFLIP_NONE, GX_TEXPLTTCOLOR0_USE, 0);
+    for (int i = 0; i < count; i++) {
+        unsigned phase = frame + i * (LIFE / MAX_PARTICLES);
+        int age = phase % LIFE;
+        if (entered || age == 0) {
+            u32 seed = (phase / LIFE + i * 29u + map * 7u) * 2654435761u;
+            seedOf[i] = seed;
+            origin[i] = *player;
+            const int across = (i % 3 - 1) * 50 - 12;
+            const int depth = (i % 2 ? 32 : -32) - 4 + (i / 3 - 1) * 12;
+            origin[i].x += (across + (int)((seed >> 16) % 25) - 12) * FX32_ONE;
+            origin[i].z += (depth + (int)((seed >> 24) % 25) - 12) * FX32_ONE;
+            origin[i].y = TerrainCollisionManager_GetHeight(fieldSystem, player->y, origin[i].x, origin[i].z, NULL);
+            origin[i].y += (16 + (int)((seed >> 8) % 18)) * FX32_ONE;
+        }
+        const u32 seed = seedOf[i];
+        const int ph = (int)(seed >> 3) & 255, variant = (int)(seed >> 11);
+        // drift with the season's wind, sway side to side, fall at the season's speed
+        static const s16 kDrift[4] = { 512, 384, 1024, 320 }, kFall[4] = { 400, 256, 560, 448 }; // FX32 per frame / 4096 units
+        static const u8 kSwayPx[4] = { 7, 5, 9, 4 }, kSwayRate[4] = { 3, 2, 4, 2 };
+        VecFx32 pos = origin[i];
+        const int sway = p3dsFxSin(ph + age * kSwayRate[season]);
+        pos.x += gustOffset + age * (kDrift[season] * (FX32_ONE / 4096)) + sway * kSwayPx[season] * (FX32_ONE / 4096);
+        pos.z += p3dsFxCos(ph * 3 + age * kSwayRate[season]) * 3 * (FX32_ONE / 4096);
+        pos.y -= age * (kFall[season] * (FX32_ONE / 4096));
+        if (season == SEASON_SUMMER) {
+            pos.y += p3dsFxSin(ph + age * 5) * 2 * (FX32_ONE / 4096); // fluff bobs on the air
+        }
+        VecFx32 camera = p3dsCam(&pos);
+        // fade in and out, growing from half size
+        const int edge = age < LIFE / 2 ? age : LIFE - age;
+        int alpha = edge >= 20 ? 31 : 2 + edge * 29 / 20;
+        int size = edge >= 20 ? 4096 : 2048 + edge * 2048 / 20;
+        // turn: a slow spin, and for petals and leaves a tumble that shows the edge and then the back
+        const int spinDir = (seed & 1) ? 1 : -1;
+        const int spin = ph + spinDir * age * (season == SEASON_AUTUMN ? 2 : 1);
+        const s32 co = p3dsFxCos(spin), si = p3dsFxSin(spin);
+        s32 flip = 4096;
+        if (season == SEASON_SPRING || season == SEASON_AUTUMN) {
+            flip = p3dsFxCos(ph * 2 + age * (season == SEASON_AUTUMN ? 4 : 3));
+        }
+        const int back = flip < 0;
+        s32 sx = flip < 0 ? -flip : flip;
+        if (sx < 900) sx = 900; // never a zero-width sliver
+        const s32 u = FX16_ONE / 16 * size / 4096; // one pixel, scaled
+        G3_PushMtx();
+        G3_Identity();
+        G3_Translate(camera.x, camera.y, camera.z);
+        G3_Scale(16 * FX32_ONE, 16 * FX32_ONE, 16 * FX32_ONE);
+        G3_PolygonAttr(GX_LIGHTMASK_NONE, GX_POLYGONMODE_MODULATE, GX_CULL_NONE, 0, alpha, GX_POLYGON_ATTR_MISC_FOG);
+        G3_Begin(GX_BEGIN_QUADS);
+        if (season == SEASON_SPRING) { // a petal: a narrow base widening to a rounded tip, lighter at the tip
+            const GXRgb *pc = kPetal[variant & 1];
+            const int sh = back ? 27 : 32;
+            G3_Color(p3dsFxShade(pc[2], sh)); // the base: a triangle (the 4th corner repeats the 1st)
+            p3dsFxVtx(0, -2 * u, sx, co, si);
+            G3_Color(p3dsFxShade(pc[1], sh));
+            p3dsFxVtx(-2 * u, u, sx, co, si);
+            p3dsFxVtx(2 * u, u, sx, co, si);
+            G3_Color(p3dsFxShade(pc[2], sh));
+            p3dsFxVtx(0, -2 * u, sx, co, si);
+            G3_Color(p3dsFxShade(pc[1], sh)); // the rounded top, edge to edge with the base
+            p3dsFxVtx(-2 * u, u, sx, co, si);
+            G3_Color(p3dsFxShade(pc[0], sh));
+            p3dsFxVtx(-u, 3 * u, sx, co, si);
+            p3dsFxVtx(u, 3 * u, sx, co, si);
+            G3_Color(p3dsFxShade(pc[1], sh));
+            p3dsFxVtx(2 * u, u, sx, co, si);
+        } else if (season == SEASON_AUTUMN) { // a leaf: two halves, one in shadow, a dark stem line down the middle
+            const GXRgb lc = kLeaf[variant % 3];
+            const int sh = back ? 22 : 32;
+            G3_Color(p3dsFxShade(lc, sh + 4));
+            p3dsFxVtx(0, 4 * u, sx, co, si);
+            G3_Color(p3dsFxShade(lc, sh + 8));
+            p3dsFxVtx(-3 * u, u, sx, co, si);
+            G3_Color(p3dsFxShade(lc, sh - 10));
+            p3dsFxVtx(0, -3 * u, sx, co, si);
+            G3_Color(p3dsFxShade(lc, sh - 6));
+            p3dsFxVtx(0, 0, sx, co, si);
+            G3_Color(p3dsFxShade(lc, sh - 4));
+            p3dsFxVtx(0, 4 * u, sx, co, si);
+            G3_Color(p3dsFxShade(lc, sh - 6));
+            p3dsFxVtx(0, 0, sx, co, si);
+            G3_Color(p3dsFxShade(lc, sh - 10));
+            p3dsFxVtx(0, -3 * u, sx, co, si);
+            G3_Color(p3dsFxShade(lc, sh - 12));
+            p3dsFxVtx(3 * u, u, sx, co, si);
+            G3_Color(p3dsFxShade(lc, sh - 14));
+            p3dsFxVtx(-u / 3, -3 * u, sx, co, si); // the stem
+            p3dsFxVtx(u / 3, -3 * u, sx, co, si);
+            p3dsFxVtx(u / 3, -5 * u, sx, co, si);
+            p3dsFxVtx(-u / 3, -5 * u, sx, co, si);
+        } else if (season == SEASON_SUMMER) { // seed fluff: a small beige seed with a soft white tuft
+            G3_Color(GX_RGB(31, 31, 30));
+            p3dsFxVtx(-3 * u, u / 2, 4096, co, si);
+            p3dsFxVtx(3 * u, u / 2, 4096, co, si);
+            G3_Color(GX_RGB(28, 28, 24));
+            p3dsFxVtx(3 * u, -u / 2, 4096, co, si);
+            p3dsFxVtx(-3 * u, -u / 2, 4096, co, si);
+            G3_Color(GX_RGB(31, 31, 30));
+            p3dsFxVtx(-u / 2, 3 * u, 4096, co, si);
+            p3dsFxVtx(u / 2, 3 * u, 4096, co, si);
+            G3_Color(GX_RGB(28, 28, 24));
+            p3dsFxVtx(u / 2, -3 * u, 4096, co, si);
+            p3dsFxVtx(-u / 2, -3 * u, 4096, co, si);
+            G3_Color(GX_RGB(25, 22, 14));
+            p3dsFxVtx(0, u, 4096, co, si);
+            p3dsFxVtx(-u, 0, 4096, co, si);
+            p3dsFxVtx(0, -u, 4096, co, si);
+            p3dsFxVtx(u, 0, 4096, co, si);
+        } else { // a snowflake: three crossing bars, white at one end and pale blue at the other (light from one side)
+            for (int k = 0; k < 3; k++) {
+                const s32 bc = p3dsFxCos(spin + k * 43), bs = p3dsFxSin(spin + k * 43); // 43/256 ~ a sixth of a turn
+                const s32 L = 3 * u, W = u / 2 + 1;
+                G3_Color(GX_RGB(23, 27, 31));
+                G3_Vtx((fx16)((-L * bc - (-W) * bs) / 4096), (fx16)((-L * bs + (-W) * bc) / 4096), 0);
+                G3_Color(GX_RGB(31, 31, 31));
+                G3_Vtx((fx16)((L * bc - (-W) * bs) / 4096), (fx16)((L * bs + (-W) * bc) / 4096), 0);
+                G3_Vtx((fx16)((L * bc - W * bs) / 4096), (fx16)((L * bs + W * bc) / 4096), 0);
+                G3_Color(GX_RGB(23, 27, 31));
+                G3_Vtx((fx16)((-L * bc - W * bs) / 4096), (fx16)((-L * bs + W * bc) / 4096), 0);
+            }
+        }
+        G3_End();
+        G3_PopMtx(1);
+    }
+    G3_Color(GX_RGB(31, 31, 31));
+    frame++;
+}
+/* 0261/0319: once per field frame (P3DS_FollowerFrame) */
+static void p3dsSeasonFrame(FieldSystem *fieldSystem)
+{
+    static int day = -1, t;
+    p3dsSeasonCalls++;
+    if (!P3DS_WeatherFxCfg() || !fieldSystem || !fieldSystem->location || !fieldSystem->playerAvatar || !fieldSystem->saveData || !fieldSystem->unk_04 || !fieldSystem->unk_04->unk_0C) return;
+    static int amb; if (day < 0 || ++t >= 60) { t = 0; day = p3dsSeasonDay(NULL); amb = P3DS_CfgInt("ambient_weather", 0) != 0; }
+    const int map = fieldSystem->location->mapHeaderID, season = p3dsSeason(day);
+    if (!amb || !p3dsAmbientOutdoor(map) || (season == SEASON_WINTER && !p3dsSeasonHighland(map))) return;
+    if (!PlayerAvatar_GetMapObject(fieldSystem->playerAvatar)) return;
+    if (FieldOverworldState_GetWeather(SaveData_GetFieldOverworldState(fieldSystem->saveData)) != OVERWORLD_WEATHER_CLEAR
+        || ov5_021D5FE0(fieldSystem->unk_04->unk_0C) != OVERWORLD_WEATHER_CLEAR) return;
+    p3dsSeasonParticlesSoft(fieldSystem, season, map);
+}
 /* ---- 0301/0302/0303/0305 around the player: flyers, a drifting ghost, fish rings, eyes, shooting stars, a rainbow ---- */
 typedef struct { int on, sp, w, t, life, x0, z0, dir, h, kind; } P3DSFly;
 static P3DSFly p3dsFly[2]; /* 0 = bug or bird (texture slot 5), 1 = ghost (slot 6) */
-static int p3dsRipX, p3dsRipZ, p3dsRipT, p3dsEyeX, p3dsEyeZ, p3dsEyeT, p3dsStarX, p3dsStarZ, p3dsStarT, p3dsStarDir, p3dsBowT, p3dsWasRain;
+static int p3dsRipX, p3dsRipZ, p3dsRipT, p3dsEyeX, p3dsEyeZ, p3dsEyeT, p3dsStarX, p3dsStarZ, p3dsStarT, p3dsStarDir, p3dsWasRain;
 static void p3dsFlyKill(int k) { if (p3dsFly[k].on) { P3DS_WildFree(5 + k); PSPNativeMemLog("[LIFE] %s species %d gone", k ? "ghost" : "flyer", p3dsFly[k].sp); } p3dsFly[k].on = 0; }
 static void p3dsLifeReset(void) { p3dsFlyKill(0); p3dsFlyKill(1); p3dsRipT = p3dsEyeT = p3dsStarT = 0; p3dsParadeT = 0; }
 static int p3dsSpooky(int map)
@@ -1269,7 +1560,7 @@ static void p3dsLifeTick(FieldSystem *fieldSystem, MapObject *pl, int x, int z)
     const int wet = rain || (weather >= OVERWORLD_WEATHER_SNOWING && weather <= OVERWORLD_WEATHER_BLIZZARD);
     /* 0305: a rainbow when the rain stops in the daytime outdoors (one in two) */
     if (p3dsBowT > 0) p3dsBowT--;
-    else if (p3dsWasRain && !rain && !night && outdoor && p3dsLifeRand(2) == 0) { p3dsBowT = 1800; PSPNativeMemLog("[LIFE] a rainbow after the rain"); }
+    else if (p3dsWasRain && !rain && !night && outdoor && p3dsLifeRand(2) == 0) { p3dsBowT = 1800; p3dsBowDouble = p3dsLifeRand(3) == 0; PSPNativeMemLog("[LIFE] a rainbow after the rain%s", p3dsBowDouble ? " (double)" : ""); }
     p3dsWasRain = rain;
     /* 0301 flyer */
     P3DSFly *f = &p3dsFly[0];
@@ -1348,6 +1639,7 @@ static void p3dsLifeDraw(FieldSystem *fieldSystem, fx32 py, unsigned anim)
         const int t = p3dsBowT, left = 1800 - t, alpha = t < 150 ? 1 + t / 19 : left < 150 ? 1 + left / 19 : 9;
         MapObject *pl = PlayerAvatar_GetMapObject(fieldSystem->playerAvatar); VecFx32 pp; MapObject_GetPosPtr(pl, &pp);
         c.x = pp.x; c.z = pp.z - 9 * 16 * FX32_ONE; c.y = py;
+        if (P3DS_WeatherFxCfg()) { const VecFx32 v = p3dsCam(&c); p3dsRainbowSoftDraw(&v); return; } /* 0319 */
         p3dsFxAt(&c, 7, alpha, 1);
         for (int b = 0; b < 6; b++) { const s32 ro = 112 - b * 4, ri = ro - 4; G3_Color(kBand[b]); G3_Begin(GX_BEGIN_QUADS);
             for (int g = 0; g < 8; g++) { G3_Vtx((fx16)(ro * kC[g] / 16), (fx16)(ro * kS[g] / 16), 0); G3_Vtx((fx16)(ri * kC[g] / 16), (fx16)(ri * kS[g] / 16), 0);

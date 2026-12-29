@@ -296,9 +296,9 @@ sharp_game_text=0    (1 = every game text window, both screens, drawn at the 3DS
                       needs a scale mode (1.25X or FILL). SoulSilver's sharp text hook (0289) ported to bg_window.c. Off by default
                       on Platinum until it has been checked on hardware; toggling applies to text already on screen)
 mobile_pc=0          (1 = SoulSilver's Mobile PC: the settings Quick menu gets a "Boxes" tile that opens the game's own PC box
-                      app (Move Pokemon, like a Pokemon Center PC) from the field once you are in the Hall of Fame. Not in the
-                      Mystery Zone, Great Marsh, Pal Park or Distortion World. Reads the Hall of Fame flag only; writes nothing)
-mobile_pc_dev=0      (Debug: 1 = Mobile PC before the Hall of Fame, runtime only; never sets any flag)
+                      app (Move Pokemon, like a Pokemon Center PC) from the field, any time you have a Pokemon (no Hall of Fame
+                      needed since 2026-12-29). Not in the Mystery Zone, Great Marsh, Pal Park or Distortion World)
+mobile_pc_dev         (retired 2026-12-29, ignored: Mobile PC no longer waits for the Hall of Fame)
 wild_vis_alive=1     (default 1, the SoulSilver default in psp_ctru.c kCfgDefaults; 0 = off. 1 = visible wild Pokemon behave (SoulSilver): each has a pace, they look around, curious ones come over when
                       you stand still and stop next to you, lively ones step away when you come close, and they go home when the
                       time of day changes. Always on with wild_vis now: they never walk onto people, step aside when someone
@@ -309,13 +309,25 @@ wild_vis_cries=1     (default 1, SoulSilver default; 1 = visible wild Pokemon wi
                       over and tags along, parents come back for young ones, Abra teleports, Ditto drops its disguise, Hoothoot
                       hoots on the hour, night ghosts drift by, swarm species parade, shooting stars and rainbows. Pictures and
                       sounds only; the battle is the one the game would give for that species. Log [WILD] and [LIFE])
-town_life=0          (2026-12-14, SoulSilver 0309-0311. L+R+Y > PALS > Town life. 0 OFF, 1 ALL, 2 SHOPS, 3 PARTNER, 4 FESTIVALS.
+stereo_look=0        (2026-12-29, from SoulSilver. L+R+Y > LOOK > 3D look: overworld depth with the 3D slider up. 0 CLASSIC, 1 DEEP
+                      (real depth, nearest things at the screen), 2 POP (you at the screen, the ground in front pops out). Live)
+weather_fx=1         (2026-12-29, SoulSilver 0319. L+R+Y > LOOK > Weather look. 1 NEW: a soft rainbow after daytime rain (needs
+                      wild_vis_alive) and petals, seed fluff, leaves or snowflakes by season on clear days (needs ambient_weather).
+                      0 CLASSIC: the old rainbow, no particles. Live. Log [WEATHER], [LIFE])
+wild_mix=0           (2026-12-29, SoulSilver 0320/0321. L+R+Y > PLAY > Wild mix. 1 = a few of the rarest grass, cave, surf and
+                      Good/Super Rod slots get a Kanto, Johto or Hoenn Pokemon that fits the place: about 10% of grass encounters
+                      (5% surf/rod), 15% (10%/20%) after the Hall of Fame. Only slots whose own Pokemon also lives in another slot,
+                      so nothing goes missing. Never the Great Marsh, Trophy Garden, Unown rooms, Old Chateau or Poke Radar patches.
+                      The "Wild Pokemon here" list, visible wilds and DexNav show them too. Live. Log [WILDMIX])
+gpu_b_alpha=1        (2026-12-29, from SoulSilver. L+R+Y > BATTLE > Battle menu on GPU: the see-through battle menu on the touch screen
+                      is blended by the GPU, same colours as the CPU. 0 = CPU as before)
+town_life=1          (default 1 since 2026-12-29, SoulSilver's default; 2026-12-14, SoulSilver 0309-0311. L+R+Y > PALS > Town life. 0 OFF, 1 ALL, 2 SHOPS, 3 PARTNER, 4 FESTIVALS.
                       SHOPS: the Poke Mart doors stay shut from 10 PM to 4 AM ("MART CLOSED TILL 4 AM"; you just don't walk in,
                       nothing in the save changes). PARTNER: the following Pokemon has moods by weather, season and place, hops
                       and looks at things. FESTIVALS: on holiday dates (New Year, Valentine's, spring, summer, moon viewing,
                       Halloween, winter, the holidays) a toast, confetti or fireworks, and now and then a seasonal visible guest.
                       Applies within 4 s. Log [TOWN], [SHOP], [PARTNER], [EVENT])
-dexnav=0             (2026-12-14, SoulSilver 0313. L+R+Y > BATTLE > DexNav search. Needs wild_vis=1. Open "Wild Pokemon here"
+dexnav=1             (default 1 since 2026-12-29, SoulSilver's default: nothing happens until you tap a name; 2026-12-14, SoulSilver 0313. L+R+Y > BATTLE > DexNav search. Needs wild_vis=1. Open "Wild Pokemon here"
                       and tap a grass or cave Pokemon to search for it (a frame shows the searched one, the title shows the
                       chain); tap it again to stop. The next visible one that steps out on a map where it lives right now is that
                       species, 4-7 tiles away. Sneak up: running or cycling within 3 tiles makes it flee and the chain is lost.
@@ -323,7 +335,7 @@ dexnav=0             (2026-12-14, SoulSilver 0313. L+R+Y > BATTLE > DexNav searc
                       game's own egg move list and held items. Sometimes a brilliant one (sparkles, +1 perfect IV, egg move).
                       The boost is made by the game's own Pokemon_SetValue / CalcStats on the wild Pokemon before the battle;
                       the chain lives in sdmc:/3ds/platinum3ds/dexnav.txt, never in the save. Log [DEXNAV])
-daily_tasks=0        (2026-12-14, SoulSilver 0312. L+R+Y > PLAY > Daily tasks, page "Task list". 0 OFF, 1 ON, 2 TEST (tiny goals
+daily_tasks=1        (default 1 since 2026-12-29, SoulSilver's default; 2026-12-14, SoulSilver 0312. L+R+Y > PLAY > Daily tasks, page "Task list". 0 OFF, 1 ON, 2 TEST (tiny goals
                       to try it out), 3 SYNC (write tasks.txt on every change). Three goals a day and two a week: walk, battle
                       wild Pokemon or trainers, catch (any, a type, on a route), fish, plant berries, hatch eggs. Goals follow
                       your badges, so they are always doable. A finished goal pays an item (Heart Scale, PP Up, Rare Candy,

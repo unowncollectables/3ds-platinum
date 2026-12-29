@@ -430,9 +430,10 @@ static void topTouch(){u32*o=P3DS_GcResolveOut();if(o){gTouchN++;if(gHoldLazy&&g
 static void holdSync(){if(gHoldLazy){if(gHoldBuf)P3DS_GcResolveTo(gHoldBuf);gHoldLazy=0;}}
 extern "C" void P3DS_TopTouch(void){topTouch();}
 static int gcDirectV=-1;static int gcDirectCfg(){if(gcDirectV<0){gcDirectV=P3DS_CfgInt("gc_direct",1)!=0;PSPNativeMemLog("[GPUC] gc_direct=%d (GPU-composed field frames go to the screen without a CPU round trip)",gcDirectV);}return gcDirectV;}
+static unsigned shinyPulse(unsigned ms){const unsigned ph=ms%300;return ph<150?ph*6/150:(300-ph)*6/150;} /* 0..6 of 16 */
 static void drawShinyFlash(u32*img,u64 now){/* 0.9 s white pulses + twinkling sparkles where the wild foe stands */
  if(!shinyAt)return;const unsigned ms=(unsigned)((now-shinyAt)/CPU_TICKS_PER_MSEC);if(ms>900)return;topTouch();
- const unsigned ph=ms%300;const unsigned a=ph<150?ph*6/150:(300-ph)*6/150;/* 0..6 of 16 */
+ const unsigned a=shinyPulse(ms);
  if(a)for(int i=0;i<256*192;i++){u32 d=img[i];img[i]=(d&0xFF000000u)|((((d&255)*(16-a))+255*a)>>4)|(((((d>>8)&255)*(16-a)+255*a)>>4)<<8)|(((((d>>16)&255)*(16-a)+255*a)>>4)<<16);}
  static const signed char sx[7]={-22,14,26,-8,4,-28,20},sy[7]={-18,-26,6,10,-34,0,22};
  for(int k=0;k<7;k++){const int on=((int)ms/90+k)%3;if(!on)continue;const int cx=188+sx[k],cy=62+sy[k],r=on==1?2:4;
@@ -479,6 +480,9 @@ static void blitScaled(u8 *fb, unsigned fbw, const u32 *src, unsigned W, unsigne
 extern "C" int P3DS_ScaleMode(void);
 extern "C" int P3DS_GpuInit(void);
 extern "C" void P3DS_GpuPresent(const u32*,const u32*,int,int,const u32*,int nativeField=0,int fixedScreens=0);
+extern "C" const u32*P3DS_AppBase;
+/* How the last game frame filled the top screen: the settings and online screens keep the same picture behind them (Native wide). */
+static int gTopField,gTopFixed;
 /* Stereo (slider): the 3D layer (NativeFrame) is shifted per eye before compositing engine A, so the 3D scene
    sits behind the screen while 2D BG/OBJ stay at screen depth. Left eye: 3D content moved left by d. */
 /* Debug: hold L+R and press X to dump the 3D layer and both composited screens as BMPs to sdmc:/3ds/platinum3ds/. */
@@ -1095,12 +1099,16 @@ static void wideFill(const u32*C){static bool clampOn[2];static const char*lastN
    8 edge pixels match that background, the strip shows the background (panels such as the text box just end at the
    edge); otherwise, if one colour fills >= 75% of the row (the red header band), the strip continues that colour;
    otherwise the background. Recomputed only when the picture changes. */
-static u32 wtBuf[64*192];static void wideTile(const u32*C){
+/* 2026-12-22: the grid paper goes on through the Native wide margins too (gpuscale.c paperLines). Line phases are DS x mod P / y mod Q;
+   Y0 = the first row from which everything below is paper on that side. */
+extern "C" {extern int P3DS_InWideKind,P3DS_PaperOn,P3DS_PaperP,P3DS_PaperQ,P3DS_PaperY0[2];extern unsigned long long P3DS_PaperV,P3DS_PaperH;extern u32 P3DS_PaperLine;}
+static u32 wtBuf[64*192];static int wtPaper;static void wideTile(const u32*C){P3DS_PaperOn=wtPaper;
  {static u32 lastH=1;u32 h=2166136261u;for(int k=0;k<256*192;k+=7)h=(h^C[k])*16777619u;if(h==lastH){memcpy(P3DS_WideFillBuf,wtBuf,sizeof wtBuf);return;}lastH=h;}
- enum{NT=9};u32 tc[NT];int nt=0;
+ P3DS_PaperOn=wtPaper=0;
+ enum{NT=12};u32 tc[NT];int nt=0;
  {static u32 col[96];static unsigned n[96];int k=0;for(int i=0;i<256*192;i+=3){const u32 c=C[i]&0xFFFFFF;int j=0;while(j<k&&col[j]!=c)j++;if(j<k)n[j]++;else if(k<96){col[k]=c;n[k]=1;k++;}}
   for(;nt<NT;nt++){int b=-1;for(int j=0;j<k;j++)if(n[j]&&(b<0||n[j]>n[b]))b=j;if(b<0)break;tc[nt]=col[b];n[b]=0;}}
- if(!nt)return;const u32 dom=tc[0];
+ if(!nt)return;u32 dom=tc[0];
  static u16 cp[NT][256],rp[NT][192];memset(cp,0,sizeof cp);memset(rp,0,sizeof rp);
  for(int y=0;y<192;y++)for(int x=0;x<256;x++){const u32 c=C[y*256+x]&0xFFFFFF;for(int k=1;k<nt;k++)if(c==tc[k]){cp[k][x]++;rp[k][y]++;break;}}
  /* evenly spaced isolated peaks of one colour = grid lines; returns the spacing and the line phases */
@@ -1110,14 +1118,25 @@ static u32 wtBuf[64*192];static void wideTile(const u32*C){
   int d=999;for(int i=1;i<nx;i++)if(px[i]-px[i-1]>=4&&px[i]-px[i-1]<d)d=px[i]-px[i-1];if(d>64)continue;bool ok=true;for(int i=1;i<nx;i++)ok&=(px[i]-px[i-1])%d==0;if(!ok||nx<=bestN)continue;
   bestN=nx;lineC=tc[k];P=d;vph=0;for(int i=0;i<nx;i++)vph|=1ull<<(px[i]%d);
   Q=1;hph=0;if(ny>=2){int e=999;for(int i=1;i<ny;i++)if(py[i]-py[i-1]>=4&&py[i]-py[i-1]<e)e=py[i]-py[i-1];bool o2=e<=64;for(int i=1;i<ny&&o2;i++)o2=(py[i]-py[i-1])%e==0;if(o2){Q=e;for(int i=0;i<ny;i++)hph|=1ull<<(py[i]%e);}}}
+ /* A page whose panels hide most of the grid (AREA: one free line) shows too few lines to measure. Every Pokedex page has the same paper:
+    lines every 40 px, at x 27 and y 4. Accept it when a colour sits on those lines and almost nowhere else (full-width bands aside). */
+ if(!bestN&&P3DS_InWideKind==2)for(int k=1;k<nt&&!bestN;k++){int hit=0,all=0;
+  for(int y=0;y<192;y++){if(rp[k][y]>=128)continue;all+=rp[k][y];if(y%40==4)hit+=rp[k][y];else for(int x=27;x<256;x+=40)hit+=(C[y*256+x]&0xFFFFFF)==tc[k];}
+  if(hit>=100&&hit*10>=all*7){bestN=1;lineC=tc[k];P=Q=40;vph=1ull<<27;hph=1ull<<4;}}
+ /* the paper is what lies beside its upright lines, even when a big panel (a map) has more pixels of one colour */
+ if(P>1){u32 v=dom;int n=0;for(int y=0;y<192;y++)for(int x=1;x<255;x++)if(((vph>>(x%P))&1)&&(C[y*256+x]&0xFFFFFF)==lineC)for(int d=-1;d<2;d+=2){const u32 c=C[y*256+x+d]&0xFFFFFF;if(c==lineC)continue;if(!n)v=c;n+=c==v?1:-1;}dom=v;}
  {static int lp=-1,lq=-1;if(P!=lp||Q!=lq){lp=P;lq=Q;PSPNativeMemLog("[WIDE] tiled strips: grid %d x %d (line colour %06x, background %06x)",P,Q,(unsigned)lineC,(unsigned)dom);}}
  auto bg=[&](int x,int y)->u32{const int fx=((x%P)+P)%P,fy=((y%Q)+Q)%Q;return (P>1&&((vph>>fx)&1))||(Q>1&&((hph>>fy)&1))?lineC:dom;};
+ int paper0[2]={0,0};
  for(int y=0;y<192;y++){const u32*r=C+y*256;
   u32 rm=0;unsigned rn=0;{u32 col[24];unsigned n[24];int k=0;for(int x=0;x<256;x++){const u32 c=r[x]&0xFFFFFF;int j=0;while(j<k&&col[j]!=c)j++;if(j<k)n[j]++;else if(k<24){col[k]=c;n[k]=1;k++;}}for(int j=0;j<k;j++)if(n[j]>rn){rn=n[j];rm=col[j];}}
-  for(int side=0;side<2;side++){int ok=0;for(int i=0;i<8;i++){const int x=side?248+i:i;ok+=(r[x]&0xFFFFFF)==bg(x,y);}
-   bool end=true;for(int i=0;i<4;i++){const u32 c=r[side?252+i:i]&0xFFFFFF;end&=c!=dom&&c!=lineC;} /* the band itself reaches the edge (no background beyond a panel) */
-   const bool row=ok<6&&rn*4>=256*3&&rm!=dom&&end; /* a panel on the background colour: background */
-   for(int i=0;i<32;i++){const int x=side?256+i:-32+i;const u32 c=row?rm:bg(x,y);wtBuf[y*64+side*32+i]=((c&255)<<24)|(((c>>8)&255)<<16)|(((c>>16)&255)<<8)|0xFF;}}}
+  const u32 e0=r[0]&0xFFFFFF;const bool band=e0!=dom&&e0!=bg(0,y)&&(r[1]&0xFFFFFF)==e0&&(r[254]&0xFFFFFF)==e0&&(r[255]&0xFFFFFF)==e0; /* one colour at both ends: a full-width band (a header's edge or shadow) */
+  for(int side=0;side<2;side++){
+   bool end=true;for(int i=0;i<2;i++){const u32 c=r[side?254+i:i]&0xFFFFFF;end&=c!=dom&&c!=lineC;} /* the band itself reaches the edge (no background beyond a panel) */
+   const bool row=rn*4>=256*3&&rm!=dom&&end; /* a panel on the background colour: background */
+   if(row||band)paper0[side]=y+1;
+   for(int i=0;i<32;i++){const int x=side?256+i:-32+i;const u32 c=row?rm:band?e0:bg(x,y);wtBuf[y*64+side*32+i]=((c&255)<<24)|(((c>>8)&255)<<16)|(((c>>16)&255)<<8)|0xFF;}}}
+ if(P>1&&Q>1&&P<=64&&Q<=64){P3DS_PaperP=P;P3DS_PaperQ=Q;P3DS_PaperV=vph;P3DS_PaperH=hph;P3DS_PaperLine=lineC;P3DS_PaperY0[0]=paper0[0];P3DS_PaperY0[1]=paper0[1];P3DS_PaperOn=wtPaper=1;}
  memcpy(P3DS_WideFillBuf,wtBuf,sizeof wtBuf);}
 /* ss3ds: default 0. SoulSilver's intro movie, summary screens and title put panels and 3D at the screen edges, so
    the continued background strips showed cut-off panels and mismatched pieces; outside the overworld the DS picture
@@ -1174,6 +1193,9 @@ static int wideScreensV=-1;static int wideScreensCfg(){if(wideScreensV<0){wideSc
    WC_ComposeObjStrips, only the lines they cover) are drawn on top of them. Needs wide view + 1.25x scale. */
 static int wideBoxV=-1;static int wideBoxCfg(){if(wideBoxV<0){wideBoxV=P3DS_CfgInt("wide_boxes",0)!=0;PSPNativeMemLog("[WIDE] wide_boxes=%d (Platinum-style HP boxes at the screen edges)",wideBoxV);}return wideBoxV;}
 extern "C" int P3DS_WideBoxExtra(void){static int lg=-1;const int e=(wideBoxCfg()&&wideCfg>0&&P3DS_ScaleMode()==1)?32:0;if(e!=lg){lg=e;PSPNativeMemLog("[WIDE] HP box offset for new battles: %d px (wide_boxes=%d wide=%d scale=%d)",e,wideBoxV,wideCfg,P3DS_ScaleMode());}return e;}
+extern "C" {extern u32 P3DS_BattleEdge[2][192];extern int P3DS_BattleEdgeOn;} /* gpuscale.c: the backdrop's own colour at the outer end of each strip row */
+static u32 wnEdge[2][192];static u8 wnPlat[2][192];
+static void battleGround(int);static void battleEdges();static void shinySides(u64);
 static int wnOverlayDirty; /* the HP-box overlay drew into P3DS_WideFillBuf last frame: wideNative must redraw (a reused strip kept the old sprite pixels stuck on the side) */
 static void wideBoxOverlay(){wnOverlayDirty=0;static WcPlan plan;static u32 st[64*192];static unsigned nF,nL,nPx;
  const u8*R=(const u8*)PSPNative_GfxRegisters;
@@ -1317,6 +1339,7 @@ static u8 wnUnres[64*192];static u32 wnClean[64*192];static int wnCleanOk;static
  /* BLDCNT brighten / darken (effect 2/3, BLDY) on the 1st-target layers / backdrop, like the centre. A fade that targets
     BG0 is applied to the whole strip by gpuscale strips() instead (wide_fadefix), so it is not done twice. */
  const u16 bc=*(const u16*)(R+0x50);unsigned bY=*(const u16*)(R+0x54)&31;if(bY>16)bY=16;const int bEff=(!(bc&1)&&((bc>>6)&3)>=2&&bY)?(int)((bc>>6)&3):0;
+ memset(wnPlat,0,sizeof wnPlat);
  for(int y=0;y<192;y++)for(int side=0;side<2;side++){u32*o=P3DS_WideFillBuf+y*64+side*32;u32 done=0;const int x0=side?256:-32;u8 lay[32];
   const unsigned wmE=winEdge(y,side);
   /* 2026-11-04: a black front layer at the picture's edge (battle intro band, black frames) continues into the strip row, like
@@ -1333,14 +1356,46 @@ static u8 wnUnres[64*192];static u32 wnClean[64*192];static int wnCleanOk;static
      trow=vram+((l.charb+(me&0x3FF)*(l.bpp8?64:32)+fy*(l.bpp8?8:4))&0x7FFFF);}
     unsigned fx=(unsigned)lx&7;if(hf)fx=7-fx;unsigned ci;if(l.bpp8)ci=trow[fx];else{u8 b=trow[fx>>1];ci=(fx&1)?b>>4:b&15;}
     (void)wm;if(!ci)continue;
+    if(l.bpp8&&(me&0x3FF)>=608&&ci>=0x71&&ci<=0x7F&&(side?xi>=24:xi<8)&&order[oi]==3)wnPlat[side][y]=1;
     if(l.extSlot>=0){u16 cc=*(const u16*)(ext+l.extSlot*0x2000+((me>>12)*256+ci)*2);u32 r=cc&31,g=(cc>>5)&31,b=(cc>>10)&31;o[xi]=(((r<<3)|(r>>2))<<24)|(((g<<3)|(g>>2))<<16)|(((b<<3)|(b>>2))<<8)|0xFF;}
     else o[xi]=lutBg[l.bpp8?ci:((me>>12)*16+ci)];
     done|=1u<<xi;lay[xi]=(u8)order[oi];}}
   for(int xi=0;xi<32;xi++){wnUnres[y*64+side*32+xi]=!(done&(1u<<xi));if(!(done&(1u<<xi))){o[xi]=bd;lay[xi]=5;}}
   if(bEff){for(int xi=0;xi<32;xi++)if(bc&(1u<<lay[xi])){u32 c=o[xi];unsigned r=c>>24,g=(c>>16)&255,b=(c>>8)&255;
     if(bEff==2){r+=(255-r)*bY/16;g+=(255-g)*bY/16;b+=(255-b)*bY/16;}else{r-=r*bY/16;g-=g*bY/16;b-=b*bY/16;}o[xi]=(r<<24)|(g<<16)|(b<<8)|0xFF;}}}
+ if(P3DS_InBattle){if(no)battleGround(order[no-1]);battleEdges();}
  memcpy(wnClean,P3DS_WideFillBuf,sizeof wnClean);wnCleanOk=1;
  wnUs+=(unsigned)((svcGetSystemTick()-t0)/CPU_TICKS_PER_USEC);if(++wnN==600){PSPNativeMemLog("[WIDE] wide_menus avg %u us/frame | layers in strips 0:%u 1:%u 2:%u 3:%u 4:%u",wnUs/600,wnLay[0],wnLay[1],wnLay[2],wnLay[3],wnLay[4]);wnUs=wnN=0;memset(wnLay,0,sizeof wnLay);}
+}
+/* 2026-12-22: the game's battle art (BG3) stops at DS line 160, behind the text box. Beside the box nothing covered the lines below,
+   so both sides (and the band under the picture in Native wide) were black. Carry the last ground lines down in one flat colour, the
+   same on both sides. Only while another layer (the text box) covers the end of the picture: with no box the centre is black there too. */
+/* 2026-12-22: the shiny flash (drawShinyFlash) only whitened the 256 px picture; its sides stayed dark, so the flash was a box. */
+static void shinySides(u64 now){
+ if(!shinyAt||!P3DS_InBattle)return;const unsigned ms=(unsigned)((now-shinyAt)/CPU_TICKS_PER_MSEC);if(ms>900)return;
+ const unsigned a=shinyPulse(ms);if(!a)return;
+ auto white=[a](u32 c){u32 o=255;for(int k=8;k<32;k+=8)o|=((((c>>k)&255)*(16-a)+255*a)>>4)<<k;return o;};
+ for(int k=0;k<2;k++)for(int i=0;i<192;i++)P3DS_BattleEdge[k][i]=white(P3DS_BattleEdge[k][i]);
+ for(int i=0;i<64*192;i++)P3DS_WideFillBuf[i]=white(P3DS_WideFillBuf[i]);
+ wnOverlayDirty=1; /* the next frame starts from the kept copy again */
+}
+/* The colour the Native wide margins continue on the corners without an HP box. The game paints the platforms into BG3 (tiles 608 and up,
+   256-colour index 0x71-0x7F, as gpucomp.c knows them): rows where one reaches the end of the strip take the nearest row without. */
+static void battleEdges(){
+ for(int side=0;side<2;side++){
+  for(int y=0;y<192;y++){const u32*p=P3DS_WideFillBuf+y*64+(side?48:0);unsigned r=0,g=0,b=0;for(int x=0;x<16;x++){r+=p[x]>>24;g+=(p[x]>>16)&255;b+=(p[x]>>8)&255;}
+   wnEdge[side][y]=((r/16)<<24)|((g/16)<<16)|((b/16)<<8)|255u;}
+  for(int y=0;y<192;y++)if(wnPlat[side][y])for(int d=1;d<192;d++){const int up=y-d,dn=y+d;
+   if(dn<192&&!wnPlat[side][dn]){wnEdge[side][y]=wnEdge[side][dn];break;}if(up>=0&&!wnPlat[side][up]){wnEdge[side][y]=wnEdge[side][up];break;}}}
+}
+static void battleGround(int art){
+ int y0=192;while(y0>0){bool open=true;for(int x=0;x<64&&open;x++)open=wnUnres[(y0-1)*64+x]!=0;if(!open)break;y0--;}
+ if(y0<144||y0>=192)return;
+ for(int side=0;side<2;side++){u16 c;const int l=edgeBgTop(176,side,4,&c);if(l<0||l==art)return;}
+ unsigned r=0,g=0,b=0;const u32*src=P3DS_WideFillBuf+(y0-4)*64;
+ for(int i=0;i<4*64;i++){r+=src[i]>>24;g+=(src[i]>>16)&255;b+=(src[i]>>8)&255;}
+ const u32 c=((r/256)<<24)|((g/256)<<16)|((b/256)<<8)|255u;
+ for(int i=y0*64;i<192*64;i++)P3DS_WideFillBuf[i]=c;
 }
 /* run 57 stereo_strength (menu "3D STRENGTH"): 0 = 1x (original, 6 DS px per eye at full slider), 1 = 1.5x, 2 = 2x.
    Scales the per-vertex parallax of the whole 3D world (overworld billboards/NPCs are 3D, so they follow) and the
@@ -1526,7 +1581,7 @@ static const MItem mItems[]={
  {"RESET_SKIP_INTRO","reset_skip_intro",2,{"OFF","ON"}},{"SELECT_RESET","select_reset",2,{"OFF","ON"}},
  /* run 121 SoulSilver ports 109..113: speed tweaks, FAST 3D, audio style/stall fade (risky ones default OFF) */
  {"SPEED_TWEAKS","fps_tweaks",7,{"OFF","L2","L3","L4","L5","L6","L7"}},{"G3_SHARP","g3_sharp",4,{"OFF","SHARP","FAST 3D","FAST AUTO"}},
- {"AUDIO_STYLE","audio_limiter",4,{"OFF","CLEAN","LIGHT","DS RAW"}},{"AUDIO_STALLFADE","audio_stallfade",2,{"OFF","ON"}},{"AUDIO_GAIN","audio_gain",7,{"4","5","6","7","8","9","10"}},
+ {"AUDIO_STYLE","audio_limiter",4,{"OFF","CLEAN","LIGHT","DS RAW"}},{"AUDIO_STALLFADE","audio_stallfade",2,{"OFF","ON"}},{"VOLUME","audio_gain",7,{"55","70","85","100","115","130","145"}},
  /* run 122 Batch 2: stereo depth lock, export save action */
  {"STEREO_DEPTH","stereo_depth",2,{"FLAT","DEPTH"}},{"EXPORT_SAVE","save_export",2,{"A: EXPORT","EXPORT ON CLOSE"}},
  /* run 123 Batch 3: type hint, ribbons, celebrate, achievements toasts, tracker, pm shortcuts (risky/default OFF) */
@@ -1536,10 +1591,10 @@ static const MItem mItems[]={
  {"DMG_CHECK","dmg_check",2,{"OFF","ON"}},{"HUNT_STATS","hunt_stats",2,{"OFF","ON"}},
  /* 124: SoulSilver 0289 sharp game text (default OFF on Platinum until tested) */
  {"SHARP_GAME_TEXT","sharp_game_text",2,{"OFF","ON"}},
- /* 125..126: SoulSilver 0293 Mobile PC (quick menu Boxes tile after the Hall of Fame; dev skips that gate at runtime only) */
+ /* 125..126: SoulSilver 0293 Mobile PC (quick menu Boxes tile; 2026-12-29: no Hall of Fame needed, so mobile_pc_dev is retired) */
  {"MOBILE_PC","mobile_pc",2,{"OFF","ON"}},{"MOBILE_PC_DEV","mobile_pc_dev",2,{"OFF","ON"}},
  /* 127: SoulSilver 0298-0300 Black 2 animated sprites (needs b2sprites.bin from the builder) */
- {"B2_SPRITES","b2_sprites",4,{"OFF","ON","ON BACK 1.5X","ON BACK 1X"}}, /* 2026-12-02: 1-3 also pick the battle back sprite size (b2sprites.c) */
+ {"B2_SPRITES","b2_sprites",4,{"OFF","ON","BACK 1.5X","BACK 1X"}}, /* 2026-12-02: 1-3 also pick the battle back sprite size (b2sprites.c) */
  /* 128..129: SoulSilver 0294-0297 virtual GBA slot (p3ds_slot2.c): Migrate from / Pal Park, GBA-slot wild Pokemon */
  {"GBA_SLOT","slot2",2,{"OFF","ON"}},{"GBA_PAK","slot2_pak",6,{"1","2","3","4","5","6"}},
  /* 130..131: SoulSilver 0281-0283 visible wilds life (p3ds_follower.h), default OFF */
@@ -1560,6 +1615,11 @@ static const MItem mItems[]={
     dexnav (SS 0313, p3ds_dexnav.h): search from "Wild Pokemon here". daily_tasks (SS 0312, tasks.c): OFF / ON / TEST (tiny goals) /
     SYNC (write tasks.txt on every change); page "Daily tasks" in the PLAY tab. */
  {"TOWN_LIFE","town_life",5,{"OFF","ALL","SHOPS","PARTNER","FESTIVALS"}},{"DEXNAV","dexnav",2,{"OFF","ON"}},{"DAILY_TASKS","daily_tasks",4,{"OFF","ON","TEST","SYNC"}},
+ /* 142..143: third SoulSilver sync (2026-12-29). gpu_b_alpha (gpucomp.c, default ON): the see-through battle menu blend on the touch
+    screen is composed on the GPU, same colours as the CPU. stereo_look (g3soft.cpp stLatch, default CLASSIC): overworld 3D depth. */
+ {"BATTLE_MENU_ON_GPU","gpu_b_alpha",2,{"OFF","ON"}},{"3D_LOOK","stereo_look",3,{"CLASSIC","DEEP","POP"}},
+ /* 144..145: SoulSilver 0319 Weather look (default NEW) and 0320 Wild mix (default OFF); the game side is in p3ds_follower.h / wild_encounters.c */
+ {"WEATHER_LOOK","weather_fx",2,{"CLASSIC","NEW"}},{"WILD_MIX","wild_mix",2,{"OFF","ON"}},
 };
 #define MENU_N ((int)(sizeof mItems/sizeof mItems[0]))
 extern "C" {int P3DS_B2Cfg(void);void P3DS_B2SetCfg(int);void P3DS_Slot2SetPak(int);}
@@ -1634,7 +1694,13 @@ static int bmV=-1;static int bmCfg(){if(bmV<0){bmV=P3DS_CfgInt("bottom_menu",1)!
 static int menuBtnV=-1;static int menuBtnCfg(){if(menuBtnV<0){menuBtnV=P3DS_CfgInt("menu_button",1);if(menuBtnV<0||menuBtnV>2)menuBtnV=1;PSPNativeMemLog("[BTN] menu_button=%d",menuBtnV);}return menuBtnV;}
 static const char*const kCheatKey[6]={"cheat_money","cheat_catch","cheat_shiny","cheat_eggs","cheat_exp","cheat_candy"};static int cheatV[6]={-1,-1,-1,-1,-1,-1};
 extern "C" int P3DS_Cheat(int k){if(k<0||k>5)return 0;if(cheatV[k]<0){int v=P3DS_CfgInt(kCheatKey[k],0);cheatV[k]=v<0||v>(k==4?2:1)?0:v;if(cheatV[k])PSPNativeMemLog("[CHEAT] %s=%d",kCheatKey[k],cheatV[k]);}return cheatV[k];}
-static const int kGenDef[]={1,1,0,1,1,1,1,1,1,1,1,1,1,0,2,0,0,0,1,1024,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,0,0,1,1,1,1,1,0,1,0,1,0,1,0,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,3,1,7,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0};static int genV[sizeof kGenDef/sizeof kGenDef[0]];static bool genInit;
+extern "C" {int P3DS_GcBAlphaCfg(void);void P3DS_GcBAlphaSet(int);} /* gpucomp.c gpu_b_alpha */
+/* SoulSilver 0319/0320: read by the field code every frame / before every wild table; live from the menu */
+static int weatherFxV=-1;extern "C" int P3DS_WeatherFxCfg(void){if(weatherFxV<0){weatherFxV=P3DS_CfgInt("weather_fx",1)!=0;PSPNativeMemLog("[WEATHER] weather_fx=%d",weatherFxV);}return weatherFxV;}
+static int wildMixV=-1;extern "C" int P3DS_WildMixCfg(void){if(wildMixV<0){wildMixV=P3DS_CfgInt("wild_mix",0)!=0;PSPNativeMemLog("[WILDMIX] wild_mix=%d",wildMixV);}return wildMixV;}
+/* stereo_look 0 CLASSIC (default) / 1 DEEP / 2 POP: read by g3soft.cpp once per 3D frame (P3DS_G3BeginFrame); live from the menu */
+static int stereoLookV=-1;extern "C" int P3DS_StereoLookCfg(void){if(stereoLookV<0){int v=P3DS_CfgInt("stereo_look",0);stereoLookV=v<0||v>2?0:v;PSPNativeMemLog("[STEREO] stereo_look=%d (0 CLASSIC, 1 DEEP, 2 POP)",stereoLookV);}return stereoLookV;}
+static const int kGenDef[]={1,1,0,1,1,1,1,1,1,1,1,1,1,0,2,0,0,0,1,1024,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,0,0,1,1,1,1,1,0,1,0,1,0,1,0,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,3,1,7,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,0,0,0,1,0,1,1,0,1,0};static int genV[sizeof kGenDef/sizeof kGenDef[0]];static bool genInit;
 static int genGet(int g){if(!genInit){genInit=true;for(int k=0;k<(int)(sizeof kGenDef/sizeof kGenDef[0]);k++){int v=P3DS_CfgInt(mItems[33+k].key,kGenDef[k]);if(!strcmp(mItems[33+k].key,"log_max_kb"))v=v<=0?0:v<=512?1:v<=1024?2:3;if(!strcmp(mItems[33+k].key,"fps_tweaks"))v=v<=0?0:v>=2&&v<=7?v-1:0;
    if(!strcmp(mItems[33+k].key,"audio_gain")){static const int kG[7]={4,5,6,7,8,9,10};int b=6;for(int t=0;t<7;t++)if(abs(kG[t]-v)<abs(kG[b]-v))b=t;v=b;}
    if(v<0)v=0;if(v>=mItems[33+k].n)v=mItems[33+k].n-1;genV[k]=v;}}return genV[g];}
@@ -1648,7 +1714,7 @@ static void menuSet(int i,int v){if(i>=33){genGet(0);genV[i-33]=v;static const i
   if(!strcmp(mItems[i].key,"slot2_pak")){P3DS_Slot2SetPak(v);return;}
   if(!strcmp(mItems[i].key,"b2_sprites")){P3DS_B2SetCfg(v);return;}
   if(!strcmp(mItems[i].key,"mobile_pc")){P3DS_MobilePcSetCfg(v);return;}
-  if(!strcmp(mItems[i].key,"mobile_pc_dev")){P3DS_MobilePcSetDev(v);return;}
+  if(!strcmp(mItems[i].key,"mobile_pc_dev"))return; /* retired: no Hall of Fame gate; row in no tab, key ignored */
   if(!strcmp(mItems[i].key,"sharp_game_text")){sharpGameV=v!=0;PSPNativeMemLog("[GTEXT] sharp_game_text -> %d",v);}
   if(!strcmp(mItems[i].key,"g3_sharp")){G3G_SetSharp(v);P3DS_CfgWrite("g3_sharp",v);return;}
   if(!strcmp(mItems[i].key,"audio_limiter")){P3DS_SetAudioLimiter(v);P3DS_CfgWrite("audio_limiter",v);return;}
@@ -1667,6 +1733,10 @@ static void menuSet(int i,int v){if(i>=33){genGet(0);genV[i-33]=v;static const i
   if(!strcmp(mItems[i].key,"fps60_battle")){P3DS_SetFps60Battle(v);return;}
   if(!strcmp(mItems[i].key,"dexnav")){P3DS_DexNavSetCfg(v);return;}
   if(!strcmp(mItems[i].key,"daily_tasks")){P3DS_TasksSetOn(v);return;}
+  if(!strcmp(mItems[i].key,"gpu_b_alpha")){P3DS_GcBAlphaSet(v);return;}
+  if(!strcmp(mItems[i].key,"stereo_look")){stereoLookV=v<0||v>2?0:v;PSPNativeMemLog("[STEREO] stereo_look=%d from settings (live, next 3D frame)",stereoLookV);return;}
+  if(!strcmp(mItems[i].key,"weather_fx")){weatherFxV=v!=0;PSPNativeMemLog("[WEATHER] weather_fx=%d from settings (live)",weatherFxV);return;}
+  if(!strcmp(mItems[i].key,"wild_mix")){wildMixV=v!=0;PSPNativeMemLog("[WILDMIX] wild_mix=%d from settings (live)",wildMixV);return;}
   if(!strcmp(mItems[i].key,"town_life")){PSPNativeMemLog("[TOWN] town_life=%d from settings (applies within 4 s)",v);return;}
   return;}if(i>=27&&i<33)cheatV[i-27]=v;switch(i){case 0:fpsOn=v!=0;break;case 1:wideCfg=v;break;case 2:P3DS_SetScaleMode(v);break;case 3:P3DS_SetCstickMode(v);break;
   case 4:P3DS_CtlZl=v;if(!v){extern volatile int P3DS_RunToggle;P3DS_RunToggle=0;}break;case 5:P3DS_CtlZr=v;break;case 6:P3DS_CtlCp=v;break;case 7:wideFxV=v;break;case 8:P3DS_SetLogLevel(v?2:1);break;
@@ -1756,8 +1826,8 @@ static const char*settingHelp(const char*k){static const char*const H[][2]={
 static const ATab kTabs[]={
  {"Video",16,{0,1,71,2,124,127,10,20,9,64,42,59,60,67,61,62},{"FPS counter","Wide view","Wide menu layouts","Scale","Sharp game text","Black 2 sprites","3D strength","Battle 3D depth","Camera zoom","Time-of-day tint",
   "Weather in strips","Distortion 3D depth","Distortion debris","Distortion camera roll","Uneasy Pok\xe9mon","Distant cry"}},
- {"Game",18,{22,69,70,58,25,26,23,50,65,51,18,84,100,101,102,125,128,129},{"Fast text","Hold B: fast text","Auto-advance text","Battle anim speed","Repel prompt","IV/EV on summary","Reusable TMs","HMs without learning",
-  "Hidden item ping","Save backups (3)","Menu music","Local wireless (test)","Exp. Share: whole party","Auto-run","Swap catch into party","Mobile PC (Boxes)","GBA slot","GBA pak"}},
+ {"Game",17,{22,69,70,58,25,26,23,50,65,51,18,100,101,102,125,128,129},{"Fast text","Hold B: fast text","Auto-advance text","Battle anim speed","Repel prompt","IV/EV on summary","Reusable TMs","HMs without learning",
+  "Hidden item ping","Save backups (3)","Menu music","Exp. Share: whole party","Auto-run","Swap catch into party","Mobile PC (Boxes)","GBA slot","GBA pak"}},
  {"Keys",8,{3,4,5,6,66,68,77,L_MENU},{"C-stick","ZL run toggle","ZR = item (Y)","Circle pad D-pad","Touch quick menu","Bottom button strip","Bottom icon menu","Quick menu"}},
  {"Pal",12,{14,16,17,34,35,37,36,33,38,39,40,41},{"Following Pok\xe9mon","Follower slot","Follower talk","Follower cry","Finds items","Emote bubbles","Ball pop-out","Area talk",
   "Friendship talk","Idle look-around","Follower gap","Behind player"}},
@@ -2098,75 +2168,58 @@ static void runTasksPage(const u32*top,int mode,bool gpu){
  free(bottom);P3DS_GpuInvalidateBot();P3DS_MenuOpen=0;}
 
 struct PAppRow{int it;const char*nm,*tip;};
-enum{kPMaxRows=40};
+enum{kPMaxRows=80};
 struct PAppTab{int n;PAppRow r[kPMaxRows];};
 enum{kPPlayerTabs=5,kPTotalTabs=6};
 static const char*const kPTabNm[kPTotalTabs]={"LOOK","BATTLE","PLAY","PALS","SYSTEM","DEBUG"};
+/* 2026-12-29: same tabs, row order, names and texts as SoulSilver's settings (kTabs there). Rows SoulSilver no longer shows because their
+   default is the standard look (visible wilds, type hint, damage check, tracker, IV/EV, sharp text, wide view...) sit in the hidden DEBUG tab.
+   Platinum's own rows (Distortion World, hunt pages, cheats, follower) come after the shared ones; PALS exists only here. No key or default moved. */
 static const PAppTab kPTabs[kPTotalTabs]={
- {19,{{9,"Camera zoom","Overworld camera distance. 0 is the original; minus is closer, plus is farther."},
+ {15,{{136,"Native wide","Top screen only. FIELD shows more scenery at 1x. ALL adds battles and menus."},
+     {137,"Bottom size","FULL fills the touch screen with sharp scaling. 1:1 centers the original DS pixels. The bottom icon menu stays full size."},
+     {9,"Camera zoom","Overworld camera distance. 0 is the original; minus is closer, plus is farther."},
      {133,"Ambient weather","Weekly seasons bring showers to clear towns and routes, and snow in winter. Only the picture: battles see the real weather."},
+     {144,"Weather look","NEW: a soft rainbow after daytime rain, and petals, leaves, seed fluff or snowflakes that turn as they fall on clear days. CLASSIC: the old look."},
      {134,"Seasonal trees","Tree leaves change with the weekly season: blossom, summer green, autumn orange, winter frost. Applies when an area loads."},
      {10,"3D strength","How deep the 3D slider looks: 1X is normal, 2X is stronger."},
-     {20,"Battle 3D depth","How far battle backgrounds sit behind the screen with the 3D slider up. FOE DEEPER: the foe sits further back."},
-     {124,"Sharp game text","Every text box drawn at the 3DS resolution instead of the stretched DS picture. Needs 1.25X or FILL."},
-     {127,"Black 2 sprites","Animated Black 2 / White 2 Pokemon in battle and on big pictures (b2sprites.bin from the builder). ON draws your own Pokemon at Black 2's 2X size; BACK 1.5X / 1X make it smaller."},
-     {2,"Scale","How the DS picture fills the screen: 1:1, 1.25X, or FILL."},
-     {1,"Wide view","More of the overworld at the sides of the top screen."},
-     {136,"Native wide","Experimental, top screen only. FIELD shows the overworld at 1x on the whole 400x240 screen with a wider camera. ALL also shows battles and menus at 1x, centred."},
-     {137,"Bottom size","FULL fills the touch screen with sharp scaling. 1:1 centres the original DS pixels. The bottom icon menu stays full size."},
-     {71,"Wide menu layouts","Battle, menus and boxes spread over the whole wide screen."},
+     {143,"3D look","Overworld 3D with the slider up. DEEP: real depth, nearest things at the screen. POP: you at the screen, the ground in front pops out. CLASSIC: the old look."},
+     {20,"Battle 3D depth","How far battle backgrounds sit behind the screen with the 3D slider up. FOE DEEPER: the foe and its platform sit further back, yours nearer."},
      {64,"Time-of-day tint","The overworld gets warmer in the evening and darker at night."},
      {59,"Distortion 3D depth","3D depth in the Distortion World."},
      {60,"Distortion debris","Drifting debris and dust over the Distortion World."},
      {67,"Distortion camera roll","A slow camera roll in the Distortion World."},
      {61,"Uneasy Pokemon","Your follower looks uneasy in the Distortion World."},
-     {62,"Distant cry","Giratina's cry now and then in the Distortion World."},
-     {0,"FPS counter","Shows the frame rate on screen."}}},
- {25,{{58,"Faster battles","1: skips plain move animations. 2: HP bars also drain 3 times faster."},
-     {57,"Battle Y screen","Y at the command menu: catch info for wild Pokemon, the foe's moves and team in trainer battles."},
-     {122,"Damage check","Adds a rough damage and speed page to the battle Y screen (singles)."},
-     {116,"Move type hint","SUPER / RESIST / NO EFFECT tags on the FIGHT menu's move buttons."},
-     {138,"60 fps battles","Experimental: in-between 3D pictures while a battle runs, like the 60 fps overworld (fps60)."},
+     {62,"Distant cry","Giratina's cry now and then in the Distortion World."}}},
+ {15,{{58,"Faster battles","1: skips plain move animations. 2: HP bars also drain 3 times faster."},
      {108,"SELECT = reset","SELECT soft-resets the game in a wild battle (never on a shiny). Handy for hunting."},
      {107,"Skip intro on reset","After a soft reset, skips the logos and title straight to the menu."},
-     {72,"Shiny hunt suite","Hunt tools: chain, Masuda and shiny counters on the hunt page, shiny chime."},
      {103,"Shiny odds","Wild shiny chance: 1/8192 is the real game, lower numbers are easier."},
-     {63,"Encounter counter","Counts encounters per species for your hunts."},
-     {123,"Hunt stats (ZR)","ZR in the overworld opens the hunt stats screen. Needs the encounter counter."},
-     {L_HUNT,"Hunt stats page","Opens the hunt page: target, counts, odds, chains."},
-     {46,"Visible wild Pokemon","Wild Pokemon walk in the grass; walk into one to battle it."},
-     {47,"Visible at once","How many visible wild Pokemon can be out at the same time."},
-     {130,"Wild Pokemon behave","Visible ones have a pace, look around, come over when you stand still and go home at dusk."},
-     {131,"Wild Pokemon call","Visible ones nearby cry now and then, quieter further away."},
-     {140,"DexNav search","With visible wild Pokemon on: open Wild Pokemon here and tap a grass Pokemon to search for it (tap again to stop). Sneak up, no running close by. Battling or catching it builds a chain: better shiny odds, perfect IVs, egg moves. Kept in dexnav.txt, never the save."},
-     {105,"Visible shiny sparkle","A visible shiny twinkles, and the battle is shiny too."},
+     {123,"Hunt stats (ZR)","ZR (back trigger) in the overworld opens a read-only hunt page: totals per species, timeline, best streaks. Needs the shiny suite or encounter counter. Off while ZR = item is on."},
      {48,"Only visible battle","No random encounters while visible Pokemon are on: only walked-into ones."},
+     {138,"60 fps battles","Extra in-between 3D pictures in battles. Game logic stays at its own speed. Default OFF."},
+     {142,"Battle menu on GPU","Draws the see-through battle menu on the touch screen with the GPU instead of the CPU, which saves time in every battle frame. Same colours as the CPU, pixel for pixel. OFF uses the CPU. Default ON."},
+     {140,"DexNav search","With visible wild Pokemon on: open Wild Pokemon here and tap a grass Pokemon to search for it (tap again to stop). Sneak up, no running close by. Battling or catching it builds a chain: better shiny odds, perfect IVs, egg moves. Kept in dexnav.txt, never the save."},
+     {127,"Black 2 sprites","Animated Black 2 / White 2 Pokemon in battle and on big pictures (b2sprites.bin from the builder). ON draws your own Pokemon at Black 2's 2X size; BACK 1.5X / 1X make it smaller."},
+     {L_HUNT,"Hunt stats page","Opens the hunt page: target, counts, odds, chains."},
      {L_MAP,"Wild Pokemon here","Opens the list of this area's wild Pokemon with levels and chances."},
+     {L_TRACK,"Roamers & Day Care","Opens the tracker page: where each roaming Pokemon is now, and the Day-Care."},
      {102,"Swap catch into party","A caught Pokemon can go straight into your party."},
-     {100,"Exp. Share: party","The Exp. Share gives experience to the whole party."},
-     {106,"Low battery warning","Warns when the battery is low and saves the hunt file."},
-     {120,"Tracker","Follows the roaming Pokemon and the Day-Care pair (egg chance, Masuda)."},
-     {L_TRACK,"Roamers & Day Care","Opens the tracker page: where each roaming Pokemon is now, and the Day-Care."}}},
- {30,{{23,"Reusable TMs","TMs are not used up when you teach a move."},
-     {135,"Event Pokemon w/o event","Darkrai, Shaymin, Arceus and the Rotom room work without the Mystery Gift items. The story conditions still apply."},
-     {141,"Daily tasks","Small goals each day and week (catch, battle, walk, fish, hatch) that pay out an item into your bag. TEST gives tiny goals. Progress is kept in tasks.txt."},
-     {L_TASKS,"Task list","Opens today's and this week's tasks with their progress and rewards."},
+     {100,"Exp. Share: party","The Exp. Share gives experience to the whole party."}}},
+ {24,{{23,"Reusable TMs","TMs are not used up when you teach a move."},
      {50,"Field moves w/o HM","Field moves like Cut and Surf work without a Pokemon that knows them."},
      {25,"Repel prompt","When a Repel runs out, asks if you want to use another."},
-     {26,"IV/EV on summary","Shows IVs and EVs on the summary screen."},
+     {24,"No wild battles","Cheat: random wild encounters never happen."},
+     {135,"Event Pokemon w/o event","Darkrai, Shaymin, Arceus and the Rotom room work without the Mystery Gift items. The story conditions still apply."},
      {117,"Ribbon checklist (X)","Press X on a summary screen to see which ribbons it has and is missing."},
-     {118,"Celebrations","Little celebrations for milestones (badges, shinies, the League)."},
      {119,"Achievement toasts","Pop-up on the top screen when you unlock an achievement."},
      {22,"Fast text","Speeds up text boxes: 2X, 4X, or instant. Never skips a prompt."},
      {69,"Hold B skips text","Holding B prints text instantly and moves on. Never picks a choice."},
      {70,"Auto-advance text","Text boxes move on by themselves after a moment."},
+     {141,"Daily tasks","Small goals each day and week (catch, battle, walk, fish, hatch) that pay out an item into your bag. TEST gives tiny goals. Progress is kept in tasks.txt."},
+     {L_TASKS,"Task list","Opens today's and this week's tasks with their progress and rewards."},
+     {145,"Wild mix","Kanto, Johto and Hoenn Pokemon join the wild in grass, caves and water, picked to fit each place. A few rare ones come after the Hall of Fame. Never the Great Marsh. Default OFF."},
      {65,"Hidden item ping","A ping when you walk near a hidden item."},
-     {101,"Auto run","Run by default; B walks instead."},
-     {125,"Mobile PC","After the Hall of Fame, a Boxes tile in the Quick menu opens your PC boxes anywhere."},
-     {128,"GBA slot","A GBA game from sdmc:/3ds/platinum3ds/slot2/ in the GBA slot: Pal Park migrate. Next start."},
-     {129,"GBA pak","Which .gba in the slot2 folder (by name) is in the slot. Next start."},
-     {L_MENU,"Quick menu","Opens the Pokemon / Bag / Pokedex / Boxes quick menu."},
-     {24,"No wild battles","Cheat: random wild encounters never happen."},
      {27,"Infinite money","Cheat: money never runs out."},
      {28,"Always catch","Cheat: every Poke Ball catches."},
      {29,"Shiny wild","Cheat: every wild Pokemon is shiny."},
@@ -2177,7 +2230,8 @@ static const PAppTab kPTabs[kPTotalTabs]={
      {54,"Fast running (B)","Cheat: holding B runs at bike speed."},
      {55,"Walls: hold R","Cheat: hold R to walk through walls."},
      {56,"Time of day","Cheat: fixed time of day (the save clock is untouched)."}}},
- {13,{{14,"Following Pokemon","A Pokemon from your party follows you."},
+ {13,{{139,"Town life","SHOPS: Poke Marts close from 10 PM to 4 AM. PARTNER: your follower has moods and hops. FESTIVALS: holiday days with toasts, confetti, fireworks and guests. ALL: everything."},
+     {14,"Following Pokemon","A Pokemon from your party follows you."},
      {16,"Follower slot","Which party slot follows (LEAD = the first one)."},
      {17,"Follower talk","Press A to talk to your follower."},
      {34,"Follower cry","Your follower cries when you talk to it."},
@@ -2188,32 +2242,85 @@ static const PAppTab kPTabs[kPTotalTabs]={
      {38,"Friendship talk","Lines that depend on friendship."},
      {39,"Idle look-around","Your follower looks around when you stand still."},
      {40,"Follower gap","Your follower keeps a step's distance."},
-     {41,"Behind player","Your follower always walks behind you."},
-     {139,"Town life","SHOPS: Poke Marts close from 10 PM to 4 AM. PARTNER: your follower has moods and hops. FESTIVALS: holiday days with toasts, confetti, fireworks and guests. ALL: everything."}}},
- {15,{{3,"C-stick","What the C-stick does: OFF, flick up/down to switch Poketch apps, or act as a second D-pad."},
+     {41,"Behind player","Your follower always walks behind you."}}},
+ {15,{{77,"Bottom icon menu","Icon menu around the bottom screen in the field (GabeSud0)."},
+     {101,"Auto run","Run by default; B walks instead."},
+     {115,"Export save","Press A, then close this menu: copies your save to the SD export folder."},
+     {125,"Mobile PC","A Boxes tile in the Quick menu opens your PC boxes from the overworld, any time you have a Pokemon. No Hall of Fame needed. Default OFF."},
+     {128,"GBA SLOT","A GBA game from sdmc:/3ds/platinum3ds/slot2/ in the GBA slot: Pal Park migrate. Uses a work copy of its .sav, never the original. Next start. Default OFF."},
+     {129,"GBA pak","Which .gba in the slot2 folder (by name) is in the slot. Next start."},
+     {L_MENU,"Quick menu","Opens the Pokemon / Bag / Pokedex / Boxes quick menu."},
+     {66,"Touch quick menu","Tap the bottom screen corner for the quick menu."},
+     {68,"Bottom button strip","Button strip on the bottom screen in the field."},
+     {3,"C-stick","What the C-stick does: OFF, flick up/down to switch Poketch apps, or act as a second D-pad."},
      {4,"ZL run toggle","ZL switches running on and off."},
      {5,"ZR = item (Y)","ZR uses your registered item (then ZR hunt stats is off)."},
      {6,"Circle pad D-pad","The circle pad acts as the D-pad."},
-     {66,"Touch quick menu","Tap the bottom screen corner for the quick menu."},
-     {68,"Bottom button strip","Button strip on the bottom screen in the field."},
-     {77,"Bottom icon menu","Icon menu around the bottom screen in the field (GabeSud0)."},
-     {132,"GTS server picker","The main menu's Wi-Fi settings row opens Online Settings: pick the GTS server (Poke Classic or StarMe)."},
+     {113,"Volume","Overall loudness in percent. 100 is the normal level."},
+     {18,"Menu music","The game's music keeps playing in this menu."}}},
+ {63,{{0,"FPS counter","Shows the frame rate on screen."},
      {51,"Save backups","Keeps 8 rotating copies of your save: at launch, after each save, at exit."},
-     {115,"Export save","Press A, then close this menu: copies your save to the SD export folder."},
-     {18,"Menu music","The game's music keeps playing in this menu."},
+     {132,"GTS server picker","The main menu's Wi-Fi settings row opens Online Settings: pick the GTS server (Poke Classic or StarMe)."},
+     {57,"Battle Y screen","Y at the command menu: catch info for wild Pokemon, the foe's moves and team in trainer battles."},
+     {122,"Damage check","Adds a rough damage and speed page to the battle Y screen (singles)."},
+     {116,"Move type hint","SUPER / RESIST / NO EFFECT tags on the FIGHT menu's move buttons."},
+     {72,"Shiny hunt suite","Hunt tools: chain, Masuda and shiny counters on the hunt page, shiny chime."},
+     {63,"Encounter counter","Counts encounters per species for your hunts."},
+     {46,"Visible wild Pokemon","Wild Pokemon walk in the grass; walk into one to battle it."},
+     {47,"Visible at once","How many visible wild Pokemon can be out at the same time."},
+     {130,"Wild Pokemon behave","Visible ones have a pace, look around, come over when you stand still and go home at dusk."},
+     {131,"Wild Pokemon call","Visible ones nearby cry now and then, quieter further away."},
+     {105,"Visible shiny sparkle","A visible shiny twinkles, and the battle is shiny too."},
+     {106,"Low battery warning","Warns when the battery is low and saves the hunt file."},
+     {120,"Tracker","Follows the roaming Pokemon and the Day-Care pair (egg chance, Masuda)."},
+     {26,"IV/EV on summary","Shows IVs and EVs on the summary screen."},
+     {118,"Special date effects","Particles on birthdays and holidays."},
+     {2,"Scale","How the DS picture fills the screen: 1:1, 1.25X, or FILL."},
+     {1,"Wide view","More of the overworld at the sides of the top screen."},
+     {71,"Wide menu layouts","Battle, menus and boxes spread over the whole wide screen."},
+     {124,"Sharp game text","Every text box drawn at the 3DS resolution instead of the stretched DS picture. Needs 1.25X or FILL."},
      {111,"Audio style","CLEAN, LIGHT or the raw DS mix."},
-     {113,"Audio gain","Overall loudness."},
      {8,"Log detail","How much the log file records."},
-     {52,"Log size limit","How big the log file may grow."}}},
- {40,{{11,"Fast upload","Debug."},{12,"Fast 3D convert","Debug."},{15,"GPU compose","Debug."},{19,"GPU compose 3D","Debug."},{13,"Split top (mono)","Debug."},
-     {7,"Wide view FX","Debug."},{21,"Wide haze","Debug."},{43,"Edge fill","Debug."},{44,"Side fill in menus","Debug."},{78,"Load-hitch profiler","Debug."},
-     {79,"Fast heap free","Debug."},{80,"Skip game cache flushes","Debug."},{82,"Hunt file bg save","Debug."},{73,"Wide layout early","Debug."},{81,"Wide 3D fade-in","Debug."},
-     {74,"Wide layout 3D depth","Debug."},{75,"Wide redraw changed lines","Debug."},{76,"Ignore timing registers","Debug."},{83,"Wide compose on 2 cores","Debug."},{85,"Battle frame log","Debug."},
-     {87,"3D convert on 2 cores","Debug."},{88,"Flat 3D when slow","Debug."},{89,"Wide view windows","Debug."},{91,"GPU blend by 3D","Debug."},{92,"GPU 3D direct","Debug."},
-     {93,"Wide on GPU","Debug: the wide battle and menu layout drawn on the GPU."},{94,"GPU fades","Debug."},{95,"Wide GPU blend check","Debug."},{96,"Wide Pokedex","Debug."},{97,"Copy eye when 3D empty","Debug."},
-     {104,"RNG info (hunt stats)","Debug."},{109,"Speed tweaks","Debug: 1-7, higher = more speed shortcuts."},{110,"Sharp 3D","Debug: SHARP, FAST 3D or FAST AUTO."},{114,"Stereo depth","Debug."},{126,"Mobile PC before League","Debug: Mobile PC before the Hall of Fame (runtime only)."},
-     {49,"Visible wild test","Debug: one test sprite in front of you."},{45,"Side fill","Debug."},{86,"Right eye split","Debug."},
-     {42,"Weather in strips","Debug: rain, snow and sand also fall in the wide side strips (default ON)."},{112,"Audio stall fade","Debug: fades the sound instead of a buzz when the game stalls (default ON)."}}},
+     {52,"Log size limit","How big the log file may grow."},
+     {11,"Fast upload","Debug."},
+     {12,"Fast 3D convert","Debug."},
+     {15,"GPU compose","Debug."},
+     {19,"GPU compose 3D","Debug."},
+     {13,"Split top (mono)","Debug."},
+     {7,"Wide view FX","Debug."},
+     {21,"Wide haze","Debug."},
+     {43,"Edge fill","Debug."},
+     {44,"Side fill in menus","Debug."},
+     {78,"Load-hitch profiler","Debug."},
+     {79,"Fast heap free","Debug."},
+     {80,"Skip game cache flushes","Debug."},
+     {82,"Hunt file bg save","Debug."},
+     {73,"Wide layout early","Debug."},
+     {81,"Wide 3D fade-in","Debug."},
+     {74,"Wide layout 3D depth","Debug."},
+     {75,"Wide redraw changed lines","Debug."},
+     {76,"Ignore timing registers","Debug."},
+     {83,"Wide compose on 2 cores","Debug."},
+     {85,"Battle frame log","Debug."},
+     {87,"3D convert on 2 cores","Debug."},
+     {88,"Flat 3D when slow","Debug."},
+     {89,"Wide view windows","Debug."},
+     {91,"GPU blend by 3D","Debug."},
+     {92,"GPU 3D direct","Debug."},
+     {93,"Wide on GPU","Debug: the wide battle and menu layout drawn on the GPU."},
+     {94,"GPU fades","Debug."},
+     {95,"Wide GPU blend check","Debug."},
+     {96,"Wide Pokedex","Debug."},
+     {97,"Copy eye when 3D empty","Debug."},
+     {104,"RNG info (hunt stats)","Debug."},
+     {109,"Speed tweaks","Debug: 1-7, higher = more speed shortcuts."},
+     {110,"Sharp 3D","Debug: SHARP, FAST 3D or FAST AUTO."},
+     {114,"Stereo depth","Debug."},
+     {49,"Visible wild test","Debug: one test sprite in front of you."},
+     {45,"Side fill","Debug."},
+     {86,"Right eye split","Debug."},
+     {42,"Weather in strips","Debug: rain, snow and sand also fall in the wide side strips (default ON)."},
+     {112,"Audio stall fade","Debug: fades the sound instead of a buzz when the game stalls (default ON)."}}},
 };
 static void runApp(const u32*top,int mode,bool gpu){
  const size_t PX=256*192;u32*base=(u32*)malloc(PX*4*3);if(!base){PSPNativeMemLog("[APP] no memory");return;}u32*img=base+PX,*bimg=img+PX;memcpy(base,top,PX*4);
@@ -2249,7 +2356,7 @@ static void runApp(const u32*top,int mode,bool gpu){
   suiAppBottom(bimg,kSuiText,kPTabNm,NT,tab,cells,cnt,ltop);
   if(txApp&&appTx){btxEnd(*gBtx,*appTx);if(appTx->gen!=txShownGen||txShownL!=appTx)btxLog("settings",appTx);btxShow(appTx);}else{if(gBtx)gBtx->on=false;P3DS_TxOn=0;}
   {extern int P3DS_GpuBotSame;P3DS_GpuBotSame=0;}
-  if(mode&&gpu)P3DS_GpuPresent(img,bimg,mode,true,nullptr);
+  if(mode&&gpu){P3DS_AppBase=base;P3DS_GpuPresent(img,bimg,mode,true,nullptr,gTopField,gTopFixed);P3DS_AppBase=nullptr;}
   else{P3DS_PresentDeferSettle();present(GFX_TOP,400,img,0);present(GFX_BOTTOM,320,bimg,0);gfxFlushBuffers();gfxSwapBuffers();}
   gspWaitForVBlank();
   if(menuAudioCfg()){static u64 mt;u64 nw=svcGetSystemTick();unsigned us=mt&&nw>mt?(unsigned)((nw-mt)/CPU_TICKS_PER_USEC):16667;mt=nw;if(us>66666)us=16667;PSPNativeSoundAdvance(us);}
@@ -2888,7 +2995,7 @@ static int PresentFrame(bool){
  /* run 54 wide_fx: before the save box / toast / fps overlay are drawn onto the centre */
  const bool titleCleanActive=titleCleanCfg()&&P3DS_InTitle;
  static bool fillReady;fillReady=false;
- static bool wnReady;wnReady=false;
+ static bool wnReady;wnReady=false;P3DS_BattleEdgeOn=0;P3DS_PaperOn=0;
  bool wlDone=false;
  if(wlNow){const u64 tw=svcGetSystemTick();u32*c0=(u32*)(stereo?eyeL:top);
   WcSrc ws={GPU::VRAMFlat_ABG,GPU::VRAMFlat_AOBJ,GPU::VRAMFlat_ABGExtPal,GPU::VRAMFlat_AOBJExtPal,(const u16*)GPU::Palette,(const u16*)(GPU::Palette+512),(const u16*)GPU::OAM,GPU3D::NativeFrame};
@@ -2904,14 +3011,14 @@ static int PresentFrame(bool){
   {static int lastOk=-1;const int why=WC_Check(&wcPlan,PSPNative_GfxRegisters,GPU3D::NativeFrame!=nullptr);const int key=wlDone?0:why+1;if(key!=lastOk){lastOk=key;PSPNativeMemLog("[WIDE] wide layout drawing %s (reason %d, DISPCNT %08X BLDCNT %04X)",wlDone?"on":"off",why,*(const u32*)PSPNative_GfxRegisters,*(const u16*)(PSPNative_GfxRegisters+0x50));}}
   if(wlDone){wnReady=true;static u64 acc;static unsigned n;acc+=svcGetSystemTick()-tw;if(++n==600){PSPNativeMemLog("[WIDE] wide layout avg %u us/frame",(unsigned)(acc/600/CPU_TICKS_PER_USEC));acc=0;n=0;}}}
  P3DS_St[6]=svcGetSystemTick();if(wlDone){}
- else if(wideCfg>0&&P3DS_ScaleMode()==1&&P3DS_WideMenusCfg()&&!(G3G_Wide&&(G3G_StripValid>=1||G3G_NativeEyes)&&P3DS_InField)&&(power&0x8000)&&engineA.Enabled){wideNative();wnReady=true;}
+ else if(wideCfg>0&&P3DS_ScaleMode()==1&&P3DS_WideMenusCfg()&&!(G3G_Wide&&(G3G_StripValid>=1||G3G_NativeEyes)&&P3DS_InField)&&(power&0x8000)&&engineA.Enabled){wideNative();wnReady=true;if(P3DS_InBattle){memcpy(P3DS_BattleEdge,wnEdge,sizeof wnEdge);P3DS_BattleEdgeOn=1;}}
  else if(wideCfg>0&&P3DS_ScaleMode()==1&&wideFillCfg()&&!(G3G_Wide&&(G3G_StripValid>=1||G3G_NativeEyes)&&P3DS_InField)&&(power&0x8000)){wideFill(display[0]);fillReady=true;}
  P3DS_WeatherOn=0;if(wideWeatherCfg()&&G3G_Wide&&G3G_StripValid>=1&&P3DS_InField&&(power&0x8000))wideWeatherRun();
  {extern int P3DS_HazeOn;P3DS_HazeOn=0;if(P3DS_WideHazeCfg()&&(!wideFxCfg()||G3G_NativeEyes)&&G3G_Wide&&(G3G_StripValid>=1||G3G_NativeEyes)&&P3DS_InField&&(power&0x8000))wideHaze(display[0],GPU3D::NativeFrame);}
  P3DS_WideFxOn=0;if(wideFxCfg()&&G3G_Wide&&G3G_StripValid>=1&&P3DS_InField&&(power&0x8000)){u64 tw=svcGetSystemTick();wideFx(display[0],GPU3D::NativeFrame,G3G_StripValid>=2?2:1);P3DS_WideFxOn=G3G_StripValid>=2?2:1;
   {static u64 acc;static unsigned n;acc+=svcGetSystemTick()-tw;if(++n==600){PSPNativeMemLog("[WIDE] wide_fx avg %u us/frame",(unsigned)(acc/600/268));acc=0;n=0;}}}
  wideFxReal=P3DS_WideFxOn;const u64 tOv0=svcGetSystemTick();pfT[PF_WPREP]+=tOv0-tComp;
- {u64 nowT=svcGetSystemTick();u32*tt=(u32*)(stereo?eyeL:top);drawSaveBox(tt,nowT);if(stereo)drawSaveBox((u32*)eyeR,nowT);drawToast(tt,nowT);if(stereo)drawToast((u32*)eyeR,nowT);drawAchToast(tt,0);if(stereo)drawAchToast((u32*)eyeR,1);drawListCursor(tt);drawShinyFlash(tt,nowT);if(stereo)drawShinyFlash((u32*)eyeR,nowT);drawTodTint(tt);if(stereo)drawTodTint((u32*)eyeR);drawDwRoll(tt);if(stereo)drawDwRoll((u32*)eyeR);drawFolTalk(tt,nowT);drawFolEmote(tt,nowT);drawDwDebris(tt,0);if(stereo)drawDwDebris((u32*)eyeR,1);if(stereo)drawFolEmote((u32*)eyeR,nowT);drawSumIV(tt);drawPrompt(tt);if(stereo)drawPrompt((u32*)eyeR);if(stereo&&sumShow)drawSumIV((u32*)eyeR,1);if(stereo)drawFolTalk((u32*)eyeR,nowT);
+ {u64 nowT=svcGetSystemTick();u32*tt=(u32*)(stereo?eyeL:top);drawSaveBox(tt,nowT);if(stereo)drawSaveBox((u32*)eyeR,nowT);drawToast(tt,nowT);if(stereo)drawToast((u32*)eyeR,nowT);drawAchToast(tt,0);if(stereo)drawAchToast((u32*)eyeR,1);drawListCursor(tt);drawShinyFlash(tt,nowT);if(stereo)drawShinyFlash((u32*)eyeR,nowT);if(wnReady&&!wlDone)shinySides(nowT);drawTodTint(tt);if(stereo)drawTodTint((u32*)eyeR);drawDwRoll(tt);if(stereo)drawDwRoll((u32*)eyeR);drawFolTalk(tt,nowT);drawFolEmote(tt,nowT);drawDwDebris(tt,0);if(stereo)drawDwDebris((u32*)eyeR,1);if(stereo)drawFolEmote((u32*)eyeR,nowT);drawSumIV(tt);drawPrompt(tt);if(stereo)drawPrompt((u32*)eyeR);if(stereo&&sumShow)drawSumIV((u32*)eyeR,1);if(stereo)drawFolTalk((u32*)eyeR,nowT);
   drawTypeHint((u32*)bot);if(P3DS_RibbonOn()){P3DS_RibbonFrame(hidKeysHeld());P3DS_RibbonDraw((unsigned*)bot);}
   if(P3DS_CelebOn()){P3DS_CelebDraw((unsigned*)(stereo?eyeL:top),0);if(stereo)P3DS_CelebDraw((unsigned*)eyeR,1);}
  } P3DS_St[7]=svcGetSystemTick();
@@ -3022,6 +3129,7 @@ static int PresentFrame(bool){
   // Platinum: the settings app, the battle Y / hunt screen and the lower menu draw their own 320x240 bottom, so they stay full size.
   extern volatile int P3DS_PnOn;const bool portBottom=cy.open||P3DS_MenuOpen||P3DS_LowerMenuDraw||P3DS_TxOn||P3DS_PnOn;
   const int fixedScreens=nativeScreenMask(nativeMode,wideCfg,mode,showNative,bottom1xCfg(),portBottom);
+  gTopField=showNative?2:0;gTopFixed=fixedScreens&1; /* 2 = the same field, no new one was drawn */
   {const u64 tp=svcGetSystemTick();P3DS_GpuPresent(stereo?eyeL:top,bot,mode,!P3DS_ConsoleOnBottom(),stereo?eyeR:nullptr,showNative,fixedScreens);P3DS_GtScreensNow=0;pfT[PF_PRESENT]+=svcGetSystemTick()-tp;pfU[PU_PB]+=P3DS_GpBeginUs;pfU[PU_PT]+=P3DS_GpTearUs;presentFenceIdleUs=P3DS_GpFenceIdleUs;pfU[PU_PE]+=P3DS_GpEndUs;pfU[PU_UP]+=P3DS_GpUpUs;pfU[PU_DR]+=P3DS_GpDrawUs;pfU[PU_ST]+=P3DS_GpStripUs;}}
  else{P3DS_PresentDeferSettle();topTouch();present(GFX_TOP,400,top,0);if(!P3DS_ConsoleOnBottom())present(GFX_BOTTOM,320,bot,0);gfxFlushBuffers();gfxSwapBuffers();}
  P3DS_GameFramePresented();

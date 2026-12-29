@@ -1,3 +1,21 @@
+# 2026-12-29 — Third SoulSilver sync: same settings menu, everything since Dec 14 (branch claude/project-thread-v9ivfu, not built for the 3DS)
+
+- What came over, what did not and why: docs/SOULSILVER_SYNC.md "Third sync"
+- Changed defaults (only when config.txt has no line): town_life, daily_tasks, dexnav now ON, gpu_b_alpha ON, weather_fx NEW. New and off: stereo_look CLASSIC, wild_mix OFF
+- `bash tools/compile_check.sh` (Docker, no ROM) applies every patch to a clean tree, compiles all of it and links platinum3ds_full.elf: passes. Use it before every PR, so "not compiled here" is no longer needed. The .elf is not playable (dummy overlay table)
+- Changed game files: overlay005__field_control.c.patch, overlay006__wild_encounters.c.patch, p3ds_follower.h (fieldmap.c must be recompiled: the builder only recompiles files whose patch changed, so list overlay005/fieldmap.c in rebuild_pending.txt or remove its applied mark; also delete the platform .o files)
+- Not run on hardware or in an emulator
+
+Test steps (back up platinum.sav first):
+1. L+R+Y: tabs LOOK / BATTLE / PLAY / PALS / SYSTEM read like SoulSilver's; long explanations fit; font, message box, boot splash and the touch corners are unchanged
+2. Battle: the see-through FIGHT menu looks right on the touch screen; same with BATTLE > Battle menu on GPU OFF
+3. Native wide ALL: no black bars beside battles; a shiny's flash reaches the screen's edges
+4. LOOK > 3D look DEEP and POP with the slider up in a town, then back to CLASSIC
+5. Clear day outdoors: petals, fluff, leaves (snow only in the northern highlands); log `[WEATHER] seasonal particles`
+6. PLAY > Wild mix ON: "Wild Pokemon here" lists the extra ones, battle one, save, reload; log `[WILDMIX]`
+7. Mobile PC ON on a save before the Hall of Fame: Quick menu > Boxes opens and returns
+8. PALS > Town life and PLAY > Daily tasks are ON on a config.txt without those lines
+
 # 2026-12-16 — Naming keyboard: letters drawn off their keys (branch claude/project-thread-mvhyv0, not built)
 
 - Report (Discord tester, player name entry): letters hard to read; picking "e" entered "d" ("Blue" became "Blud")

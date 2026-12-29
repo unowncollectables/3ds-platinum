@@ -182,6 +182,8 @@ static UseEnt useTab[] = {
     { "wireless_sessions", "[WIRELESS] auto -> LOCAL: 3DS local wireless up", 0 }, { "wireless_links", "[WIRELESS] joined parent", 0 },
     { "wireless_children", "[WIRELESS] child aid", 0 },
     { "ambient_weather", "[WEATHER] map ", 0 },
+    { "wild_mix_tables", "[WILDMIX] map ", 0 }, /* SoulSilver 0320 */
+    { "seasonal_particles", "[WEATHER] seasonal particles ", 0 }, { "rainbows", "[LIFE] a rainbow", 0 }, /* SoulSilver 0319 */
     { "seasonal_trees", "[WEATHER] tree canopy ", 0 },
     { "seasonal_particles", "[WEATHER] seasonal particles ", 0 },
     { "visible_wild_spawns", "[WILD] spawn ", 0 }, { "visible_wild_battles", "[WILD] contact ", 0 },
@@ -215,7 +217,7 @@ extern int P3DS_CfgDefault(const char *key, int def); /* psp_ctru.c kCfgDefaults
 typedef struct { const char *key; int def; const char *dead; } CfgEnt; /* def == INT_MIN: no single default / read elsewhere */
 #define NODEF (-2147483647 - 1)
 static const CfgEnt cfgTab[] = {
-    { "g3_packets", 1, 0 }, { "g3_fast_bounds", 1, 0 }, { "gpu_compose_b", 1, 0 }, { "gpu_obj_affine", 1, 0 }, { "gpu_b_fades", 1, 0 }, { "title_clean_sides", 2, 0 },
+    { "g3_packets", 1, 0 }, { "g3_fast_bounds", 1, 0 }, { "gpu_compose_b", 1, 0 }, { "gpu_obj_affine", 1, 0 }, { "gpu_b_fades", 1, 0 }, { "gpu_b_alpha", 1, 0 }, { "stereo_look", 0, 0 }, { "title_clean_sides", 2, 0 },
     { "battle_monobj_hide", 1, 0 }, { "fps_tweaks", 7, 0 }, { "dc_flush_skip", 1, 0 }, { "fog_hole", 1, 0 }, { "sharp_text", 1, 0 }, { "sharp_game_text", 1, 0 }, { "pg_extras", 1, 0 }, { "wide_pokedex", 0, 0 }, { "wide_pc", 0, 0 },  { "bottom_menu", 1, 0 }, { "bottom_vramgen", 1, 0 }, { "cam_zoom", 0, 0 }, { "catch_overlay", 1, 0 },
     { "cheat_no_encounters", 0, 0 }, { "cheat_time", 0, 0 }, { "cpad_dpad", 1, 0 }, { "credits_splash", 1, 0 }, { "cstick_mode", 2, 0 },
     { "display_capture", 1, 0 }, { "fast_text", 2, 0 }, { "follower", 0, 0 }, { "follower_slot", 0, 0 }, { "follower_talk", 0, 0 },
@@ -228,7 +230,7 @@ static const CfgEnt cfgTab[] = {
     { "summary_ivs", 1, 0 }, { "tod_tint", 0, 0 }, { "ui_frame", 0, 0 }, { "ui_gamefont", 1, 0 }, { "vram_frame_gen", 1, 0 }, { "map_zoom", 0, 0 }, { "roamer_sprites", 0, 0 },
     { "wide_battle", 0, 0 }, { "wide_boxes", 0, 0 }, { "wide_edgefill", 1, 0 }, { "wide_fill", 1, 0 }, { "wide_layouts", 1, 0 }, { "wide_menu_screens", 0, 0 },
     { "b2_sprites", 0, 0 },
-    { "wide_menus", 1, 0 }, { "wide_weather", 1, 0 }, { "ambient_weather", 1, 0 }, { "seasonal_trees", 1, 0 }, { "zl_run", 1, 0 }, { "auto_run", 0, 0 }, { "sprite_depth", 0, 0 }, { "bottom_bump", 1, 0 }, { "pm_shortcuts", 1, 0 }, { "panel_party", 0, 0 }, { "tracker", 1, 0 }, { "pg_flytap", 0, 0 }, { "pg_find", 0, 0 }, { "breed_tab", 0, 0 }, { "mobile_pc", 0, 0 }, { "mobile_pc_dev", 0, 0 }, { "pokewalker", 1, 0 }, { "gts_picker", 1, 0 }, { "gts_server", 0, 0 }, { "wifi_dns", NODEF, 0 }, { "wireless", 2, 0 }, { "wild_vis", 1, 0 }, { "wild_vis_count", 6, 0 }, { "wild_vis_shiny", 1, 0 }, { "wild_vis_replace", 0, 0 }, { "wild_vis_cries", 1, 0 }, { "wild_vis_alive", 1, 0 }, { "event_any_mon", 1, 0 }, { "contest_helper", 0, 0 }, { "steady_music", 1, 0 }, { "audio_even", 1, 0 }, { "audio_even_level", NODEF, 0 }, { "zr_item", 0, 0 }, { "log_level", 1, 0 }, { "pg_kanto", 0, 0 }, { "fast_tabs", 1, 0 },
+    { "wide_menus", 1, 0 }, { "wide_weather", 1, 0 }, { "ambient_weather", 1, 0 }, { "weather_fx", 1, 0 }, { "wild_mix", 0, 0 }, { "seasonal_trees", 1, 0 }, { "zl_run", 1, 0 }, { "auto_run", 0, 0 }, { "sprite_depth", 0, 0 }, { "bottom_bump", 1, 0 }, { "pm_shortcuts", 1, 0 }, { "panel_party", 0, 0 }, { "tracker", 1, 0 }, { "pg_flytap", 0, 0 }, { "pg_find", 0, 0 }, { "breed_tab", 0, 0 }, { "mobile_pc", 0, 0 }, { "mobile_pc_dev", 0, 0 }, { "pokewalker", 1, 0 }, { "gts_picker", 1, 0 }, { "gts_server", 0, 0 }, { "wifi_dns", NODEF, 0 }, { "wireless", 2, 0 }, { "wild_vis", 1, 0 }, { "wild_vis_count", 6, 0 }, { "wild_vis_shiny", 1, 0 }, { "wild_vis_replace", 0, 0 }, { "wild_vis_cries", 1, 0 }, { "wild_vis_alive", 1, 0 }, { "event_any_mon", 1, 0 }, { "contest_helper", 0, 0 }, { "steady_music", 1, 0 }, { "audio_even", 1, 0 }, { "audio_even_level", NODEF, 0 }, { "zr_item", 0, 0 }, { "log_level", 1, 0 }, { "pg_kanto", 0, 0 }, { "fast_tabs", 1, 0 },
     /* read with their own parsers: listed so they are not flagged, no single default shown */
     { "async2d", NODEF, 0 }, { "audio_gain", NODEF, 0 }, { "audio_interp", NODEF, 0 }, { "audio_lead", NODEF, 0 }, { "audio_limiter", NODEF, 0 },
     { "audio_rate", NODEF, 0 }, { "audio_stallfade", 1, 0 }, { "audio_volramp", NODEF, 0 }, { "bottom_refresh", NODEF, 0 }, { "bottom_skip", NODEF, 0 }, { "comp_excl", NODEF, 0 },
@@ -241,13 +243,14 @@ static const CfgEnt cfgTab[] = {
     { "split_top", NODEF, 0 }, { "steal_b", NODEF, 0 }, { "stereo2d_par", NODEF, 0 }, { "stereo_c1", NODEF, 0 }, { "stereo_clamp", NODEF, 0 },
     { "stereo_depth", NODEF, 0 }, { "tearfix", NODEF, 0 }, { "tex_pagecheck", NODEF, 0 }, { "tex_postvblank", NODEF, 0 }, { "touch_latch", NODEF, 0 },
     { "verbose", NODEF, 0 }, { "verbose_boot", NODEF, 0 }, { "vsync", NODEF, 0 }, { "wide_cull", NODEF, 0 }, { "wide_fadefix", NODEF, 0 },
-    { "wide_fx", NODEF, 0 }, { "wide_haze", NODEF, 0 }, { "wideview", NODEF, 0 }, { "native_wide", 0, 0 }, { "bottom_1x", 0, 0 }, { "fps60_battle", 0, 0 }, { "town_life", 0, 0 }, { "dexnav", 0, 0 }, { "daily_tasks", 0, 0 }, { "zone_prefetch", NODEF, 0 },
+    { "wide_fx", NODEF, 0 }, { "wide_haze", NODEF, 0 }, { "wideview", NODEF, 0 }, { "native_wide", 0, 0 }, { "bottom_1x", 0, 0 }, { "fps60_battle", 0, 0 }, { "town_life", 1, 0 }, { "dexnav", 1, 0 }, { "daily_tasks", 1, 0 }, { "zone_prefetch", NODEF, 0 },
     /* generic settings rows read through the menu table (render3ds.cpp genGet) */
     { "hm_free", 1, 0 }, { "battle_anim_speed", 0, 0 }, { "text_hold_b", NODEF, 0 }, { "text_auto", NODEF, 0 }, { "g3_reuse", NODEF, 0 },
     { "cheat_money", NODEF, 0 }, { "cheat_catch", NODEF, 0 }, { "cheat_shiny", NODEF, 0 }, { "cheat_eggs", NODEF, 0 }, { "cheat_exp", NODEF, 0 }, { "cheat_candy", NODEF, 0 },
     { "follower_emotes", NODEF, 0 }, { "follower_sidefix", NODEF, 0 }, { "follower_debug", NODEF, 0 }, { "dw_depth", NODEF, "Platinum Distortion World only" },
     /* dead / ignored keys: still accepted in config.txt, nothing in this build reads them */
     { "settings_app", NODEF, "DEAD: the settings app is the only settings screen (ignored)" }, { "bottom_layout", NODEF, "DEAD: the 4x2 Bottom menu is deleted, JOHTO is the only layout (ignored)" }, { "bottom_map", NODEF, "DEAD: the INFO/WORLD/LOCAL panels are deleted (ignored)" }, { "g3_wcpu", NODEF, "DEAD: CPU 3D W-frames removed (ignored)" }, { "g3_wpersp", NODEF, "DEAD: CPU W raster is always perspective-correct (ignored)" },
+    { "g3_raw_split", NODEF, "DEAD: legacy, one 3D worker now (ignored)" }, { "g3_xf_map", NODEF, "DEAD: legacy, transform cache is list replay only (ignored)" },
     { "g3_wdepth", NODEF, "DEAD: replaced by g3_wmode (ignored since run 3)" }, { "scale", NODEF, "DEAD: old key, use gpuscale (ignored)" },
     { "cstick_poketch", NODEF, "DEAD: use cstick_mode (ignored)" },
     { "g3_shot", NODEF, "DEAD: debug option removed 2026-11-12" }, { "tex_trace", NODEF, "DEAD: debug option removed 2026-11-12" }, { "dump_eyes", NODEF, "DEAD: debug option removed 2026-11-12" }, { "vram_trace", NODEF, "DEAD: debug option removed 2026-11-12" }, { "heap_watch", NODEF, "DEAD: debug option removed 2026-11-12" }, { "lid_test", NODEF, "DEAD: debug option removed 2026-11-12" }, { "celeb_test", NODEF, "DEAD: debug option removed 2026-11-12" }, { "fps60_probe", NODEF, "DEAD: debug option removed 2026-11-12" }, { "g3_reuse_verify", NODEF, "DEAD: debug option removed 2026-11-12" },

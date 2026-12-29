@@ -83,7 +83,7 @@ north, Route 211 east and Celestic Town) from one roll per area name and three-h
 (`ov5_021D5F7C` / the three weather calls in `fieldmap.c`); the saved weather is never written, so battles and scripts see the
 game's own weather. `seasonal_trees` tints the leaves of Platinum's tree palettes (`tree01`, `tree2_*`, `tree3_*`,
 `conttree*`, `g1_tree*`, found in the ROM's map_tex_set.narc) when an area loads (`area_data.c`). Both default ON, like
-SoulSilver. Not ported: the Johto weather radar and seasonal particles (petals, leaves).
+SoulSilver. Not ported: the Johto weather radar. Seasonal particles came with the third sync (2026-12-29).
 
 ## Event Pokemon without the event (2026-11-25)
 
@@ -202,3 +202,34 @@ SoulSilver main had three new commits (Codex, Dec 13) after the second sync.
   without those keys. Set Wild Pokemon behave OFF (HUNT) or Move type hint OFF (BATTLE) to rule them out. Rows 136-141 stay OFF.
 - Fixed in the review: logring cfgTab entries for fps60_battle, town_life, dexnav, daily_tasks (no more UNLISTED lines), use
   counters for DexNav and tasks, route 216-217 task goals need 6 badges, unused tasks.c hash() removed, README defaults corrected.
+
+## Third sync (2026-12-29): SoulSilver 99f91b2..c38618d
+
+Nathan: "we need to unify this game with soulsilver like everything we can do to make them all on the same page" and "i want
+platinum to get everything its missing". Method: three-way merge of the shared platform files (base 99f91b2), game hooks rewritten
+for pokeplatinum. Compiled and linked in full with the new `tools/compile_check.sh`; **not run on a 3DS or an emulator**.
+
+| What | SoulSilver | Platinum | Switch |
+|---|---|---|---|
+| Settings menu | `kTabs` | same tabs, order, names and explanations (`kPTabs`); rows SoulSilver no longer shows are in hidden DEBUG; no key renamed | - |
+| Defaults | psp_ctru.c | `town_life`, `daily_tasks`, `dexnav` now start ON like SoulSilver (config.txt still wins). Daily tasks pay an item into the bag with the game's own Bag_TryAddItem | rows |
+| 3D look | 717eb20 | g3soft.cpp merged | `stereo_look`, CLASSIC |
+| Battle menu on GPU | da3eb75, e176f36 | gpucomp.c exact blend; Platinum's battle_subscreen.c uses the same 8/12 blend. `wide_gpu` paths kept | `gpu_b_alpha`, ON |
+| Weather look | 0319 | p3ds_follower.h: soft rainbow and seasonal particles (Platinum had none). More petals/leaves on wooded routes, Floaroma (spring), Eterna City (autumn) | `weather_fx`, NEW |
+| Wild mix | 0320, 0321 | wild_encounters.c, own table of Kanto/Johto/Hoenn Pokemon; "Wild Pokemon here", visible wilds and DexNav agree | `wild_mix`, OFF |
+| Mobile PC, no Hall of Fame | 0331 | field_control.c; `mobile_pc_dev` retired | `mobile_pc`, OFF |
+| Native wide sides, shiny flash to the edges, long setting texts | 98309b3, d538c39, 704d3d2 | gpuscale.c, render3ds.cpp, ss3ds_settings_ui.h | - |
+| DS RAM window guard | 082afea | mkld.py: the link stops if the program ever reaches 0x027ffc00. Platinum ends at 0x025b82b4, so nothing had to move | - |
+
+Wild mix check (host test over the ROM-free encounter data of the decomp, 154 maps, morning/day/night, before/after the Hall of
+Fame): 115 maps get something, never over the budget, never a slot whose Pokemon would disappear, nothing in the Great Marsh.
+
+Not ported, on purpose:
+* **Battle area** (CAMERA / LIVE), **Battle camera** and the NATIVE **Battle layout** (hooks 0340-0347): still changing after every
+  hardware test on SoulSilver and in its DEBUG tab, default OFF. The biggest thing Platinum is still missing.
+* **Christmas in Johto** (0348-0353): built around Johto's maps.
+* Task list page: Platinum's own page already shows the whole title.
+* Encounter finder / Pokegear pages: Johto only (see phase 2).
+
+Platinum back to SoulSilver: Black 2 back sprite size (`b2_sprites` 1-3), SoulSilver hook 0360. Still Platinum only: Exp. Share for
+the whole party, Swap catch into party, RNG info.
