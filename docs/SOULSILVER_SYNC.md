@@ -231,5 +231,5 @@ Not ported, on purpose:
 * Task list page: Platinum's own page already shows the whole title.
 * Encounter finder / Pokegear pages: Johto only (see phase 2).
 
-Platinum back to SoulSilver: Black 2 back sprite size (`b2_sprites` 1-3), SoulSilver hook 0360. Still Platinum only: Exp. Share for
+Nothing went back to SoulSilver in this sync. Still Platinum only: the Black 2 back sprite size (`b2_sprites` 1-3), Exp. Share for
 the whole party, Swap catch into party, RNG info.
