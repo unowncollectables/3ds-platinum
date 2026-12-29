@@ -186,9 +186,9 @@ checks, patch checks, and host tests only and have **not been built or played**.
 
 | Settings row | Key | Tab |
 | --- | --- | --- |
-| Battle Y screen | `catch_overlay` | Battle |
-| Damage check | `dmg_check` | Battle |
-| Move type hint | `type_hint` | Battle |
+| Battle Y screen | `catch_overlay` | Debug |
+| Damage check | `dmg_check` | Debug |
+| Move type hint | `type_hint` | Debug |
 
 With **Battle Y screen** on (the default), <kbd>Y</kbd> in battle opens SoulSilver's battle screen as an overlay while the
 battle keeps running. In a wild battle it shows the Pokémon's info, catch odds, and a hunt page; in a trainer battle it shows the
@@ -211,7 +211,7 @@ default. If you turned on **ZR = item (Y)** on the System tab, turn it off, beca
 
 | Settings row | Key | Tab |
 | --- | --- | --- |
-| Sharp game text | `sharp_game_text` | Look |
+| Sharp game text | `sharp_game_text` | Debug |
 
 Every game text window on both screens is drawn at the 3DS's resolution. It needs a scale mode (**1.25X** or **FILL**)
 and applies to text already on screen when you toggle it. It starts **on**, as in SoulSilver. Since December, the naming
@@ -222,7 +222,7 @@ doubled, turn it off.
 
 | Settings row | Key | Tab |
 | --- | --- | --- |
-| Mobile PC | `mobile_pc` | Play |
+| Mobile PC | `mobile_pc` | System |
 
 With it on, the Quick menu gets a **Boxes** tile as soon as you have a Pokémon (no Hall of Fame needed). It fades out, opens the game's own PC box app
 (Move Pokémon, as at a Pokémon Center PC), and brings you back to the field. It is not offered in the Mystery Zone,
@@ -233,7 +233,7 @@ chip, so the Quick menu tile replaces it, and SoulSilver's one-time unlock fanfa
 
 | Settings row | Key | Tab |
 | --- | --- | --- |
-| Black 2 sprites | `b2_sprites` | Look |
+| Black 2 sprites | `b2_sprites` | Battle |
 
 See [Black 2 battle sprites](#black-2-battle-sprites-optional) below.
 
@@ -253,8 +253,8 @@ down; **OFF** uses the CPU wide path. It starts on because it restores Platinum'
 
 | Settings row | Key | Tab |
 | --- | --- | --- |
-| GBA slot | `slot2` | Play |
-| GBA pak | `slot2_pak` | Play |
+| GBA slot | `slot2` | System |
+| GBA pak | `slot2_pak` | System |
 
 See [GBA slot and Pal Park](#gba-slot-and-pal-park-optional) below.
 
@@ -262,9 +262,9 @@ See [GBA slot and Pal Park](#gba-slot-and-pal-park-optional) below.
 
 | Settings row | Key | Tab |
 | --- | --- | --- |
-| Visible wild Pokémon | `wild_vis` | Battle |
-| Wild Pokémon behave | `wild_vis_alive` | Battle |
-| Wild Pokémon call | `wild_vis_cries` | Battle |
+| Visible wild Pokémon | `wild_vis` | Debug |
+| Wild Pokémon behave | `wild_vis_alive` | Debug |
+| Wild Pokémon call | `wild_vis_cries` | Debug |
 
 Platinum keeps its own visible wild Pokémon (`wild_vis`, grass only, drawn by the port) and gains the parts of
 SoulSilver's that fit it. Whenever **Visible wild Pokémon** is on, they no longer walk onto people or each other, step
