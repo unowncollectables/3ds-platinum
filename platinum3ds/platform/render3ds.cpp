@@ -1629,6 +1629,8 @@ static const MItem mItems[]={
  /* 146..147: SoulSilver Battle area (battlearea.c, gpucomp.c; default OFF) and Battle camera (default WIDE). LIVE is saved as 3; a 2
     (SoulSilver's retired ART) reads as CAMERA. */
  {"BATTLE_AREA","battle_area",3,{"OFF","CAMERA","LIVE"}},{"BATTLE_CAMERA","battle_camera",3,{"CLOSE","WIDE","HIGH"}},
+ /* 148: SoulSilver Global Terminal (p3ds_gds.c, scrcmd.c ScrCmd_2F6; default OFF) */
+ {"GLOBAL_TERMINAL","global_terminal",2,{"OFF","ON"}},
 };
 #define MENU_N ((int)(sizeof mItems/sizeof mItems[0]))
 extern "C" {int P3DS_B2Cfg(void);void P3DS_B2SetCfg(int);void P3DS_Slot2SetPak(int);}
@@ -1714,7 +1716,7 @@ extern "C" int P3DS_BattleLiveCfg(void){return P3DS_BattleAreaCfg()&&battleLiveV
 static int battleCamV=-1;extern "C" int P3DS_BattleCameraCfg(void){if(battleCamV<0){const int v=P3DS_CfgInt("battle_camera",1);battleCamV=v>=0&&v<=2?v:1;PSPNativeMemLog("[BATTLEBG] battle_camera=%d (0 CLOSE, 1 WIDE, 2 HIGH)",battleCamV);}return battleCamV;}
 /* stereo_look 0 CLASSIC (default) / 1 DEEP / 2 POP: read by g3soft.cpp once per 3D frame (P3DS_G3BeginFrame); live from the menu */
 static int stereoLookV=-1;extern "C" int P3DS_StereoLookCfg(void){if(stereoLookV<0){int v=P3DS_CfgInt("stereo_look",0);stereoLookV=v<0||v>2?0:v;PSPNativeMemLog("[STEREO] stereo_look=%d (0 CLASSIC, 1 DEEP, 2 POP)",stereoLookV);}return stereoLookV;}
-static const int kGenDef[]={1,1,0,1,1,1,1,1,1,1,1,1,1,0,2,0,0,0,1,1024,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,0,0,1,1,1,1,1,0,1,0,1,0,1,0,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,3,1,7,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,0,0,0,1,0,1,1,0,1,0,0,1};static_assert(sizeof kGenDef/sizeof kGenDef[0]==MENU_N-33,"one default per row from row 33 on");static int genV[sizeof kGenDef/sizeof kGenDef[0]];static bool genInit;
+static const int kGenDef[]={1,1,0,1,1,1,1,1,1,1,1,1,1,0,2,0,0,0,1,1024,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,0,0,1,1,1,1,1,0,1,0,1,0,1,0,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,3,1,7,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,0,0,0,1,0,1,1,0,1,0,0,1,0};static_assert(sizeof kGenDef/sizeof kGenDef[0]==MENU_N-33,"one default per row from row 33 on");static int genV[sizeof kGenDef/sizeof kGenDef[0]];static bool genInit;
 static int genGet(int g){if(!genInit){genInit=true;for(int k=0;k<(int)(sizeof kGenDef/sizeof kGenDef[0]);k++){int v=P3DS_CfgInt(mItems[33+k].key,kGenDef[k]);if(!strcmp(mItems[33+k].key,"log_max_kb"))v=v<=0?0:v<=512?1:v<=1024?2:3;if(!strcmp(mItems[33+k].key,"fps_tweaks"))v=v<=0?0:v>=2&&v<=7?v-1:0;
    if(!strcmp(mItems[33+k].key,"audio_gain")){static const int kG[7]={4,5,6,7,8,9,10};int b=6;for(int t=0;t<7;t++)if(abs(kG[t]-v)<abs(kG[b]-v))b=t;v=b;}
    if(v<0)v=0;if(v>=mItems[33+k].n)v=mItems[33+k].n-1;genV[k]=v;}}return genV[g];}
@@ -2222,7 +2224,7 @@ static const PAppTab kPTabs[kPTotalTabs]={
      {L_TRACK,"Roamers & Day Care","Opens the tracker page: where each roaming Pokemon is now, and the Day-Care."},
      {102,"Swap catch into party","A caught Pokemon can go straight into your party."},
      {100,"Exp. Share: party","The Exp. Share gives experience to the whole party."}}},
- {24,{{23,"Reusable TMs","TMs are not used up when you teach a move."},
+ {25,{{23,"Reusable TMs","TMs are not used up when you teach a move."},
      {50,"Field moves w/o HM","Field moves like Cut and Surf work without a Pokemon that knows them."},
      {25,"Repel prompt","When a Repel runs out, asks if you want to use another."},
      {24,"No wild battles","Cheat: random wild encounters never happen."},
@@ -2235,6 +2237,7 @@ static const PAppTab kPTabs[kPTotalTabs]={
      {141,"Daily tasks","Small goals each day and week (catch, battle, walk, fish, hatch) that pay out an item into your bag. TEST gives tiny goals. Progress is kept in tasks.txt."},
      {L_TASKS,"Task list","Opens today's and this week's tasks with their progress and rewards."},
      {145,"Wild mix","Kanto, Johto and Hoenn Pokemon join the wild in grass, caves and water, picked to fit each place. A few rare ones come after the Hall of Fame. Never the Great Marsh. Default OFF."},
+     {148,"Global Terminal","Experimental, online. Opens the machines of the Global Terminal in Jubilife City: Battle Videos, Box Data, Dress-Up and Rankings, on the community server. Needs Wi-Fi and cheats off. Default OFF."},
      {65,"Hidden item ping","A ping when you walk near a hidden item."},
      {27,"Infinite money","Cheat: money never runs out."},
      {28,"Always catch","Cheat: every Poke Ball catches."},

@@ -482,7 +482,7 @@ Six tabs, in SoulSilver's layout. **Debug** is hidden until you press <kbd>SELEC
 | --- | --- |
 | Look | Native wide, Bottom size, Camera zoom, Ambient weather, Weather look, Seasonal trees, 3D strength, 3D look, Battle 3D depth, Time-of-day tint, Distortion 3D depth, Distortion debris, Distortion camera roll, Uneasy Pokémon, Distant cry |
 | Battle | Faster battles, SELECT = reset, Skip intro on reset, Shiny odds, Hunt stats (ZR), Only visible battle, 60 fps battles, Battle menu on GPU, DexNav search, Black 2 sprites, Hunt stats page, Wild Pokémon here, Roamers & Day Care, Swap catch into party, Exp. Share: party |
-| Play | Reusable TMs, Field moves w/o HM, Repel prompt, No wild battles, Event Pokémon w/o event, Ribbon checklist (X), Achievement toasts, Fast text, Hold B skips text, Auto-advance text, Daily tasks, Task list, Wild mix, Hidden item ping, Infinite money, Always catch, Shiny wild, Fast eggs, EXP boost, Rare Candy 99, Infinite PP, Fast running (B), Walls: hold R, Time of day |
+| Play | Reusable TMs, Field moves w/o HM, Repel prompt, No wild battles, Event Pokémon w/o event, Ribbon checklist (X), Achievement toasts, Fast text, Hold B skips text, Auto-advance text, Daily tasks, Task list, Wild mix, Global Terminal, Hidden item ping, Infinite money, Always catch, Shiny wild, Fast eggs, EXP boost, Rare Candy 99, Infinite PP, Fast running (B), Walls: hold R, Time of day |
 | Pals | Town life, Following Pokémon, Follower slot, Follower talk, Follower cry, Finds items, Emote bubbles, Ball pop-out, Area talk, Friendship talk, Idle look-around, Follower gap, Behind player |
 | System | Bottom icon menu, Auto run, Export save, Mobile PC, GBA SLOT, GBA pak, Quick menu, Touch quick menu, Bottom button strip, C-stick, ZL run toggle, ZR = item (Y), Circle pad D-pad, Volume, Menu music |
 | Debug | FPS counter, Battle area, Battle camera, Save backups, GTS server picker, rows whose standard look is already the default (visible wilds, type hint, damage check, IV/EV, sharp text ...), and speed, compose and logging switches |
@@ -507,7 +507,7 @@ off.
 
 | If this line is missing | It starts as |
 | --- | --- |
-| Black 2 sprites (`b2_sprites`), Mobile PC (`mobile_pc`), Wild mix (`wild_mix`), GBA slot (`slot2`, pak 1) | OFF |
+| Black 2 sprites (`b2_sprites`), Mobile PC (`mobile_pc`), Wild mix (`wild_mix`), Global Terminal (`global_terminal`), GBA slot (`slot2`, pak 1) | OFF |
 | Native wide (`native_wide`), 60 fps battles (`fps60_battle`), Bottom size (`bottom_1x`) | OFF, OFF, FULL |
 | Town life (`town_life`), DexNav search (`dexnav`), Daily tasks (`daily_tasks`), Weather look (`weather_fx`) | ON |
 | 3D look (`stereo_look`) | CLASSIC |
@@ -619,6 +619,7 @@ None of this has been built or played yet.
 - **GBA slot.** The pak is picked in Settings and only read at start or after a soft reset.
 - **Sharp 3D.** The 2× "sharp" mode was disabled on Platinum hardware in run 52; leave it alone unless testing.
 - **Online GTS.** In progress.
+- **Global Terminal** (Battle Videos, Box Data, Dress-Up, Rankings). Play > Global Terminal, off by default. Not yet tried on a console or the real server.
 
 See [`docs/HANDOFF.md`](docs/HANDOFF.md) and [`PROGRESS.md`](PROGRESS.md) for test notes and the run-by-run log.
 

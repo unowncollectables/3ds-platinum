@@ -254,6 +254,7 @@ static const CfgEnt cfgTab[] = {
     { "select_reset", 1, 0 }, { "settings_touch", 1, 0 }, { "soft_reset", 1, 0 }, { "speedcheck", 1, 0 }, { "splash_ms", 3000, 0 },
     { "stereo_2d", 4, 0 }, { "stereo_blobdiag", 0, 0 }, { "stereo_edgefix", 1, 0 }, { "stereo_fake", 0, 0 }, { "stereo_strength", 0, 0 },
     { "summary_ivs", 1, 0 }, { "tod_tint", 0, 0 }, { "ui_frame", 0, 0 }, { "ui_gamefont", 1, 0 }, { "vram_frame_gen", 1, 0 }, { "map_zoom", 0, 0 }, { "roamer_sprites", 0, 0 },
+    { "global_terminal", 0, 0 }, /* p3ds_gds.c */
     { "battle_area", 0, 0 }, /* 0 OFF, 1 CAMERA, 2 read as CAMERA, 3 LIVE (battlearea.c, gpucomp.c, widecomp.c) */
     { "battle_camera", 1, 0 }, /* 0 CLOSE, 1 WIDE, 2 HIGH */
     { "wide_battle", 0, 0 }, { "wide_boxes", 0, 0 }, { "wide_edgefill", 1, 0 }, { "wide_fill", 1, 0 }, { "wide_layouts", 1, 0 }, { "wide_menu_screens", 0, 0 },
