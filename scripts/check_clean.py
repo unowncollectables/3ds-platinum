@@ -17,6 +17,17 @@ ALLOW_SHA = {
     "assets/screens/spear-pillar.png": "56edb1f85cbd63ec2947f4cc40633db4d68aaa6e1e8aece50df922774cffdc9b",
     "assets/screens/sunyshore-wide.png": "05f3b48a2320a85fba9c8f98d8e9e8cfd68f041208a56948862ba7520f0ffb09",
 }
+# Older drafts of the same README screenshots, still on the docs/readme-screenshots branch: passed in --history only, by git blob id.
+OLD_BLOBS = {
+    "5f17f490b6de757dd6f1db28076511751c2bdedc",
+    "61ae9140d481b6f4cd31ed997d74bd65e1acad27",
+    "0925edfeeabf7229bf65fc4b0a36074bb3a5a125",
+    "651faa59d7c4959090615916cfead0a6cfe4d5df",
+    "76a151c2b350598034bee4ad01fc966605487fac",
+    "00b8a7c28934fcdb2a51c73eda8f7b4043aecf6c",
+    "37538500852d5bb554b12a9583daca0481d60d93",
+    "a8d65c15da76f84236cdc47cd320aae35b7f3db2",
+}
 MAX = 1_000_000
 MAGIC = [b"NARC", b"SDAT", b"RLCN", b"RGCN", b"RECN", b"RCSN", b"BMD0", b"BTX0", b"3DSX", b"NCSD", b"NCCH"]
 SECRET = re.compile(rb"gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{40,}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY|"
@@ -49,7 +60,7 @@ def main():
         seen = set()
         for line in git("rev-list", "--all", "--objects").decode().splitlines():
             sha, _, path = line.partition(" ")
-            if not path or sha in seen or git("cat-file", "-t", sha).strip() != b"blob":
+            if not path or sha in seen or sha in OLD_BLOBS or git("cat-file", "-t", sha).strip() != b"blob":
                 continue
             seen.add(sha)
             for p in problems(path, git("cat-file", "blob", sha)):
