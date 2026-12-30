@@ -56,3 +56,18 @@
  
      return FALSE;
  }
+@@ -6871,7 +6885,13 @@
+     u16 v1 = ScriptContext_GetVar(ctx);
+     u16 *v2 = ScriptContext_GetVarPointer(ctx);
+ 
+-    if (WiFiList_HasValidLogin(ctx->fieldSystem->saveData)) {
++    extern int P3DS_TerminalOpen(void); /* platinum3ds p3ds_gds.c: PLAY > Global Terminal, cheats off, Wi-Fi up; says why not */
++    extern void P3DS_Toast(const char *);
++    BOOL terminal = P3DS_TerminalOpen(), login = WiFiList_HasValidLogin(ctx->fieldSystem->saveData);
++    if (terminal && !login) {
++        P3DS_Toast("NO WI-FI LOGIN YET: VISIT THE GTS FIRST");
++    }
++    if (terminal && login) {
+         *v2 = 1;
+         sub_0203E6C0(ctx->fieldSystem, v1, v0);
+         ScriptContext_Pause(ctx, ScriptContext_WaitForApplicationExit);

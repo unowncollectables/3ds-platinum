@@ -1,3 +1,17 @@
+# 2026-12-30 — Global Terminal (branch claude/project-thread-v9ivfu, not built for the 3DS)
+
+- PLAY > Global Terminal (`global_terminal`, default OFF): Battle Videos, Box Data, Dress-Up and Rankings in Jubilife City, on the community server. How it works: docs/SOULSILVER_SYNC.md "Global Terminal"
+- New platform/p3ds_gds.c; changed: p3ds_net.c, render3ds.cpp, logring.c, psp_ctru.c, full/Makefile, scrcmd.c.patch, overlay061__ov61_0222B008.c.patch (new). No builder change needed
+- `tools/compile_check.sh` passes; PC test tools/gds_test.c against tools/gds_server.py passes. Never tried on a console or the real server
+
+Test steps (back up platinum.sav first; the machines ask to save, that is the game's own step):
+1. Toggle OFF: use a machine in the Global Terminal: toast `L+R+Y > PLAY > GLOBAL TERMINAL`, back to the field, you can walk
+2. Toggle ON with a cheat ON: toast about cheats. Wi-Fi off: toast `NO WI-FI CONNECTION`
+3. The GTS connects first (same login). Then toggle ON, no cheats, Wi-Fi on: 1F Trainer Rankings connects and shows a list; log `[GDS] request 55f0 answered`
+4. 2F Box Data and Dress-Up: look at someone's; then 3F Battle Videos: search and watch one
+5. Leave with B, walk, save, reload: normal. Enter and leave twice in a row
+6. Sending your own box, photo or video is public: only if you want to
+
 # 2026-12-29 — Third SoulSilver sync: same settings menu, everything since Dec 14 (branch claude/project-thread-v9ivfu, not built for the 3DS)
 
 - What came over, what did not and why: docs/SOULSILVER_SYNC.md "Third sync"

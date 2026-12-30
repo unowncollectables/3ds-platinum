@@ -226,8 +226,7 @@ Fame): 115 maps get something, never over the budget, never a slot whose Pokemon
 
 Not ported, on purpose:
 * The NATIVE **Battle layout** (hook 0346): Nathan does not use it ("it shrinks stuff"). Battle area and Battle camera are in, see below.
-* SoulSilver 663 (Valentine's Day) and 664 (Global Terminal), merged after c38618d: not looked at yet.
-* **Christmas in Johto** (0348-0353): built around Johto's maps.
+* Seasonal events: **Christmas** (0348-0353) and **Valentine's Day** (SoulSilver 663). Nathan does not want events on Platinum (2026-12-29).
 * Task list page: Platinum's own page already shows the whole title.
 * Encounter finder / Pokegear pages: Johto only (see phase 2).
 
@@ -261,3 +260,20 @@ Limits:
 * Native wide ALL: the margins outside the 320 px battle keep the edge colour.
 * The Elite Four, Battle Frontier, Distortion World and Giratina keep the game's art, and so do link battles.
 * LIVE needs 512 KB of video memory. Without it the still picture stays (log `[BATTLEBG] live: no VRAM`).
+
+## Global Terminal (2026-12-30): SoulSilver 664
+
+Toggle `global_terminal` (L+R+Y > PLAY > Global Terminal), default OFF. Not run on a 3DS, an emulator or the real server.
+
+* On SoulSilver the screens had to be translated and the command was closed by a hook. On Platinum both were there all along: the
+  decomp's overlays 61 and 62 are compiled, and so is the DS network client (`lib/gds`). That client uses a non-blocking connect,
+  which reports nothing useful on the 3DS, and a Nintendo service token.
+* `platform/p3ds_gds.c` replaces the client under its own function names (`ov61_0222DCDC` .. `ov61_0222E08C`). Port of
+  `ss3ds_gds.c`: the server, port, key table, commands and sizes are identical in both games. The token is sent as zeros.
+* `P3DS_GdsResolve` (p3ds_net.c): the community DNS's answer for Nintendo's name, then pkmnclassic.net (not with StarMe picked).
+* `scrcmd.c` ScrCmd_2F6 asks `P3DS_TerminalOpen()`: toggle, no cheats, Wi-Fi. Otherwise a toast says why and the script's own way
+  back to the field runs. With the toggle OFF the machines no longer try to connect. A save with no Wi-Fi login is sent to the GTS first.
+* `overlay061/ov61_0222B008.c`: the game moved the main arena to make a heap for the DS sockets, which here would hand out memory the
+  game heaps already use. It now only allocates the block (SoulSilver does the same).
+* The connect screen before the machines is the game's own Wi-Fi login, the same calls as the GTS, so it needs the GTS login to work.
+* PC test: `tools/gds_test.c` + `tools/gds_server.py` (key table read from pokeplatinum's own file): all pass.

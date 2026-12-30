@@ -1,0 +1,28 @@
+--- a/overlay061__ov61_0222B008.c
++++ b/overlay061__ov61_0222B008.c
+@@ -775,10 +775,13 @@
+     return param0->unk_3BC;
+ }
+ 
+-static OSHeapHandle Unk_ov61_0222E760;
+ 
+ static void *ov61_0222BBF0(enum HeapID heapID)
+ {
++    /* platinum3ds Global Terminal: this heap in the main arena was for the DS socket library. The 3DS sockets (p3ds_gds.c) need none,
++       and moving the arena here would hand out memory the game heaps already use. The caller still frees the block. */
++    return Heap_Alloc(heapID, 0x2000);
++#if 0
+     void *v0;
+     void *v1;
+     void *v2;
+@@ -798,9 +801,9 @@
+     OS_SetCurrentHeap(OS_ARENA_MAIN, Unk_ov61_0222E760);
+ 
+     return v2;
++#endif
+ }
+ 
+ static void ov61_0222BC40(void)
+ {
+-    OS_ClearAlloc(OS_ARENA_MAIN);
+ }

@@ -500,6 +500,12 @@ Gabe lower-menu panel APIs: SetPanel/SetTabs/SetPanelRuns/etc. stubbed in lowerm
 Settings already had scrolling tabs+tooltips (runApp); new rows use that.
 
 ==== Keys not described above (listed 2026-12-15) ====
+global_terminal=0  L+R+Y > PLAY > Global Terminal (2026-12-30). Experimental, online.
+  ON opens the machines of the Global Terminal in Jubilife City: Trainer and Battle Video Rankings (1F), Box Data and
+  Dress-Up (2F), Battle Videos (3F), on the community server the GTS uses. Needs Wi-Fi and every cheat off. What you
+  send there (a video, a box, a dress-up photo, your trainer name) is public. OFF (default): a toast says how to turn
+  it on. Log lines: [GDS].
+
 The code reads these keys too. Defaults are what the code uses when the line is missing (Dec 15 2026). Most are
 diagnostic switches kept from past runs: leave them out of config.txt unless you are testing that part.
 Settings-app rows (shown in the app, not described above):
