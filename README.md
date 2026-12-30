@@ -40,7 +40,8 @@
 > the second sync (native wide, bottom size, 60 fps battles, town life, DexNav, daily tasks, the doubles type hint), the
 > whole-port bug sweep, and the naming keyboard fix were checked with syntax checks, patch checks, and host tests. As of
 > 21 December 2026, main (`9cbdf4a`) also builds to a `.3dsx` and boots and plays in the Azahar emulator, but it has not
-> been run on real hardware. Keep a copy of your save off the SD card before trying a build from current main.
+> been run on real hardware. The **third sync of 29 December** (settings menu, 3D look, Weather look, Wild mix, Battle area and more) has
+> only been compiled and linked. Keep a copy of your save off the SD card before trying a build from current main.
 
 ## Contents
 
@@ -95,11 +96,13 @@ rest start **off**. Details and the switch for each are under [New from SoulSilv
 - **Sharp game text** *(on)*. Every game text window, on both screens, drawn at the 3DS's own resolution instead of the stretched DS picture.
 - **Livelier visible wild Pokémon** *(on)*. They pace, look around, come over to you, step aside for NPCs, and call out. More behaviours came in December: some charge or back off, parents return for young ones, Abra teleports, ghosts drift by.
 - **Seasons, weather, and event Pokémon without the event** *(on)*.
-- **Mobile PC**. After the Hall of Fame, a **Boxes** tile in the Quick menu opens the PC boxes from the field.
+- **Mobile PC**. A **Boxes** tile in the Quick menu opens the PC boxes from the field.
 - **Animated Black 2 sprites**. The Black 2 / White 2 sprites in battle and in every other Pokémon picture, from a pack made out of your own Black 2 dump.
 - **A virtual GBA slot**. Migrate from a GBA game and Pal Park, read from your own GBA dump and a copy of its save.
 - **Native wide, Bottom size, and 60 fps battles** *(December)*.
-- **Town life, DexNav, and Daily tasks** *(December)*.
+- **Town life, DexNav, and Daily tasks** *(December, on)*.
+- **3D look, Weather look, and Wild mix** *(December)*. New overworld depth for the 3D slider, a soft rainbow and seasonal petals, leaves and snow, and optional Kanto, Johto and Hoenn Pokémon in the wild.
+- **Battle area** *(December, experimental, off)*. Battles in front of the real place you are standing in, as a picture or as a live 3D scene.
 
 ## About
 
@@ -184,9 +187,9 @@ checks, patch checks, and host tests only and have **not been built or played**.
 
 | Settings row | Key | Tab |
 | --- | --- | --- |
-| Battle Y screen | `catch_overlay` | Battle |
-| Damage check | `dmg_check` | Battle |
-| Move type hint | `type_hint` | Battle |
+| Battle Y screen | `catch_overlay` | Debug |
+| Damage check | `dmg_check` | Debug |
+| Move type hint | `type_hint` | Debug |
 
 With **Battle Y screen** on (the default), <kbd>Y</kbd> in battle opens SoulSilver's battle screen as an overlay while the
 battle keeps running. In a wild battle it shows the Pokémon's info, catch odds, and a hunt page; in a trainer battle it shows the
@@ -209,7 +212,7 @@ default. If you turned on **ZR = item (Y)** on the System tab, turn it off, beca
 
 | Settings row | Key | Tab |
 | --- | --- | --- |
-| Sharp game text | `sharp_game_text` | Look |
+| Sharp game text | `sharp_game_text` | Debug |
 
 Every game text window on both screens is drawn at the 3DS's resolution. It needs a scale mode (**1.25X** or **FILL**)
 and applies to text already on screen when you toggle it. It starts **on**, as in SoulSilver. Since December, the naming
@@ -220,19 +223,18 @@ doubled, turn it off.
 
 | Settings row | Key | Tab |
 | --- | --- | --- |
-| Mobile PC | `mobile_pc` | Play |
-| Mobile PC before League | `mobile_pc_dev` | Debug (testing only) |
+| Mobile PC | `mobile_pc` | System |
 
-Once you are in the Hall of Fame, the Quick menu gets a **Boxes** tile. It fades out, opens the game's own PC box app
+With it on, the Quick menu gets a **Boxes** tile as soon as you have a Pokémon (no Hall of Fame needed). It fades out, opens the game's own PC box app
 (Move Pokémon, as at a Pokémon Center PC), and brings you back to the field. It is not offered in the Mystery Zone,
-Great Marsh, Pal Park, or Distortion World. It only reads the Hall of Fame flag. Platinum has no SoulSilver party-screen
+Great Marsh, Pal Park, or Distortion World. Platinum has no SoulSilver party-screen
 chip, so the Quick menu tile replaces it, and SoulSilver's one-time unlock fanfare is not ported.
 
 ### Black 2 sprites
 
 | Settings row | Key | Tab |
 | --- | --- | --- |
-| Black 2 sprites | `b2_sprites` | Look |
+| Black 2 sprites | `b2_sprites` | Battle |
 
 See [Black 2 battle sprites](#black-2-battle-sprites-optional) below.
 
@@ -252,8 +254,8 @@ down; **OFF** uses the CPU wide path. It starts on because it restores Platinum'
 
 | Settings row | Key | Tab |
 | --- | --- | --- |
-| GBA slot | `slot2` | Play |
-| GBA pak | `slot2_pak` | Play |
+| GBA slot | `slot2` | System |
+| GBA pak | `slot2_pak` | System |
 
 See [GBA slot and Pal Park](#gba-slot-and-pal-park-optional) below.
 
@@ -261,9 +263,9 @@ See [GBA slot and Pal Park](#gba-slot-and-pal-park-optional) below.
 
 | Settings row | Key | Tab |
 | --- | --- | --- |
-| Visible wild Pokémon | `wild_vis` | Battle |
-| Wild Pokémon behave | `wild_vis_alive` | Battle |
-| Wild Pokémon call | `wild_vis_cries` | Battle |
+| Visible wild Pokémon | `wild_vis` | Debug |
+| Wild Pokémon behave | `wild_vis_alive` | Debug |
+| Wild Pokémon call | `wild_vis_cries` | Debug |
 
 Platinum keeps its own visible wild Pokémon (`wild_vis`, grass only, drawn by the port) and gains the parts of
 SoulSilver's that fit it. Whenever **Visible wild Pokémon** is on, they no longer walk onto people or each other, step
@@ -315,9 +317,9 @@ its lowest notch.
 
 | Settings row | Key | Tab | Starts as |
 | --- | --- | --- | --- |
-| Town life | `town_life` | Pals | OFF |
-| DexNav search | `dexnav` | Battle | OFF |
-| Daily tasks | `daily_tasks` | Play | OFF |
+| Town life | `town_life` | Pals | ON |
+| DexNav search | `dexnav` | Battle | ON |
+| Daily tasks | `daily_tasks` | Play | ON |
 
 *New in December 2026, not yet built or played.* **Town life** can close Poké Mart doors from 10 PM to 4 AM (you just
 don't walk in), give the following Pokémon moods by weather, season, and place, and add holiday festivals with
@@ -478,15 +480,15 @@ Six tabs, in SoulSilver's layout. **Debug** is hidden until you press <kbd>SELEC
 
 | Tab | Rows |
 | --- | --- |
-| Look | Camera zoom, Ambient weather, Seasonal trees, 3D strength, Battle 3D depth, Sharp game text, Black 2 sprites, Scale, Wide view, **Native wide**, **Bottom size**, Wide menu layouts, Time-of-day tint, Distortion 3D depth, Distortion debris, Distortion camera roll, Uneasy Pokémon, Distant cry, FPS counter |
-| Battle | Faster battles, Battle Y screen, Damage check, Move type hint, **60 fps battles**, SELECT = reset, Skip intro on reset, Shiny hunt suite, Shiny odds, Encounter counter, Hunt stats (ZR), Visible wild Pokémon, Visible at once, Wild Pokémon behave, Wild Pokémon call, **DexNav search**, Visible shiny sparkle, Only visible battle, Swap catch into party, Exp. Share: party, Low battery warning, Tracker |
-| Play | Reusable TMs, Event Pokémon w/o event, **Daily tasks**, Field moves w/o HM, Repel prompt, IV/EV on summary, Ribbon checklist (X), Celebrations, Achievement toasts, Fast text, Hold B skips text, Auto-advance text, Hidden item ping, Auto run, Mobile PC, GBA slot, GBA pak, and the cheats (No wild battles, Infinite money, Always catch, Shiny wild, Fast eggs, EXP boost, Rare Candy 99, Infinite PP, Fast running (B), Walls: hold R, Time of day) |
-| Pals | Following Pokémon, Follower slot, Follower talk, Follower cry, Finds items, Emote bubbles, Ball pop-out, Area talk, Friendship talk, Idle look-around, Follower gap, Behind player, **Town life** |
-| System | C-stick, ZL run toggle, ZR = item (Y), Circle pad D-pad, Touch quick menu, Bottom button strip, Bottom icon menu, GTS server picker, Save backups, Export save, Menu music, Audio style, Audio gain, Log detail, Log size limit |
-| Debug | Speed, compose, and logging switches, including Wide on GPU and Mobile PC before League |
+| Look | Native wide, Bottom size, Camera zoom, Ambient weather, Weather look, Seasonal trees, 3D strength, 3D look, Battle 3D depth, Time-of-day tint, Distortion 3D depth, Distortion debris, Distortion camera roll, Uneasy Pokémon, Distant cry |
+| Battle | Faster battles, SELECT = reset, Skip intro on reset, Shiny odds, Hunt stats (ZR), Only visible battle, 60 fps battles, Battle menu on GPU, DexNav search, Black 2 sprites, Hunt stats page, Wild Pokémon here, Roamers & Day Care, Swap catch into party, Exp. Share: party |
+| Play | Reusable TMs, Field moves w/o HM, Repel prompt, No wild battles, Event Pokémon w/o event, Ribbon checklist (X), Achievement toasts, Fast text, Hold B skips text, Auto-advance text, Daily tasks, Task list, Wild mix, Hidden item ping, Infinite money, Always catch, Shiny wild, Fast eggs, EXP boost, Rare Candy 99, Infinite PP, Fast running (B), Walls: hold R, Time of day |
+| Pals | Town life, Following Pokémon, Follower slot, Follower talk, Follower cry, Finds items, Emote bubbles, Ball pop-out, Area talk, Friendship talk, Idle look-around, Follower gap, Behind player |
+| System | Bottom icon menu, Auto run, Export save, Mobile PC, GBA SLOT, GBA pak, Quick menu, Touch quick menu, Bottom button strip, C-stick, ZL run toggle, ZR = item (Y), Circle pad D-pad, Volume, Menu music |
+| Debug | FPS counter, Battle area, Battle camera, Save backups, GTS server picker, rows whose standard look is already the default (visible wilds, type hint, damage check, IV/EV, sharp text ...), and speed, compose and logging switches |
 
-Rows in **bold** came in the December 2026 sync. "Weather in strips" and "Audio stall fade" moved to Debug in December, and
-the "Pokémon menu X/Y" row was removed because Platinum has no hook for it. Their keys and defaults did not change.
+Since 29 December the tabs, row names, order and explanations are the same as in the SoulSilver port. Rows SoulSilver no longer
+shows moved to the hidden Debug tab (press SELECT). No key was renamed, so an existing `config.txt` keeps working.
 
 Wireless is automatic (see [Wireless &amp; online](#wireless--online)), so the old **Local wireless (test)** row is gone.
 
@@ -505,9 +507,11 @@ off.
 
 | If this line is missing | It starts as |
 | --- | --- |
-| Black 2 sprites (`b2_sprites`), Mobile PC (`mobile_pc`, `mobile_pc_dev`), GBA slot (`slot2`, pak 1) | OFF |
+| Black 2 sprites (`b2_sprites`), Mobile PC (`mobile_pc`), Wild mix (`wild_mix`), GBA slot (`slot2`, pak 1) | OFF |
 | Native wide (`native_wide`), 60 fps battles (`fps60_battle`), Bottom size (`bottom_1x`) | OFF, OFF, FULL |
-| Town life (`town_life`), DexNav search (`dexnav`), Daily tasks (`daily_tasks`) | OFF |
+| Town life (`town_life`), DexNav search (`dexnav`), Daily tasks (`daily_tasks`), Weather look (`weather_fx`) | ON |
+| 3D look (`stereo_look`) | CLASSIC |
+| Battle area (`battle_area`), Battle camera (`battle_camera`) | OFF, WIDE |
 | Sharp game text (`sharp_game_text`), Sharp panel text (`sharp_text`), Wide menu layouts (`wide_layouts`) | ON |
 | Battle Y screen, Damage check, Move type hint, Hunt stats (ZR), Encounter counter, Shiny hunt suite | ON |
 | Visible wild Pokémon (up to 4 at once), Wild Pokémon behave, Wild Pokémon call, Visible shiny sparkle | ON |
@@ -602,8 +606,8 @@ None of this has been built or played yet.
 <summary><strong>Experimental features and known issues</strong></summary>
 
 - **The December 2026 work.** Not built or played yet: native wide, bottom size, 60 fps battles, town life, DexNav, daily
-  tasks, the doubles type hint, the bug sweep, and the naming keyboard fix. Each new feature has its own switch and starts
-  OFF. If something breaks, turn that row off or delete its line from `config.txt`.
+  tasks, the doubles type hint, the bug sweep, and the naming keyboard fix. Each new feature has its own
+  switch. If something breaks, turn that row off or delete its line from `config.txt`.
 - **The November sync.** Hardware runs by testers found and fixed several problems, but not every feature has been
   confirmed on a console. Mobile PC, the GBA slot, and Online GTS are the least tested.
 - **60 fps and speed defaults.** These are SoulSilver's tuned values. Their frame rates were measured on SoulSilver

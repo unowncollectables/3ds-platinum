@@ -26,7 +26,23 @@
  }
  
  static BOOL FieldTask_Encounter(FieldTask *task)
-@@ -387,6 +391,7 @@
+@@ -171,6 +175,7 @@
+         break;
+ 
+     case 1:
++        { extern int P3DS_BattleCamHold(void); if (P3DS_BattleCamHold()) break; } /* SoulSilver 0340 Battle area: camera frames while the screen is black */
+         FieldTransition_FinishMap(task);
+         (*state)++;
+         break;
+@@ -375,6 +380,7 @@
+         break;
+ 
+     case 1:
++        { extern int P3DS_BattleCamHold(void); if (P3DS_BattleCamHold()) break; } /* SoulSilver 0340 Battle area: camera frames while the screen is black */
+         FieldTransition_FinishMap(task);
+         encounter->state++;
+         break;
+@@ -387,6 +393,7 @@
      case 3:
          UpdateFieldSystemFromDTO(encounter->dto, fieldSystem);
          FieldSystem_SaveTVSegment_CatchThatPokemonShow(fieldSystem, encounter->dto->captureAttempt, encounter->dto->resultMask);
@@ -34,7 +50,36 @@
  
          if (CheckPlayerWonBattle(encounter->dto->resultMask) == 0) {
              FreeWildEncounter(encounter);
-@@ -991,3 +996,47 @@
+@@ -460,6 +467,7 @@
+         break;
+ 
+     case 1:
++        { extern int P3DS_BattleCamHold(void); if (P3DS_BattleCamHold()) break; } /* SoulSilver 0340 Battle area: camera frames while the screen is black */
+         FieldTransition_FinishMap(task);
+         (*state)++;
+         break;
+@@ -603,6 +611,7 @@
+         break;
+ 
+     case 1:
++        { extern int P3DS_BattleCamHold(void); if (P3DS_BattleCamHold()) break; } /* SoulSilver 0340 Battle area: camera frames while the screen is black */
+         FieldTransition_FinishMap(task);
+         (*state)++;
+         break;
+@@ -680,6 +689,7 @@
+         break;
+ 
+     case 1:
++        { extern int P3DS_BattleCamHold(void); if (P3DS_BattleCamHold()) break; } /* SoulSilver 0340 Battle area: camera frames while the screen is black */
+         FieldTransition_FinishMap(task);
+         (*state)++;
+         break;
+@@ -987,7 +997,52 @@
+ 
+     dto->battleStatusMask |= BATTLE_STATUS_GIRATINA | BATTLE_STATUS_DISTORTION;
+     dto->terrain = TERRAIN_GIRATINA;
++    { extern void P3DS_BattleAreaNote(int, int); P3DS_BattleAreaNote(dto->background, dto->terrain); } /* SoulSilver 0340 Battle area */
+ 
      GameRecords_IncrementRecordValue(SaveData_GetGameRecords(fieldSystem->saveData), RECORD_WILD_BATTLES_FOUGHT);
      StartEncounter(task, dto, EncEffects_CutInEffect(dto), EncEffects_BGM(dto), resultMaskPtr);
  }

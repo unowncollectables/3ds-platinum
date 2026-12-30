@@ -66,6 +66,31 @@ static void keepCrashedLog(void) {
     rename("sdmc:/3ds/platinum3ds/log.txt", "sdmc:/3ds/platinum3ds/log_crash.txt");
     rename("sdmc:/3ds/platinum3ds/log_old.txt", "sdmc:/3ds/platinum3ds/log_crash_old.txt");
 }
+/* 2026-12-22: a few lines that say which run this is (the build line, the battle camera's setting, last picture and last battle)
+   are kept in RAM and written again at the top of each new log.txt when log_max_kb rolls the log over, so a rolled log.txt still
+   shows them. Slot 0 is the build line (P3DS_LogConfigHeader); the others are the callers' (battlearea.c 1-2, gpucomp.c 3). */
+#define NPIN 6
+static char pins[NPIN][320];
+void P3DS_LogPin(int slot, const char *line) {
+    if (slot < 0 || slot >= NPIN || !line) return;
+    ensureInit(); LightLock_Lock(&lk); strncpy(pins[slot], line, sizeof pins[0] - 1); pins[slot][sizeof pins[0] - 1] = 0; LightLock_Unlock(&lk);
+}
+/* 2026-12-27 (run 1178: only the last battle's lines were left after the log rolled over, and no LIVE battle at all): one summary
+   line for each of the last NHIST battles (battlearea.c P3DS_BaBattleEnd), kept and written again the same way, oldest first */
+#define NHIST 6
+static char hist[NHIST][320]; static unsigned histN;
+void P3DS_LogPinBattle(const char *line) {
+    if (!line) return;
+    ensureInit(); LightLock_Lock(&lk); char *d = hist[histN++ % NHIST]; strncpy(d, line, sizeof hist[0] - 1); d[sizeof hist[0] - 1] = 0; LightLock_Unlock(&lk);
+}
+static void writePins(FILE *f, int lock) {
+    static char cp[NPIN][320], ch[NHIST][320]; unsigned hn;
+    if (lock) LightLock_Lock(&lk);
+    memcpy(cp, pins, sizeof cp); memcpy(ch, hist, sizeof ch); hn = histN;
+    if (lock) LightLock_Unlock(&lk);
+    for (int i = 0; i < NPIN; i++) if (cp[i][0]) fprintf(f, "[LOG] kept from before: %s\n", cp[i]);
+    for (unsigned k = hn > NHIST ? hn - NHIST : 0; k < hn; k++) if (ch[k % NHIST][0]) fprintf(f, "[LOG] kept from before: %s\n", ch[k % NHIST]);
+}
 static void flushOnce(int lock) {
     P3DS_LogWriting = 1; int wrote = 0;
     for (;;) {
@@ -83,7 +108,7 @@ static void flushOnce(int lock) {
         { /* run 74 log_max_kb (default 1024, 0 = no limit): past the limit log.txt becomes log_old.txt and a new one starts */
           static long wr; static int mx = -1; extern int P3DS_CfgInt(const char *, int); if (mx < 0) mx = P3DS_CfgInt("log_max_kb", 1024);
           wr += n; if (mx > 0 && wr > (long)mx * 1024) { fclose(lf); remove("sdmc:/3ds/platinum3ds/log_old.txt"); rename("sdmc:/3ds/platinum3ds/log.txt", "sdmc:/3ds/platinum3ds/log_old.txt");
-            lf = fopen("sdmc:/3ds/platinum3ds/log.txt", "w"); wr = 0; if (!lf) return; fprintf(lf, "[LOG] log_max_kb=%d reached: older lines in log_old.txt\n", mx); } }
+            lf = fopen("sdmc:/3ds/platinum3ds/log.txt", "w"); wr = 0; if (!lf) return; fprintf(lf, "[LOG] log_max_kb=%d reached: older lines in log_old.txt\n", mx); writePins(lf, lock); } }
     }
     if (lf) { fflush(lf); if (wrote) logPending = 1; if (logPending || logSyncNow) logSync(!lock); }
     P3DS_LogWriting = 0;
@@ -160,6 +185,7 @@ extern void PSPNativeMemLog(const char *, ...);
 typedef struct { const char *name, *prefix; volatile unsigned n; } UseEnt;
 static UseEnt useTab[] = {
     { "g3_command_shortcut", "[G3PACK] direct=", 0 }, { "g3_bounds_config_events", "[G3BOUNDS] ", 0 }, { "second_screen_gpu_batches", "[GCB] frames=", 0 },
+    { "battle_area_battles", "[BATTLEBG] battle over", 0 }, /* Battle area: one line per battle with the picture counts (gpucomp.c) */
     { "battles", "[BATTLE] start", 0 }, { "battle_foe_deeper", NULL, 0 }, { "battle_anim_skips", "[BATTLE] move ", 0 },
     { "catch_info_panel", "[CATCH] panel opened", 0 }, { "shiny_alerts", "[CATCH] shiny alert", 0 },
     { "summary_iv_ev_pages", "[SUMMARY] IV", 0 }, { "summary_iv_ev_box_toggles", "[UI] summary IV/EV box", 0 },
@@ -182,6 +208,8 @@ static UseEnt useTab[] = {
     { "wireless_sessions", "[WIRELESS] auto -> LOCAL: 3DS local wireless up", 0 }, { "wireless_links", "[WIRELESS] joined parent", 0 },
     { "wireless_children", "[WIRELESS] child aid", 0 },
     { "ambient_weather", "[WEATHER] map ", 0 },
+    { "wild_mix_tables", "[WILDMIX] map ", 0 }, /* SoulSilver 0320 */
+    { "seasonal_particles", "[WEATHER] seasonal particles ", 0 }, { "rainbows", "[LIFE] a rainbow", 0 }, /* SoulSilver 0319 */
     { "seasonal_trees", "[WEATHER] tree canopy ", 0 },
     { "seasonal_particles", "[WEATHER] seasonal particles ", 0 },
     { "visible_wild_spawns", "[WILD] spawn ", 0 }, { "visible_wild_battles", "[WILD] contact ", 0 },
@@ -215,7 +243,7 @@ extern int P3DS_CfgDefault(const char *key, int def); /* psp_ctru.c kCfgDefaults
 typedef struct { const char *key; int def; const char *dead; } CfgEnt; /* def == INT_MIN: no single default / read elsewhere */
 #define NODEF (-2147483647 - 1)
 static const CfgEnt cfgTab[] = {
-    { "g3_packets", 1, 0 }, { "g3_fast_bounds", 1, 0 }, { "gpu_compose_b", 1, 0 }, { "gpu_obj_affine", 1, 0 }, { "gpu_b_fades", 1, 0 }, { "title_clean_sides", 2, 0 },
+    { "g3_packets", 1, 0 }, { "g3_fast_bounds", 1, 0 }, { "gpu_compose_b", 1, 0 }, { "gpu_obj_affine", 1, 0 }, { "gpu_b_fades", 1, 0 }, { "gpu_b_alpha", 1, 0 }, { "stereo_look", 0, 0 }, { "title_clean_sides", 2, 0 },
     { "battle_monobj_hide", 1, 0 }, { "fps_tweaks", 7, 0 }, { "dc_flush_skip", 1, 0 }, { "fog_hole", 1, 0 }, { "sharp_text", 1, 0 }, { "sharp_game_text", 1, 0 }, { "pg_extras", 1, 0 }, { "wide_pokedex", 0, 0 }, { "wide_pc", 0, 0 },  { "bottom_menu", 1, 0 }, { "bottom_vramgen", 1, 0 }, { "cam_zoom", 0, 0 }, { "catch_overlay", 1, 0 },
     { "cheat_no_encounters", 0, 0 }, { "cheat_time", 0, 0 }, { "cpad_dpad", 1, 0 }, { "credits_splash", 1, 0 }, { "cstick_mode", 2, 0 },
     { "display_capture", 1, 0 }, { "fast_text", 2, 0 }, { "follower", 0, 0 }, { "follower_slot", 0, 0 }, { "follower_talk", 0, 0 },
@@ -226,9 +254,11 @@ static const CfgEnt cfgTab[] = {
     { "select_reset", 1, 0 }, { "settings_touch", 1, 0 }, { "soft_reset", 1, 0 }, { "speedcheck", 1, 0 }, { "splash_ms", 3000, 0 },
     { "stereo_2d", 4, 0 }, { "stereo_blobdiag", 0, 0 }, { "stereo_edgefix", 1, 0 }, { "stereo_fake", 0, 0 }, { "stereo_strength", 0, 0 },
     { "summary_ivs", 1, 0 }, { "tod_tint", 0, 0 }, { "ui_frame", 0, 0 }, { "ui_gamefont", 1, 0 }, { "vram_frame_gen", 1, 0 }, { "map_zoom", 0, 0 }, { "roamer_sprites", 0, 0 },
+    { "battle_area", 0, 0 }, /* 0 OFF, 1 CAMERA, 2 read as CAMERA, 3 LIVE (battlearea.c, gpucomp.c, widecomp.c) */
+    { "battle_camera", 1, 0 }, /* 0 CLOSE, 1 WIDE, 2 HIGH */
     { "wide_battle", 0, 0 }, { "wide_boxes", 0, 0 }, { "wide_edgefill", 1, 0 }, { "wide_fill", 1, 0 }, { "wide_layouts", 1, 0 }, { "wide_menu_screens", 0, 0 },
     { "b2_sprites", 0, 0 },
-    { "wide_menus", 1, 0 }, { "wide_weather", 1, 0 }, { "ambient_weather", 1, 0 }, { "seasonal_trees", 1, 0 }, { "zl_run", 1, 0 }, { "auto_run", 0, 0 }, { "sprite_depth", 0, 0 }, { "bottom_bump", 1, 0 }, { "pm_shortcuts", 1, 0 }, { "panel_party", 0, 0 }, { "tracker", 1, 0 }, { "pg_flytap", 0, 0 }, { "pg_find", 0, 0 }, { "breed_tab", 0, 0 }, { "mobile_pc", 0, 0 }, { "mobile_pc_dev", 0, 0 }, { "pokewalker", 1, 0 }, { "gts_picker", 1, 0 }, { "gts_server", 0, 0 }, { "wifi_dns", NODEF, 0 }, { "wireless", 2, 0 }, { "wild_vis", 1, 0 }, { "wild_vis_count", 6, 0 }, { "wild_vis_shiny", 1, 0 }, { "wild_vis_replace", 0, 0 }, { "wild_vis_cries", 1, 0 }, { "wild_vis_alive", 1, 0 }, { "event_any_mon", 1, 0 }, { "contest_helper", 0, 0 }, { "steady_music", 1, 0 }, { "audio_even", 1, 0 }, { "audio_even_level", NODEF, 0 }, { "zr_item", 0, 0 }, { "log_level", 1, 0 }, { "pg_kanto", 0, 0 }, { "fast_tabs", 1, 0 },
+    { "wide_menus", 1, 0 }, { "wide_weather", 1, 0 }, { "ambient_weather", 1, 0 }, { "weather_fx", 1, 0 }, { "wild_mix", 0, 0 }, { "seasonal_trees", 1, 0 }, { "zl_run", 1, 0 }, { "auto_run", 0, 0 }, { "sprite_depth", 0, 0 }, { "bottom_bump", 1, 0 }, { "pm_shortcuts", 1, 0 }, { "panel_party", 0, 0 }, { "tracker", 1, 0 }, { "pg_flytap", 0, 0 }, { "pg_find", 0, 0 }, { "breed_tab", 0, 0 }, { "mobile_pc", 0, 0 }, { "mobile_pc_dev", 0, 0 }, { "pokewalker", 1, 0 }, { "gts_picker", 1, 0 }, { "gts_server", 0, 0 }, { "wifi_dns", NODEF, 0 }, { "wireless", 2, 0 }, { "wild_vis", 1, 0 }, { "wild_vis_count", 6, 0 }, { "wild_vis_shiny", 1, 0 }, { "wild_vis_replace", 0, 0 }, { "wild_vis_cries", 1, 0 }, { "wild_vis_alive", 1, 0 }, { "event_any_mon", 1, 0 }, { "contest_helper", 0, 0 }, { "steady_music", 1, 0 }, { "audio_even", 1, 0 }, { "audio_even_level", NODEF, 0 }, { "zr_item", 0, 0 }, { "log_level", 1, 0 }, { "pg_kanto", 0, 0 }, { "fast_tabs", 1, 0 },
     /* read with their own parsers: listed so they are not flagged, no single default shown */
     { "async2d", NODEF, 0 }, { "audio_gain", NODEF, 0 }, { "audio_interp", NODEF, 0 }, { "audio_lead", NODEF, 0 }, { "audio_limiter", NODEF, 0 },
     { "audio_rate", NODEF, 0 }, { "audio_stallfade", 1, 0 }, { "audio_volramp", NODEF, 0 }, { "bottom_refresh", NODEF, 0 }, { "bottom_skip", NODEF, 0 }, { "comp_excl", NODEF, 0 },
@@ -241,13 +271,14 @@ static const CfgEnt cfgTab[] = {
     { "split_top", NODEF, 0 }, { "steal_b", NODEF, 0 }, { "stereo2d_par", NODEF, 0 }, { "stereo_c1", NODEF, 0 }, { "stereo_clamp", NODEF, 0 },
     { "stereo_depth", NODEF, 0 }, { "tearfix", NODEF, 0 }, { "tex_pagecheck", NODEF, 0 }, { "tex_postvblank", NODEF, 0 }, { "touch_latch", NODEF, 0 },
     { "verbose", NODEF, 0 }, { "verbose_boot", NODEF, 0 }, { "vsync", NODEF, 0 }, { "wide_cull", NODEF, 0 }, { "wide_fadefix", NODEF, 0 },
-    { "wide_fx", NODEF, 0 }, { "wide_haze", NODEF, 0 }, { "wideview", NODEF, 0 }, { "native_wide", 0, 0 }, { "bottom_1x", 0, 0 }, { "fps60_battle", 0, 0 }, { "town_life", 0, 0 }, { "dexnav", 0, 0 }, { "daily_tasks", 0, 0 }, { "zone_prefetch", NODEF, 0 },
+    { "wide_fx", NODEF, 0 }, { "wide_haze", NODEF, 0 }, { "wideview", NODEF, 0 }, { "native_wide", 0, 0 }, { "bottom_1x", 0, 0 }, { "fps60_battle", 0, 0 }, { "town_life", 1, 0 }, { "dexnav", 1, 0 }, { "daily_tasks", 1, 0 }, { "zone_prefetch", NODEF, 0 },
     /* generic settings rows read through the menu table (render3ds.cpp genGet) */
     { "hm_free", 1, 0 }, { "battle_anim_speed", 0, 0 }, { "text_hold_b", NODEF, 0 }, { "text_auto", NODEF, 0 }, { "g3_reuse", NODEF, 0 },
     { "cheat_money", NODEF, 0 }, { "cheat_catch", NODEF, 0 }, { "cheat_shiny", NODEF, 0 }, { "cheat_eggs", NODEF, 0 }, { "cheat_exp", NODEF, 0 }, { "cheat_candy", NODEF, 0 },
     { "follower_emotes", NODEF, 0 }, { "follower_sidefix", NODEF, 0 }, { "follower_debug", NODEF, 0 }, { "dw_depth", NODEF, "Platinum Distortion World only" },
     /* dead / ignored keys: still accepted in config.txt, nothing in this build reads them */
     { "settings_app", NODEF, "DEAD: the settings app is the only settings screen (ignored)" }, { "bottom_layout", NODEF, "DEAD: the 4x2 Bottom menu is deleted, JOHTO is the only layout (ignored)" }, { "bottom_map", NODEF, "DEAD: the INFO/WORLD/LOCAL panels are deleted (ignored)" }, { "g3_wcpu", NODEF, "DEAD: CPU 3D W-frames removed (ignored)" }, { "g3_wpersp", NODEF, "DEAD: CPU W raster is always perspective-correct (ignored)" },
+    { "g3_raw_split", NODEF, "DEAD: legacy, one 3D worker now (ignored)" }, { "g3_xf_map", NODEF, "DEAD: legacy, transform cache is list replay only (ignored)" },
     { "g3_wdepth", NODEF, "DEAD: replaced by g3_wmode (ignored since run 3)" }, { "scale", NODEF, "DEAD: old key, use gpuscale (ignored)" },
     { "cstick_poketch", NODEF, "DEAD: use cstick_mode (ignored)" },
     { "g3_shot", NODEF, "DEAD: debug option removed 2026-11-12" }, { "tex_trace", NODEF, "DEAD: debug option removed 2026-11-12" }, { "dump_eyes", NODEF, "DEAD: debug option removed 2026-11-12" }, { "vram_trace", NODEF, "DEAD: debug option removed 2026-11-12" }, { "heap_watch", NODEF, "DEAD: debug option removed 2026-11-12" }, { "lid_test", NODEF, "DEAD: debug option removed 2026-11-12" }, { "celeb_test", NODEF, "DEAD: debug option removed 2026-11-12" }, { "fps60_probe", NODEF, "DEAD: debug option removed 2026-11-12" }, { "g3_reuse_verify", NODEF, "DEAD: debug option removed 2026-11-12" },
@@ -272,7 +303,7 @@ static const CfgEnt cfgTab[] = {
 };
 #define NCFG ((int)(sizeof cfgTab / sizeof cfgTab[0]))
 void P3DS_LogConfigHeader(const char *version) {
-    PSPNativeMemLog("[CFG] ==== Platinum 3DS %s | built %s %s ====", version, __DATE__, __TIME__);
+    { char b[200]; snprintf(b, sizeof b, "[CFG] ==== Platinum 3DS %s | built %s %s ====", version, __DATE__, __TIME__); PSPNativeMemLog("%s", b); P3DS_LogPin(0, b); }
     FILE *f = fopen("sdmc:/3ds/platinum3ds/config.txt", "r"); int nkeys = 0, ndead = 0, nunl = 0;
     if (!f) PSPNativeMemLog("[CFG] config.txt: none (all defaults)");
     else {

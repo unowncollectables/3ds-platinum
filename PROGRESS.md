@@ -1539,3 +1539,15 @@ MAP -> Bag on Key Items; wide_dirty mismatch localised (battler sprite pixel, li
   (P3DS_AppStarted) and cleared by the next app or the naming manager's Heap_Free (P3DS_AppFreed). Host test
   tools/naming_glue_test.c: old placement puts "d".."j" one to three keys left; fixed placement puts every letter on its key.
   Not built (no devkitARM). Test steps in docs/HANDOFF.md.
+
+## Third SoulSilver sync (2026-12-29)
+- Settings menu, names and defaults now SoulSilver's; 3D look, Weather look, Wild mix, battle menu blend on the GPU, Mobile PC without the
+  Hall of Fame, Native wide edges, DS RAM window guard. Details and test card: docs/SOULSILVER_SYNC.md, docs/HANDOFF.md.
+- Compiled and linked from a clean tree with the new tools/compile_check.sh (text 6.27 MB, bss 32.2 MB, end 0x025b82b4). No hardware
+  numbers yet: from the first log compare battle frame time with gpu_b_alpha 1 and 0, and field frame time with weather_fx 1 and 0.
+
+## Battle area and Battle camera from SoulSilver (2026-12-29)
+- CAMERA and LIVE, default OFF, L+R+Y > DEBUG. Platinum's wide battle layouts draw the picture themselves (gpucomp.c, widecomp.c). NATIVE
+  battle layout left out (Nathan does not use it). Details and limits: docs/SOULSILVER_SYNC.md; test steps 9-12: docs/HANDOFF.md.
+- Compiles and links (tools/compile_check.sh); host test tools/battle_camera_test.c passes (camera pass, CPU lines, wide compositor at all
+  320 columns). Not run on a 3DS: LIVE's frame cost and video memory in wide battles are unknown, look at `[BATTLEBG]` in the first log.

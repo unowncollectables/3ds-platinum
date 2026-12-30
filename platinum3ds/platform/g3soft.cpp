@@ -125,6 +125,7 @@ static void gtPinReleaseDone(void){
  unsigned t=__atomic_load_n(&gtPinDoneT,__ATOMIC_ACQUIRE);
  while(h!=t){gtPinRel(gtPinDone[h&(GT_PIN_DONE_N-1)]);h++;}
  __atomic_store_n(&gtPinDoneH,h,__ATOMIC_RELAXED);}
+extern "C" {int G3G_LiveRecording(void);void G3G_LiveExtra(const float*,const float*,const float*,const u32*,void*,int,int,int,int,int,int,int);}
 extern "C" {int G3G_Init(void);void*G3G_TexCreate(const u32*,unsigned,unsigned);void G3G_TexFree(void*);void G3G_Begin(u32,unsigned,int);
  void G3G_Tri(int,const float*,const float*,const float*,const float*,const float*,const u32*,void*,unsigned,unsigned,int,int,int,int,int,int,int);
  void G3G_TriScreenShare(const float*,const float*,const float*,const float*,const float*,const u32*,const float*,void*,unsigned,unsigned,int,int,int,int,int,int,int);
@@ -216,8 +217,9 @@ static unsigned g3FrameNo;static Tex*usedTex[96];static unsigned usedN,postFixes
 static int postVblCfg(){static int v=-1;if(v<0){v=1;FILE*f=fopen("sdmc:/3ds/platinum3ds/config.txt","r");char l[64];int x;if(f){while(fgets(l,sizeof l,f))if(sscanf(l,"tex_postvblank=%d",&x)==1)v=x!=0;fclose(f);}PSPNativeMemLog("[G3] tex_postvblank=%d",v);}return v;}
 extern "C" int P3DS_CfgInt(const char*,int);
 static Tex b2Tex[4]; /* ss3ds 0298 Black 2 battle sprites, see b2Lookup */
+static Tex shTex[2]; /* SoulSilver 0345/0347 soft ground shadow, see shLookup */
 static Tex folTex[8*8]; /* run 73: slot 0 follower, slots 1..6 visible wild Pokemon (ss3ds 0110: 6 at once; 8 frames each), 7 = ambient flyer (0217) */
-static Tex*GetTexture(){u64 t=svcGetSystemTick();Tex*r=GetTextureImpl();if(r&&(r<folTex||r>=folTex+8*8)&&(r<b2Tex||r>=b2Tex+4)&&r->useF!=g3FrameNo+1){r->useF=g3FrameNo+1;if(usedN<96)usedTex[usedN++]=r;}u64 d=svcGetSystemTick()-t;prTex+=d;P3DS_SpkGetTexTicks+=d;return r;}
+static Tex*GetTexture(){u64 t=svcGetSystemTick();Tex*r=GetTextureImpl();if(r&&(r<folTex||r>=folTex+8*8)&&(r<b2Tex||r>=b2Tex+4)&&(r<shTex||r>=shTex+2)&&r->useF!=g3FrameNo+1){r->useF=g3FrameNo+1;if(usedN<96)usedTex[usedN++]=r;}u64 d=svcGetSystemTick()-t;prTex+=d;P3DS_SpkGetTexTicks+=d;return r;}
 /* Decode into an explicit pixel buffer. front_ov prep uses a side buffer so t->px is never rewritten while the
    worker may still CRC/sample the submit-time image (a61df82: 71 texCrc mismatches with in-place DecodeTex). */
 static bool DecodeTexTo(Tex*e,u32*o){if(!e||!o)return false;const unsigned fmt=e->fmt,w=e->w,h=e->h;
@@ -304,10 +306,29 @@ extern "C" u32*P3DS_B2TexPixels(int slot,unsigned w,unsigned h){
  gtDrainIfBusy(3); /* the worker may still read last frame's pixels */
  Tex&t=b2Tex[slot];if(!t.px||t.w!=w||t.h!=h){free(t.px);t.px=(u32*)malloc(w*h*4);if(!t.px)return nullptr;}
  texFree(t.gt);t.gt=nullptr;t.off=0x7FF80+slot*8;t.pal=0x1FE80;t.fmt=3;t.w=w;t.h=h;t.c0=1;t.gen=0;t.raw=nullptr;t.rawN=0;return t.px;}
+/* ss3ds 0345 / 0347 Battle area Look A: the soft shadow under the foe. The hook draws it with format 6 (A5I3, so the draw is blended),
+   palette base 0x1FE80 and offset 0x7FFA0 (hook 0345 alone) or 0x7FFA8 (with hook 0347), pairs no real texture uses. 64x16.
+   2026-12-25, Nathan after run 1170 (CAMERA, layout NATIVE): "its under shadow was way to much". The first texture was a dark oval
+   filling the whole 64x16 quad at up to half opacity, and hook 0345 draws that quad a quarter larger: 80x20 under every foe. The
+   game's own shadow uses the same 64x16 quad but its picture (otherpoke shadow.png, one band per size) is an oval only 26x7, 36x8
+   or 50x10 inside it, so ours was 1.6 to 3 times wider than the game's and darker. Now:
+   [1] 0x7FFA8, hook 0347: hook 0347 shrinks the quad to 0.8 of the game's oval for the battler's shadow size, so the oval fills it.
+   [0] 0x7FFA0, hook 0345 without 0347 (the quad is still 80x20): the oval takes the middle 40%, about a medium shadow's size.
+   Both peak at under a third opacity and fade out to their rim: a light contact shadow at the feet. */
+static inline Tex*shLookup(const G3SIM_TexImageParam_t&p){
+ if(p.textureFormat!=6||s_texPlttBase!=0x1FE80u||(p.textureOffset!=0x7FFA0&&p.textureOffset!=0x7FFA8))return nullptr;
+ const int k=p.textureOffset==0x7FFA8;Tex&t=shTex[k];
+ if(!t.px){u32*px=(u32*)malloc(64*16*4);if(!px)return nullptr;
+  const float fx=k?1.f:0.4f,fy=k?1.f:0.5f;
+  for(int y=0;y<16;y++)for(int x=0;x<64;x++){const float dx=(x+0.5f-32)/(32.f*fx),dy=(y+0.5f-8)/(8.f*fy),d=dx*dx+dy*dy;
+   float a=d>=1?0:(1-d);a=a*a*(3-2*a);const unsigned al=(unsigned)(a*80+0.5f);px[y*64+x]=0x00141810u|(al<<24);}
+  t.px=px;t.off=p.textureOffset;t.pal=0x1FE80;t.fmt=6;t.w=64;t.h=16;t.c0=0;t.gen=0;t.raw=nullptr;t.rawN=0;t.gt=nullptr;}
+ return &t;}
 extern "C" void P3DS_B2TexFree(int slot){if(slot<0||slot>3)return;gtDrainIfBusy(3);Tex&t=b2Tex[slot];texFree(t.gt);t.gt=nullptr;free(t.px);t.px=nullptr;}
 static Tex*GetTextureImpl(){
  const auto&p=s_texImageParam;unsigned fmt=p.textureFormat;if(!fmt)return nullptr;
  if(p.textureOffset>=0x7FF80&&p.textureOffset<=0x7FF98){Tex*bt=b2Lookup(p);if(bt)return bt;}
+ if(p.textureOffset==0x7FFA0||p.textureOffset==0x7FFA8){Tex*sh=shLookup(p);if(sh)return sh;}
  /* 2026-11-07: only a live follower/wild/flyer slot (format 3, its palette base, pixels loaded) takes this branch. #357 widened it to 0x7FFC0 and
     returned folLookup's nullptr for any other texture there: a real texture at the very top of texture VRAM (the battle grass / shiny sparkle
     8x8 at 0x7FFC0) then drew untextured, a big flat box in the wild battle intro and no shiny effect. Everything else uses the normal cache. */
@@ -347,8 +368,14 @@ static Tex*GetTextureImpl(){
 static u16 depth[256*192];
 /* 2026-11-05: fog = the polygon fog bit when the batch was deferred. The replay ran with whatever G3G_CurFog the last polygon
    left, so a deferred translucent batch could get the wrong fog bit in fog frames (non-raw path). */
+/* 2026-12-17 stereo_look (L+R+Y > LOOK > 3D look; stLatch below): one field-depth map per frame, par = b*(zf - z0) clamped to lo..hi.
+   zf = 0.5*z/w + 0.5 is an affine function of 1/w for a perspective projection, so this parallax is affine in 1/w too: the same
+   picture a real pair of cameras gives (flat floors and walls stay flat between the eyes), unlike the classic z^8 curve.
+   on = 0: classic, every path below is the old code. Jobs and deferred batches carry a copy (the worker never reads slNow). */
+struct SLook{float z0,b,lo,hi,dg;int on;};
+static SLook slNow;static bool slGather;
 /* Deferred translucents must carry the same snapshotted stereo/tex as the job: FlushDeferred runs without gtCur. */
-struct Batch{const GuVertex*v;unsigned n;Tex*tex;void*gt;unsigned tw,th;bool hasTex;G3SIM_TexImageParam_t tp;bool dw;unsigned dtest;int fog;int sd;int parL;bool wide;};
+struct Batch{const GuVertex*v;unsigned n;Tex*tex;void*gt;unsigned tw,th;bool hasTex;G3SIM_TexImageParam_t tp;bool dw;unsigned dtest;int fog;int sd;int parL;bool wide;SLook sl;};
 static GuVertex transVerts[24576];static unsigned transVN;static Batch trans[1024];static unsigned transN;
 static inline unsigned wrap(int c,unsigned size,bool rep,bool flip){
  if(!rep)return c<0?0:(unsigned)c>=size?size-1:c;
@@ -383,7 +410,12 @@ struct GJob{const GuVertex*v;unsigned n;float M[16];bool cullAll;int cullFace;in
  /* post-#485/#486: midpoint K, cull/clip/sprite flags, submit CRC + clip xform hash for g3_thr_check */
  bool hasK;float K[16];int sprDepth;int cull3d;bool cpuClip,guardClip,guardBat,edgeFix,fieldSpr;u32 snapCrc,xformCrc;
  /* g3_stereo_share: publish per job so the worker sees share ON (stereoShareOn alone raced across cores). */
- bool stereoShare;};
+ bool stereoShare;
+ /* battle_area LIVE: this job belongs to a recorded camera frame (G3G_LiveRecording at submit): no batch cull, no xfcache hit, and the
+    triangles the frame leaves out are recorded through G3G_LiveExtra */
+ bool lvRec;
+ /* stereo_look: this frame's depth map, and whether this draw feeds next frame's depth statistics (field, no W-buffer) */
+ SLook sl;bool slStat;};
 static const GJob* gtCur; /* set while GpuRawJ / DrawScreenJ run */
 static unsigned gtCheckN,gtCheckBad,gtTexBad; /* g3_thr_check: jobs verified / POD+xform / tex mismatches */
 static int stereoDepth=-1;
@@ -395,7 +427,22 @@ static inline float parOf(float zf){if(stereoDepth<0)P3DS_StereoDepth();
     ("sprite in a different spot in each eye"). Prefer the job's parL when gtCur is set (g3_thread worker / hard-clip). */
  const int lock=gtCur?gtCur->parL:parLock;
  if(lock){parN++;return kBattlePar;}
+ {const SLook&L=gtCur?gtCur->sl:slNow;if(L.on){const float p=L.b*(zf-L.z0);return p<L.lo?L.lo:p>L.hi?L.hi:p;}}
  if(!stereoDepth)return 0.65f;if(zf<0)zf=0;if(zf>1)zf=1;float z2=zf*zf,z4=z2*z2,z8=z4*z4;float p=0.3f+0.7f*z8;if(!gtCur&&parTrack){parN++;if(zf<parZMin)parZMin=zf;if(zf>parZMax)parZMax=zf;}return p;}
+/* degenerate triangle (stereo_clamp): one parallax for all three vertices; classic 0.65, stereo_look the middle of its range */
+static inline float degenPar(){const SLook&L=gtCur?gtCur->sl:slNow;return L.on?L.dg:0.65f;}
+/* screen-space vertex z (ndc*32767+32768) back to zf. Classic keeps its old z/65535; stereo_look needs the exact zf of the raw path. */
+static inline float zfScr(float z){const SLook&L=gtCur?gtCur->sl:slNow;return L.on?(z-32768.0f)*(0.5f/32767.0f)+0.5f:z*(1.0f/65535.0f);}
+/* stereo_look statistics: vertex 0 of every drawn field triangle, binned by clip w (1/8 octave from w = 2^-8). Per bin: count, sum of 1/w,
+   sum of 1-zf (small numbers keep float precision near zf = 1). Centre: vertices near the middle of the screen (where the player stands).
+   Written only inside GpuRawJ (the g3_thread worker or the game thread, never both in one frame); read and cleared by stLatch after
+   P3DS_G3BeginFrame's gtDrain(1). */
+enum{SL_NB=224};static unsigned slCnt[SL_NB],slTot,slCN;static float slIw[SL_NB],slD[SL_NB],slCIw,slCD;
+static inline void slAdd(float x,float y,float w,float zf){
+ if(!(w>1e-3f)||!(zf>=0.0f&&zf<=1.0f))return;
+ union{float f;u32 u;}b;b.f=w;int bin=(int)(b.u>>20)-(119<<3);bin=bin<0?0:bin>=SL_NB?SL_NB-1:bin;
+ const float iw=1.0f/w,d=1.0f-zf;slCnt[bin]++;slIw[bin]+=iw;slD[bin]+=d;slTot++;
+ const float nx=x*iw,ny=y*iw;if(nx<0.2f&&nx>-0.2f&&ny<0.25f&&ny>-0.25f){slCN++;slCIw+=iw;slCD+=d;}}
 static void*G3SIM_GpuTex(Tex*t){void*g=G3G_TexCreate(t->px,t->w,t->h);if(g)t->gpuGen++;return g;}
 /* Identity + sampled px content + gpu upload gen. Hashes live t->gen (c2087a3 like-for-like); freeze-on-pin
    keeps gen/px stable for in-flight jobs so thr_check does not false-positive. */
@@ -457,7 +504,7 @@ static void Tri(const GuVertex&a,const GuVertex&b,const GuVertex&c,Tex*tex,const
  if(gpuOn==1&&G3G_StereoGpuLeftOnly()){
   const bool wide=gtCur?gtCur->wide:(G3G_Wide!=0);const float xl=G3G_NativeFrame?-72.0f:wide?-32.0f:0.0f,xr=256-xl,yt=G3G_NativeFrame?-24.0f:0.0f;
   const GuVertex*o[3]={&a,&b,&c};float XL[3],XR[3],Y[3],Z[3],U[3],W[3],dsh[3];u32 C[3];
-  for(int k=0;k<3;k++){float par=parOf(o[k]->z*(1.0f/65535.0f));float shL=parL?lockSh(0,sd,parL):-sd*par,shR=parL?lockSh(1,sd,parL):sd*par;
+  for(int k=0;k<3;k++){float par=parOf(zfScr(o[k]->z));float shL=parL?lockSh(0,sd,parL):-sd*par,shR=parL?lockSh(1,sd,parL):sd*par;
    XL[k]=o[k]->x+shL;XR[k]=o[k]->x+shR;dsh[k]=XR[k]-XL[k];Y[k]=o[k]->y;Z[k]=o[k]->z;U[k]=o[k]->u;W[k]=o[k]->v;C[k]=o[k]->color;}
   if(fmaxf(XL[0],fmaxf(XL[1],XL[2]))<xl&&fmaxf(XR[0],fmaxf(XR[1],XR[2]))<xl)return;
   if(fminf(XL[0],fminf(XL[1],XL[2]))>xr&&fminf(XR[0],fminf(XR[1],XR[2]))>xr)return;
@@ -468,7 +515,7 @@ static void Tri(const GuVertex&a,const GuVertex&b,const GuVertex&c,Tex*tex,const
   else if(tex){if(!tex->gt&&!gtInWorker)tex->gt=G3G_TexCreate(tex->px,tex->w,tex->h);gt=tex->gt;tw=tex->w;th=tex->h;}
   G3G_TriScreenShare(XL,Y,Z,U,W,C,dsh,gt,tw,th,tp.repeatS,tp.repeatT,tp.flipS,tp.flipT,blend,dwrite,dtest);return;}
  GuVertex v[3]={a,b,c};const GuVertex*o[3]={&a,&b,&c};
- for(int eye=-1;eye<=1;eye+=2){for(int k=0;k<3;k++){float par=parOf(o[k]->z*(1.0f/65535.0f));/* perspective NDC z bunches near 1: z^8 spreads it */v[k].x=o[k]->x+(parL?lockSh(eye>0,sd,parL):eye*sd*par);}
+ for(int eye=-1;eye<=1;eye+=2){for(int k=0;k<3;k++){float par=parOf(zfScr(o[k]->z));/* perspective NDC z bunches near 1: z^8 spreads it */v[k].x=o[k]->x+(parL?lockSh(eye>0,sd,parL):eye*sd*par);}
   TriEye(v[0],v[1],v[2],tex,tp,blend,dwrite,dtest,eye<0?GPU3D::NativeFrame:frameR,eye<0?depth:depthR);}
 }
 static void TriEye(const GuVertex&a,const GuVertex&b,const GuVertex&c,Tex*tex,const G3SIM_TexImageParam_t&tp,bool blend,bool dwrite,unsigned dtest,u32*fb,u16*depth){
@@ -584,6 +631,7 @@ static unsigned culledTris,cpuClipped,rejOut,rejMask;int vdump,vdumpN;
 /* 2026-11-07 (enemy attacks / Intimidate invisible since #353): battle effect quads are huge and run far past the 2x guard band; #353 sent them to the PICA clipper, which
    drops them. Battles keep the old CPU-clip rule; only the field (Bellchime sky) uses the new one. */
 static inline bool guardBattle(){extern int P3DS_InBattle,P3DS_InField;return P3DS_InBattle!=0||P3DS_InField==0;} /* name kept: "not the field" = battle, evolution, Hall of Fame, title/intro, contest, Pokedex... only the field uses the PICA clipper for the guard band */
+static inline bool slFieldNow(){extern int P3DS_InBattle,P3DS_InField;return P3DS_InField!=0&&P3DS_InBattle==0;} /* stereo_look: overworld, no battle */
 static int guardClip(){static int v=-1;if(v<0){v=P3DS_CfgInt("g3_guardclip",0);PSPNativeMemLog("[GPU3D] g3_guardclip=%d",v);}return v;}
 /* gpu3d_cpuclip=1 (default): clip/divide on the CPU (same as the clean CPU renderer), raster on the GPU.
    Run 26: black spots only on the clip-space GPU path. 0 = old clip-space path. */
@@ -761,6 +809,7 @@ static float qwKOf(const GJob&J){
  return ((G3G_NativeFrame?1.5625f:J.wide?1.25f:1.0f)+(J.edgeFix&&J.sd?J.sd*(1.0f/128.0f):0.0f))*(J.mid?kMidEdge:1.0f);}
 /* batch-level off-screen reject (g3_batchcull). Returns 1 if the whole batch is outside one clip plane. Fills chunkOff / chunked for the per-chunk skip. */
 static int CullBatch(const GJob&J,bool&chunked){
+ if(J.lvRec){chunked=false;return 0;}   /* battle_area LIVE: a recorded camera frame keeps the batches outside its view (the moving camera sees them) */
  const GuVertex*v=J.v;const unsigned n=J.n;const float *matrix=J.M;const float qwK=qwKOf(J);chunked=false;
  float mcM[16];if(J.mid||G3G_NativeFrame){memcpy(mcM,J.M,sizeof mcM);for(int k=0;k<4;k++)mcM[4*k+1]*=1.0f/fieldYLimit(J.mid);matrix=mcM;}   /* fps60: clip y shrunk = the same rim top and bottom as qwK gives left and right */
  if(n>=(J.replay?9u:24u)&&P3DS_BatchCullCfg()){float(*cb)[6]=BoxesFor(v,n,J.replay && (!J.xfKey || J.xfKey==v));const bool zp=!J.wbuf;bcTested++;fastBatchOn=P3DS_FastBoundsCfg()!=0;if(fastBatchOn)fastPlanes.prepare(matrix,qwK,zp);
@@ -818,7 +867,7 @@ static void GpuRawJ(const GJob&J0){
      J.tex?J.tex->off:0,J.gt,J.texGpuGen,liveGpu,(unsigned)J.texCrc,(unsigned)live);}}
  }
  /* xfcache is safe with depth-1 + ListFreeNow clearing the slot; hits help when the camera is still. */
- const bool doProf=P3DS_G3ProfCfg()!=0;const bool doXf=P3DS_G3XfCacheCfg()!=0;const bool fastXf=P3DS_G3FastXformCfg()!=0;
+ const bool doProf=P3DS_G3ProfCfg()!=0;const bool doXf=P3DS_G3XfCacheCfg()!=0&&!J.lvRec;const bool fastXf=P3DS_G3FastXformCfg()!=0;
  /* Coarse timers only (one tick read per stage per batch). Per-triangle svcGetSystemTick cost ~10+ ms/frame with g3_prof=1. */
  u64 tRaw0=0,t0=0,t1=0;if(doProf)tRaw0=t0=svcGetSystemTick();
  const GuVertex*v=J.v;const unsigned n=J.n;const void*xfKey=J.xfKey?J.xfKey:v;
@@ -851,8 +900,8 @@ static void GpuRawJ(const GJob&J0){
    if(doProf){t1=svcGetSystemTick();prXform+=t1-t0;t0=t1;}
    for(unsigned t=0;t<slot.nTri;t++){const XfTri&T=xfArena[slot.base+t];drawnTris++;
     if(!sd){G3G_TriClip(0,T.c,T.su,T.sv,T.col,J.gt,tp.repeatS,tp.repeatT,tp.flipS,tp.flipT,translucent,dw,dtest,nullptr);continue;}
-    float zf3[3];bool degen=false;for(int k=0;k<3;k++){float w=T.c[4*k+3];zf3[k]=w>1e-6f?0.5f*T.c[4*k+2]/w+0.5f:1.0f;if(!degen&&zDegenerate(w,zf3[k]))degen=true;}if(degen)stereoClamped++;
-    float shL[3],shR[3];for(int k=0;k<3;k++){if(parL){shL[k]=lockSh(0,sd,parL);shR[k]=lockSh(1,sd,parL);}else{const float p=degen?0.65f:parOf(sprZf>=0.0f?sprZf:zf3[k]);shL[k]=-sd*p;shR[k]=sd*p;}}
+    float zf3[3];bool degen=false;for(int k=0;k<3;k++){float w=T.c[4*k+3];zf3[k]=w>1e-6f?0.5f*T.c[4*k+2]/w+0.5f:1.0f;if(!degen&&zDegenerate(w,zf3[k]))degen=true;}if(degen)stereoClamped++;else if(J.slStat)slAdd(T.c[0],T.c[1],T.c[3],zf3[0]);
+    float shL[3],shR[3];for(int k=0;k<3;k++){if(parL){shL[k]=lockSh(0,sd,parL);shR[k]=lockSh(1,sd,parL);}else{const float p=degen?degenPar():parOf(sprZf>=0.0f?sprZf:zf3[k]);shL[k]=-sd*p;shR[k]=sd*p;}}
     G3G_TriClip2(T.c,T.su,T.sv,T.col,J.gt,tp.repeatS,tp.repeatT,tp.flipS,tp.flipT,translucent,dw,dtest,shL,shR);}
    if(doProf){prQueue+=svcGetSystemTick()-t0;prRaw+=svcGetSystemTick()-tRaw0;}
    gtCur=prev;return;}}
@@ -889,13 +938,16 @@ static void GpuRawJ(const GJob&J0){
   if(J.wbuf){/* run 31: DS W-buffer (SwapBuffers bit1): depth = w, linear. With z-buffer depth the title's projection
      gave z==w for every vertex (all depth ~1.0), so Giratina's body lost the depth test. */
    for(int k=0;k<3;k++){float*q=c+4*k;q[2]=wDepthZ(q[3]);}}
-  if(out){rejOut++;rejMask|=out;if(vdump&&vdumpN<400){vdumpN++;PSPNativeMemLog("[VDUMP] REJ out=%02x v0 %.2f %.2f %.2f %.2f v1 %.2f %.2f %.2f %.2f v2 %.2f %.2f %.2f %.2f",out,c[0],c[1],c[2],c[3],c[4],c[5],c[6],c[7],c[8],c[9],c[10],c[11]);}continue;}/* all three vertices outside one plane */
+  if(out){rejOut++;rejMask|=out;if(vdump&&vdumpN<400){vdumpN++;PSPNativeMemLog("[VDUMP] REJ out=%02x v0 %.2f %.2f %.2f %.2f v1 %.2f %.2f %.2f %.2f v2 %.2f %.2f %.2f %.2f",out,c[0],c[1],c[2],c[3],c[4],c[5],c[6],c[7],c[8],c[9],c[10],c[11]);}
+   if(J.lvRec&&!(out&16))G3G_LiveExtra(c,su,sv,col,J.gt,tp.repeatS,tp.repeatT,tp.flipS,tp.flipT,translucent,dw,dtest);   /* outside the view, not past the far plane: recorded only */
+   continue;}/* all three vertices outside one plane */
   if(vdump&&vdumpN<400&&(drawnTris%8)==0){vdumpN++;PSPNativeMemLog("[VDUMP] OK v0 %.2f %.2f %.2f %.2f v1 %.2f %.2f %.2f %.2f v2 %.2f %.2f %.2f %.2f",c[0],c[1],c[2],c[3],c[4],c[5],c[6],c[7],c[8],c[9],c[10],c[11]);}
   if(J.cpuClip){/* run 27: only tris touching the near/far planes or outside a 2x guard band go through CPU clipping
      (PICA clipping there gave the black spots); the rest stay on the fast clip-space path. 2026-11-05: guard band only with g3_guardclip=1. */
    bool hard=false;for(int k=0;k<3;k++){const float*q=c+4*k;float w=q[3];if(w<1e-3f||q[2]>w||q[2]<-w||((J.guardClip||J.guardBat)&&(fabsf(q[0])>2*w||fabsf(q[1])>2*w))){hard=true;break;}}
     if(hard){if(xfOut){xfHard=true;xfOut=nullptr;xfSkipHard++;}
     /* Hard-clip draws both eyes via G3G_Tri; G3G_Tri expands any pending left-only share verts first. */
+    if(J.lvRec)G3G_LiveExtra(c,su,sv,col,J.gt,tp.repeatS,tp.repeatT,tp.flipS,tp.flipT,translucent,dw,dtest);   /* LIVE: its clip coordinates, for the moving camera */
     GuVertex hardBuf[24];unsigned m=RawToScreenBuf(J,v+i,3,hardBuf,(unsigned)(sizeof hardBuf/sizeof hardBuf[0]));if(m)DrawScreenJ(J,hardBuf,m,false);cpuClipped++;clipN++;continue;}}
   if(J.cullFace&&cullMode3d&&c[3]>1e-6f&&c[7]>1e-6f&&c[11]>1e-6f){
    float x0=c[0]/c[3],y0=c[1]/c[3],x1=c[4]/c[7],y1=c[5]/c[7],x2=c[8]/c[11],y2=c[9]/c[11];
@@ -905,8 +957,8 @@ static void GpuRawJ(const GJob&J0){
   if(xfOut){XfTri&T=xfArena[xfBase+xfNTri++];memcpy(T.c,c,sizeof T.c);memcpy(T.col,col,sizeof T.col);memcpy(T.su,su,sizeof T.su);memcpy(T.sv,sv,sizeof T.sv);}
   if(!sd){G3G_TriClip(0,c,su,sv,col,J.gt,tp.repeatS,tp.repeatT,tp.flipS,tp.flipT,translucent,dw,dtest,nullptr);continue;}
   /* 2026-11-04: zf and the parallax once per vertex, both eyes written in one G3G_TriClip2 pass (was: all of it per eye) */
-  float zf3[3];bool degen=false;for(int k=0;k<3;k++){float w=c[4*k+3];zf3[k]=w>1e-6f?0.5f*c[4*k+2]/w+0.5f:1.0f;if(!degen&&zDegenerate(w,zf3[k]))degen=true;}if(degen)stereoClamped++;
-  float shL[3],shR[3];for(int k=0;k<3;k++){if(parL){shL[k]=lockSh(0,sd,parL);shR[k]=lockSh(1,sd,parL);}else{const float p=degen?0.65f:parOf(sprZf>=0.0f?sprZf:zf3[k]);shL[k]=-sd*p;shR[k]=sd*p;}}
+  float zf3[3];bool degen=false;for(int k=0;k<3;k++){float w=c[4*k+3];zf3[k]=w>1e-6f?0.5f*c[4*k+2]/w+0.5f:1.0f;if(!degen&&zDegenerate(w,zf3[k]))degen=true;}if(degen)stereoClamped++;else if(J.slStat)slAdd(c[0],c[1],c[3],zf3[0]);
+  float shL[3],shR[3];for(int k=0;k<3;k++){if(parL){shL[k]=lockSh(0,sd,parL);shR[k]=lockSh(1,sd,parL);}else{const float p=degen?degenPar():parOf(sprZf>=0.0f?sprZf:zf3[k]);shL[k]=-sd*p;shR[k]=sd*p;}}
   G3G_TriClip2(c,su,sv,col,J.gt,tp.repeatS,tp.repeatT,tp.flipS,tp.flipT,translucent,dw,dtest,shL,shR);
  }
  if(doProf){u64 tn=svcGetSystemTick();const u64 loop=tn-tLoop;
@@ -1083,6 +1135,7 @@ static int parSideOf(const GJob&J,const GuVertex*v,unsigned n,bool raw){
  const int e=P3DS_BattleRowExtra((int)lrintf(yy),J.sd);if(e>0)parFoeN++;else if(e<0)parMineN++;return kParLock+e;}
 static void gtSnapshot(GJob&J,const GuVertex*v,unsigned n,bool raw){
  extern int P3DS_InField,P3DS_InBattle;
+ J.lvRec=G3G_LiveRecording()!=0;
  J.v=v;J.n=n;J.replay=(v==replayV);J.xfKey=J.replay?v:nullptr;J.sd=stereoSd;J.parL=parLock;J.mid=G3G_MidRec!=0;J.wide=G3G_Wide!=0;
  memcpy(J.M,rawM,sizeof J.M);J.cullAll=cullAll;J.cullFace=cullFace;J.fog=s_curPolygonAttr.fogEnable?1:0;J.depthTest=s_curPolygonAttr.depthTest;
  J.tp=s_texImageParam;J.tdw=s_SIM_transDepthWrite!=0;J.wbuf=wbufOn();J.tex=nullptr;J.gt=nullptr;J.hasTex=false;J.tw=J.th=0;J.texGen=0;J.texGpuGen=0;J.texCrc=0;J.chunked=false;J.cmask=nullptr;J.screen=false;J.deferOk=false;
@@ -1094,7 +1147,8 @@ static void gtSnapshot(GJob&J,const GuVertex*v,unsigned n,bool raw){
  if(titleGpuZ){static bool said;if(!said){said=true;PSPNativeMemLog("[LUGIA] GPU clips title W-buffer triangles in GPU Z mode");}}
  J.edgeFix=edgeFixCfg()!=0;J.fieldSpr=(P3DS_InField!=0&&P3DS_InBattle==0);J.snapCrc=0;J.xformCrc=0;
  if(J.parL)J.parL=parSideOf(J,v,n,raw);
- J.stereoShare=stereoSd&&P3DS_G3StereoShareCfg();}
+ J.stereoShare=stereoSd&&P3DS_G3StereoShareCfg();
+ J.sl=slNow;J.slStat=slGather&&!J.wbuf&&J.fieldSpr&&!J.parL;}
 static void gtResolveTex(GJob&J){
  /* Depth-1 (fence 0): wait for idle before any resolve. Fence 1+: GetTexture/Decode anytime; pin the gt so a
     later LRU/re-decode cannot free it. Fence 1 still waits before TexCreate; fence 2 (DEEP) skips that wait
@@ -1190,7 +1244,7 @@ static void DrawScreenJ(const GJob&J0,const GuVertex*v,unsigned n,bool deferOk){
  bool translucent=(v[0].color>>24)<250||((J.hasTex||tex)&&(tp.textureFormat==1||tp.textureFormat==6));
  unsigned dtest=J.depthTest;
  if(translucent&&deferOk){if(transN<1024&&transVN+n<=24576){memcpy(transVerts+transVN,v,n*sizeof(GuVertex));
-  trans[transN++]={transVerts+transVN,n,tex,J.gt,J.tw,J.th,J.hasTex,tp,J.tdw,dtest,G3G_CurFog,J.sd,J.parL,J.wide};transVN+=n;gtCur=prev;return;}}
+  trans[transN++]={transVerts+transVN,n,tex,J.gt,J.tw,J.th,J.hasTex,tp,J.tdw,dtest,G3G_CurFog,J.sd,J.parL,J.wide,J.sl};transVN+=n;gtCur=prev;return;}}
  for(unsigned i=0;i+2<n;i+=3)Tri(v[i],v[i+1],v[i+2],tex,tp,translucent,!translucent||J.tdw,dtest);
  gtCur=prev;
 }
@@ -1322,7 +1376,7 @@ void G3SIM_FlushDeferred(){
   Batch&b=trans[i];G3G_CurFog=b.fog;
   /* Rebuild a stack job so Tri/parOf/TriEye use the snapshotted stereo/tex, not live globals. */
   GJob tmp={};tmp.v=b.v;tmp.n=b.n;tmp.tex=b.tex;tmp.gt=b.gt;tmp.tw=b.tw;tmp.th=b.th;tmp.hasTex=b.hasTex;tmp.tp=b.tp;
-  tmp.tdw=b.dw;tmp.depthTest=b.dtest;tmp.fog=b.fog;tmp.sd=b.sd;tmp.parL=b.parL;tmp.wide=b.wide;
+  tmp.tdw=b.dw;tmp.depthTest=b.dtest;tmp.fog=b.fog;tmp.sd=b.sd;tmp.parL=b.parL;tmp.wide=b.wide;tmp.sl=b.sl;
   const GJob*prev=gtCur;gtCur=&tmp;
   for(unsigned k=0;k+2<b.n;k+=3)Tri(b.v[k],b.v[k+1],b.v[k+2],b.tex,b.tp,true,b.dw,b.dtest);
   gtCur=prev;}
@@ -1413,6 +1467,57 @@ void PSPNativeRawMatrix(const s32*m,unsigned gen){
  G3SIM_FlushArray();rawMode=true;rawGen=gen;memcpy(rawMFx,m,64);rawMFxOk=1;for(int i=0;i<16;i++)rawM[i]=m[i]/4096.0f;}
 void PSPNativeRawMode(int v){if(rawMode!=(v!=0)){G3SIM_FlushArray();rawMode=v!=0;if(!rawMode)rawMFxOk=0;}}
 /* Frame start: clear the 3D layer to the DS CLEAR_COLOR / CLEAR_DEPTH registers. */
+/* stereo_look, once per frame on the game thread (P3DS_G3BeginFrame, GPU 3D, after gtDrain(1) so no job is running).
+   Builds this frame's map from last frame's field statistics:
+   - anchor 0 (parallax 0, the screen plane): DEEP = the nearest 3% of the scene, POP = the middle of the screen (the player)
+   - anchor 1 (far): the 90th percentile of depth gets 0.85 of the shift, or less when the scene is shallow (gain cap kGain:
+     parallax = k*(1 - w0/w), k <= 2.5, so a flat room does not turn into a cardboard cut-out)
+   - check: the median bin must sit on the same 1/w line, else the frame is not one perspective view -> no new map
+   A bad frame keeps the last map for up to 30 frames, then classic. Anchors are smoothed (10%/frame) so walking does not breathe.
+   Clamp: DEEP 0..1 (nothing in front of the screen), POP -0.5..1 (the foreground comes out, at most half the shift; k is also capped so the nearest 3% stays inside it). */
+extern "C" int P3DS_StereoLookCfg(void);
+static int slHold;static bool slEOk;static float slEz0,slEz1,slEpf;static int slMode;
+static unsigned slUsed,slHeld,slOff,slFew,slFlat,slBent,slSamp,slFr,slTicks;static float slRatioSum;
+static void stLatch(){
+ const u64 t0=svcGetSystemTick();
+ const int mode=P3DS_StereoLookCfg();
+ const bool want=mode!=0&&stereoSd!=0&&parLock==0&&slFieldNow();
+ if(!want){slNow.on=0;slEOk=false;slHold=0;slGather=false;slMode=mode;
+  if(slTot){memset(slCnt,0,sizeof slCnt);memset(slIw,0,sizeof slIw);memset(slD,0,sizeof slD);slTot=slCN=0;slCIw=slCD=0;}return;}
+ if(mode!=slMode){slEOk=false;slHold=0;slMode=mode;}
+ int why=0;float z0=0,z1=0,pf=0,r=0,w0=0,w1=0;const unsigned tot=slTot;
+ if(!slGather||tot<64)why=1;else{
+  /* percentile bin, walking from the nearest (small w) bin */
+  auto pct=[&](float q)->int{const unsigned need=(unsigned)(q*(float)tot);unsigned cum=0;for(int i=0;i<SL_NB;i++){cum+=slCnt[i];if(cum>need)return i;}return SL_NB-1;};
+  const int bN=pct(0.03f),bM=pct(0.5f),bF=pct(0.90f);
+  float iw0,d0;if(mode==2){if(slCN<8)why=1;iw0=slCN?slCIw/slCN:0;d0=slCN?slCD/slCN:0;}else{iw0=slIw[bN]/slCnt[bN];d0=slD[bN]/slCnt[bN];}
+  const float iw1=slIw[bF]/slCnt[bF],d1=slD[bF]/slCnt[bF],iwm=slIw[bM]/slCnt[bM],dm=slD[bM]/slCnt[bM];
+  if(!why){
+   r=iw0>0?1.0f-iw1/iw0:0;w0=iw0>0?1.0f/iw0:0;w1=iw1>0?1.0f/iw1:0;
+   if(r<0.05f||!(d0>d1))why=2; /* far anchor not clearly behind anchor 0 (flat scene, or no perspective) */
+   else{/* zf is affine in 1/w: the median bin must sit on the anchors' line within 10% of the span */
+    const float dPred=d0+(iwm-iw0)*(d1-d0)/(iw1-iw0);if(fabsf(dm-dPred)>0.1f*(d0-d1))why=3;}}
+  if(!why){z0=1.0f-d0;z1=1.0f-d1;
+   /* k: parallax = k*(1 - w0/w). Far anchor at 0.85, k <= 2.5; POP also keeps its nearest 3% inside -0.5 so the foreground stays rigid (no clamp) */
+   float k=0.85f/r;if(k>2.5f)k=2.5f;
+   if(mode==2){const float rn=(slIw[bN]/slCnt[bN])/iw0-1.0f;if(rn>0.0f&&k*rn>0.5f)k=0.5f/rn;}
+   pf=k*r;}}
+ if(why==1)slFew++;else if(why==2)slFlat++;else if(why==3)slBent++;
+ if(!why){if(!slEOk){slEz0=z0;slEz1=z1;slEpf=pf;static unsigned onLogs;
+   if(onLogs++<24)PSPNativeMemLog("[STEREO] look %s on: screen plane at w %.2f, far w %.2f (depth ratio %.2f), far parallax %.2f of the %d px shift, %u samples",
+    mode==2?"POP":"DEEP",w0,w1,w0>0?w1/w0:0.0f,pf,stereoSd,tot);}
+  else{slEz0+=0.1f*(z0-slEz0);slEz1+=0.1f*(z1-slEz1);slEpf+=0.1f*(pf-slEpf);}
+  slEOk=true;slHold=0;slUsed++;slRatioSum+=w0>0?w1/w0:0.0f;}
+ else if(slEOk&&slHold<30){slHold++;slHeld++;}
+ else{static unsigned offLogs;if(slEOk&&offLogs++<24)PSPNativeMemLog("[STEREO] look %s: no usable depth for 30 frames (few %u, flat %u, not one view %u), classic until it comes back",mode==2?"POP":"DEEP",slFew,slFlat,slBent);slEOk=false;slOff++;}
+ if(slEOk&&slEz1>slEz0){const float lo=mode==2?-0.5f:0.0f,b=slEpf/(slEz1-slEz0);float dg=0.5f*slEpf;
+  slNow.z0=slEz0;slNow.b=b;slNow.lo=lo;slNow.hi=1.0f;slNow.dg=dg;slNow.on=1;}
+ else slNow.on=0;
+ slSamp+=tot;memset(slCnt,0,sizeof slCnt);memset(slIw,0,sizeof slIw);memset(slD,0,sizeof slD);slTot=slCN=0;slCIw=slCD=0;slGather=true;
+ slTicks+=(unsigned)(svcGetSystemTick()-t0);
+ if(++slFr>=300){PSPNativeMemLog("[STEREO] look 300f %s: map %u frames, held %u, classic %u (few %u, flat %u, not one view %u), avg depth ratio %.2f, far parallax %.2f, %u samples/f, latch %u us/f",
+   mode==2?"POP":"DEEP",slUsed,slHeld,slOff,slFew,slFlat,slBent,slUsed?slRatioSum/slUsed:0.0f,slEOk?slEpf:0.0f,slSamp/300,slTicks/268/300);
+  slFr=slUsed=slHeld=slOff=slFew=slFlat=slBent=slSamp=slTicks=0;slRatioSum=0;}}
 extern "C" int P3DS_StereoShiftNow(void);
 void P3DS_G3BeginFrame(void){CRUMB("g3-begin");g3FrameNo++;usedN=0;frameTicks=svcGetSystemTick();idleAtBegin=P3DS_VblIdleTicks;(void)P3DS_G3ProfCfg();stereoSd=P3DS_StereoShiftNow();{extern int P3DS_InBattle;extern int P3DS_BattleDepthLock(void);static unsigned bf;static int wasB;
  parLock=(stereoSd&&P3DS_BattleDepthLock())?kParLock:0;{extern int P3DS_BattleSideExtra(int);parSideE=parLock?P3DS_BattleSideExtra(stereoSd):0;}parTrack=stereoSd&&P3DS_InBattle&&!parLock;
@@ -1426,8 +1531,9 @@ void P3DS_G3BeginFrame(void){CRUMB("g3-begin");g3FrameNo++;usedN=0;frameTicks=sv
  if(gpuReq>=0){gpuOn=gpuReq&&G3G_Init()?1:0;gpuReq=-1;PSPNativeMemLog("[GPU3D] L+R+Y: gpu3d=%d",gpuOn);}
  /* CPU renderer (GPU 3D init failed or turned off with L+R+Y): DS W-buffer frames (title Lugia) use the perspective-correct raster TriWPersp */
  wPerspFrame=gpuOn!=1&&s_SIM_useWBuffer&&wbufOn()&&G3G_WDepthOn()!=3;
- if(gpuOn==1){gtDrain(1);const int cw=P3DS_G3ThreadCfg();const int ab=cw==2?(int)((gtAbN++/1200)&1):cw;const int want=ab&&gtStart();if(want!=gtCfg){gtCfg=want;if(gtCfg)xfClear();PSPNativeMemLog("[G3THR] now %s%s",gtCfg?"ON":"OFF",cw==2?" (A/B test block)":"");}u16 dz=(u16)(((cd&0x7FFF)*2)|1);G3G_SetStereoShare(stereoSd&&P3DS_G3StereoShareCfg());frameHadGeom=0;G3G_Begin(v,dz?dz:0xFFFF,stereoSd);mdFrameBegin(G3G_MidRec!=0);transN=transVN=0;return;}
+ if(gpuOn==1){gtDrain(1);stLatch();const int cw=P3DS_G3ThreadCfg();const int ab=cw==2?(int)((gtAbN++/1200)&1):cw;const int want=ab&&gtStart();if(want!=gtCfg){gtCfg=want;if(gtCfg)xfClear();PSPNativeMemLog("[G3THR] now %s%s",gtCfg?"ON":"OFF",cw==2?" (A/B test block)":"");}u16 dz=(u16)(((cd&0x7FFF)*2)|1);G3G_SetStereoShare(stereoSd&&P3DS_G3StereoShareCfg());frameHadGeom=0;G3G_Begin(v,dz?dz:0xFFFF,stereoSd);mdFrameBegin(G3G_MidRec!=0);transN=transVN=0;return;}
  if(gtCfg){gtDrain(1);gtCfg=0;}
+ slNow.on=0;slGather=false; /* CPU 3D: classic depth (stereo_look needs the GPU path's statistics) */
  G3G_DirectInvalidate();/* gpu_direct3d: this frame is CPU-rendered, NativeFrame is the truth again */
  for(unsigned i=0;i<256*192;i++)GPU3D::NativeFrame[i]=v;
  u16 dz=(u16)(((cd&0x7FFF)*2)|1);for(unsigned i=0;i<256*192;i++)depth[i]=dz?dz:0xFFFF;

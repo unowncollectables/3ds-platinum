@@ -83,7 +83,7 @@ north, Route 211 east and Celestic Town) from one roll per area name and three-h
 (`ov5_021D5F7C` / the three weather calls in `fieldmap.c`); the saved weather is never written, so battles and scripts see the
 game's own weather. `seasonal_trees` tints the leaves of Platinum's tree palettes (`tree01`, `tree2_*`, `tree3_*`,
 `conttree*`, `g1_tree*`, found in the ROM's map_tex_set.narc) when an area loads (`area_data.c`). Both default ON, like
-SoulSilver. Not ported: the Johto weather radar and seasonal particles (petals, leaves).
+SoulSilver. Not ported: the Johto weather radar. Seasonal particles came with the third sync (2026-12-29).
 
 ## Event Pokemon without the event (2026-11-25)
 
@@ -202,3 +202,62 @@ SoulSilver main had three new commits (Codex, Dec 13) after the second sync.
   without those keys. Set Wild Pokemon behave OFF (HUNT) or Move type hint OFF (BATTLE) to rule them out. Rows 136-141 stay OFF.
 - Fixed in the review: logring cfgTab entries for fps60_battle, town_life, dexnav, daily_tasks (no more UNLISTED lines), use
   counters for DexNav and tasks, route 216-217 task goals need 6 badges, unused tasks.c hash() removed, README defaults corrected.
+
+## Third sync (2026-12-29): SoulSilver 99f91b2..c38618d
+
+Nathan: "we need to unify this game with soulsilver like everything we can do to make them all on the same page" and "i want
+platinum to get everything its missing". Method: three-way merge of the shared platform files (base 99f91b2), game hooks rewritten
+for pokeplatinum. Compiled and linked in full with the new `tools/compile_check.sh`; **not run on a 3DS or an emulator**.
+
+| What | SoulSilver | Platinum | Switch |
+|---|---|---|---|
+| Settings menu | `kTabs` | same tabs, order, names and explanations (`kPTabs`); rows SoulSilver no longer shows are in hidden DEBUG; no key renamed | - |
+| Defaults | psp_ctru.c | `town_life`, `daily_tasks`, `dexnav` now start ON like SoulSilver (config.txt still wins). Daily tasks pay an item into the bag with the game's own Bag_TryAddItem | rows |
+| 3D look | 717eb20 | g3soft.cpp merged | `stereo_look`, CLASSIC |
+| Battle menu on GPU | da3eb75, e176f36 | gpucomp.c exact blend; Platinum's battle_subscreen.c uses the same 8/12 blend. `wide_gpu` paths kept | `gpu_b_alpha`, ON |
+| Weather look | 0319 | p3ds_follower.h: soft rainbow and seasonal particles (Platinum had none). More petals/leaves on wooded routes, Floaroma (spring), Eterna City (autumn) | `weather_fx`, NEW |
+| Wild mix | 0320, 0321 | wild_encounters.c, own table of Kanto/Johto/Hoenn Pokemon; "Wild Pokemon here", visible wilds and DexNav agree | `wild_mix`, OFF |
+| Mobile PC, no Hall of Fame | 0331 | field_control.c; `mobile_pc_dev` retired | `mobile_pc`, OFF |
+| Native wide sides, shiny flash to the edges, long setting texts | 98309b3, d538c39, 704d3d2 | gpuscale.c, render3ds.cpp, ss3ds_settings_ui.h | - |
+| DS RAM window guard | 082afea | mkld.py: the link stops if the program ever reaches 0x027ffc00. Platinum ends at 0x025b82b4, so nothing had to move | - |
+
+Wild mix check (host test over the ROM-free encounter data of the decomp, 154 maps, morning/day/night, before/after the Hall of
+Fame): 115 maps get something, never over the budget, never a slot whose Pokemon would disappear, nothing in the Great Marsh.
+
+Not ported, on purpose:
+* The NATIVE **Battle layout** (hook 0346): Nathan does not use it ("it shrinks stuff"). Battle area and Battle camera are in, see below.
+* SoulSilver 663 (Valentine's Day) and 664 (Global Terminal), merged after c38618d: not looked at yet.
+* **Christmas in Johto** (0348-0353): built around Johto's maps.
+* Task list page: Platinum's own page already shows the whole title.
+* Encounter finder / Pokegear pages: Johto only (see phase 2).
+
+Nothing went back to SoulSilver in this sync. Still Platinum only: Exp. Share for the whole party, Swap catch into party, RNG info.
+The Black 2 back sprite size (`b2_sprites` 1-3) was a Platinum fix. SoulSilver's back sprites are fine as they are (Nathan,
+2026-12-29), so it is not a gap to close there.
+
+### Battle area and Battle camera (2026-12-29, SoulSilver hooks 0340-0345 and 0347)
+
+L+R+Y > DEBUG. `battle_area` 0 OFF (default), 1 CAMERA, 3 LIVE (2 reads as CAMERA). `battle_camera` 0 CLOSE, 1 WIDE (default), 2 HIGH.
+Used from the next battle on. Never touches the save.
+
+| Piece | Where on Platinum |
+|---|---|
+| Notes the place, holds the field a few black frames | `field_battle_data_transfer.c`, `encounter.c` (wild, trainer, Safari, Pal Park, catching tutorial) |
+| Camera behind the player during those frames | `overlay005/fieldmap.c` |
+| Picture, sky, haze, log | `platform/battlearea.c` |
+| LIVE: keeps the camera frame's triangles, draws them each battle frame | `g3gpu.c`, `g3soft.cpp` |
+| Shows it: wide layout on the GPU / on the CPU / 4:3 GPU / 4:3 CPU | `gpucomp.c` (`P3DS_GcCapWide`, tag blend) / `widecomp.c` (`WC_SetCap`) / `gpucomp.c` / `GPU2D_Soft.cpp` hook |
+| Soft shadow under the foe | `pokemon_sprite.c`, `g3soft.cpp` `shLookup` |
+| Upright flat trees and signs turn to the camera | `full/sbc_bby_port.py`, `build/p3ds_sbc.o` |
+
+Different from SoulSilver, because Platinum's battles use its own 320-wide layouts:
+* The wide compositors draw the picture across all 320 columns themselves. SoulSilver adds it to the side strips afterwards.
+* With LIVE on, `wide_gpu` also runs with the 3D slider down, because LIVE is drawn by the GPU. A frame the GPU cannot take (window
+  effects such as the ball throw) shows the still picture.
+* The platforms are part of the same background layer, so they are hidden with it. SoulSilver's platform recolouring is not ported.
+
+Limits:
+* With the slider up, the wide layouts show the place at one depth in both eyes. Only the 4:3 view moves it back per eye.
+* Native wide ALL: the margins outside the 320 px battle keep the edge colour.
+* The Elite Four, Battle Frontier, Distortion World and Giratina keep the game's art, and so do link battles.
+* LIVE needs 512 KB of video memory. Without it the still picture stays (log `[BATTLEBG] live: no VRAM`).

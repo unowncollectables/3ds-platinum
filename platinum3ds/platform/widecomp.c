@@ -79,6 +79,7 @@ static u32 toM(u16 c) { u32 r = (c & 31) << 3, g = ((c >> 5) & 31) << 3, b = ((c
 /* the 3D layer's 6-bit-per-channel pixel in the same format */
 static u32 from3D(u32 c) { u32 v = (c << 2) & 0x00FCFCFCu; return v | ((v & 0x00C0C0C0u) >> 6) | 0xFF000000u; }
 
+static const u32 *capPic; static unsigned capGenW; void WC_SetCap(const u32 *pic, unsigned gen) { capPic = pic; capGenW = gen; }
 int WC_Plan(WcPlan *p, const u8 *R, const short *parts, int n) {
     u32 h = 2166136261u; for (int k = 0; k < 0x20; k++) h = (h ^ R[k]) * 16777619u;
     for (int k = 0; k < n * 8; k++) h = (h ^ (u16)parts[k]) * 16777619u;
@@ -207,6 +208,9 @@ static int composeNow(const WcPlan *p, const u8 *R, const WcSrc *S, u32 *center,
             if (L == 0 && (dc & 8)) { /* the 3D layer in BG0's place */
                 for (int s = -32; s < 288; s++) { const int X = s + 32, c = s - p->dx3d; if (d2[X] || c < 0 || c > 255 || (wOn && !(wm[X] & 1))) continue; const u32 v = S->frame3d[y * 256 + c]; if (!(v >> 24)) continue; a3[X] = (u8)((v >> 24) & 31); PUT(X, from3D(v), 0); }
                 continue; }
+            if (L == 3 && capPic) { const u32 *cr = capPic + (y + 24) * 512 + 40; /* Battle area: the place, at every column of the wide picture */
+                for (int X = 0; X < 320; X++) { if (d2[X] || (wOn && !(wm[X] & 8))) continue; const u32 c = cr[X]; PUT(X, (c >> 24) | ((c >> 8) & 0xFF00u) | ((c << 8) & 0xFF0000u) | 0xFF000000u, 3); }
+                continue; }
             const uint8_t ri = p->rowOf[L][y]; short tmp[320]; const short *map; if (ri != 255) map = p->rows[ri]; else { buildRow(p, L, y, tmp); map = tmp; }
             const int py = (int)((y + l->vofs) & (l->h * 8 - 1)); const unsigned ty = (unsigned)(py >> 3) & (l->h - 1); const unsigned fy0 = py & 7;
             int lastT = -1; u16 me = 0; const u8 *trow = 0;
@@ -252,7 +256,7 @@ static int composeNow(const WcPlan *p, const u8 *R, const WcSrc *S, u32 *center,
 static u32 cCenterA[2][256 * 192], cStripA[2][64 * 192]; static u32 cHashA[2]; static int cValidA[2]; /* run 97: one cache per eye */
 static u32 hashSpan(u32 h, const u8 *b, unsigned n) { const u32 *w = (const u32 *)b; for (unsigned i = 0; i < n / 4; i++) h = (h ^ w[i]) * 16777619u; return h; }
 static u32 inputHash(const WcPlan *p, const u8 *R, const WcSrc *S) {
-    const u32 dc = *(const u32 *)R; u32 h = 2166136261u ^ p->hash;
+    const u32 dc = *(const u32 *)R; u32 h = 2166136261u ^ p->hash; if (capPic) h = (h ^ (capGenW + 1)) * 16777619u;
     h = hashSpan(h, R, 0x80); h = hashSpan(h, (const u8 *)S->bgpal, 512); h = hashSpan(h, (const u8 *)S->objpal, 512); h = hashSpan(h, (const u8 *)S->oam, 1024);
     for (int i = 0; i < 4; i++) { const WcLayer *l = &p->L[i]; if (!l->on) continue;
         if (l->extSlot >= 0) h = hashSpan(h, S->bgext + l->extSlot * 0x2000, 0x2000);
@@ -280,7 +284,7 @@ void WC_SetDirty(int mode) { dirtyMode = mode; }
 void WC_DirtyStats(unsigned *frames, unsigned *rows, unsigned *full, unsigned *bad) { *frames = dStatFrames; *rows = dStatRows; *full = dStatFull; *bad = dStatBad; dStatFrames = dStatRows = dStatFull = dStatBad = 0; }
 static u32 h3pre[192]; unsigned dStat3dRace;
 static void rowHashes(const WcPlan *p, const u8 *R, const WcSrc *S, u32 *rh) {
-    const u32 dc = *(const u32 *)R; u32 g = 2166136261u ^ p->hash;
+    const u32 dc = *(const u32 *)R; u32 g = 2166136261u ^ p->hash; if (capPic) g = (g ^ (capGenW + 1)) * 16777619u;
     /* run 100: only the registers composeNow reads (DISPCNT, BGxCNT..BLDY, MASTER_BRIGHT). DISPSTAT/VCOUNT, DISP3DCNT and
        DISPCAPCNT change without changing the picture and made every line dirty (13-35% full redraws in battle on hardware). */
     if (dirtyRegFilter) { g = hashSpan(g, R, 4); g = hashSpan(g, R + 8, 0x58); g = hashSpan(g, R + 0x6C, 4); } else g = hashSpan(g, R, 0x80);
@@ -300,7 +304,7 @@ static void rowHashes(const WcPlan *p, const u8 *R, const WcSrc *S, u32 *rh) {
             sh = hashSpan(sh, S->objvram + (addr & 0x3FFFF), (unsigned)(width >> 3) * (bpp8 ? 64 : 32)); }
         const int y0 = a[0] & 255; for (int k = 0; k < bh; k++) { const int y = (y0 + k) & 255; if (y < 192) rh[y] = (rh[y] ^ sh) * 16777619u; } }
     /* BG layers: what each line samples */
-    for (int L = 0; L < 4; L++) { const WcLayer *l = &p->L[L]; if (!l->on) continue; if (L == 0 && (dc & 8)) continue;
+    for (int L = 0; L < 4; L++) { const WcLayer *l = &p->L[L]; if (!l->on) continue; if (L == 0 && (dc & 8)) continue; if (L == 3 && capPic) continue;
         for (int y = 0; y < 192; y++) {
             const uint8_t ri = p->rowOf[L][y]; short tmp[320]; const short *map; if (ri != 255) map = p->rows[ri]; else { buildRow(p, L, y, tmp); map = tmp; }
             const int py = (int)((y + l->vofs) & (l->h * 8 - 1)); const unsigned ty = (unsigned)(py >> 3) & (l->h - 1); const unsigned fy0 = py & 7;

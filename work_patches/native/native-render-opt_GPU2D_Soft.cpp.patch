@@ -1,6 +1,25 @@
 --- a/native-render-opt/GPU2D_Soft.cpp
 +++ b/native-render-opt/GPU2D_Soft.cpp
-@@ -1861,14 +1861,25 @@
+@@ -18,6 +18,8 @@
+ 
+ #include "GPU2D_Soft.h"
+ #include "native_gpu.h"
++/* SoulSilver 0343: Battle area on frames drawn here (platinum3ds/platform/battlearea.c) */
++extern "C" void P3DS_BaCpuLine(u32 line, u32* bgobj, int layers) __attribute__((weak));
+ 
+ namespace GPU2D
+ {
+@@ -856,6 +858,9 @@
+     case 7: DrawScanlineBGMode7(line); break;
+     }
+ 
++    if (CurUnit->Num == 0 && P3DS_BaCpuLine) /* SoulSilver 0343 */
++        P3DS_BaCpuLine(line, BGOBJLine, GPU3D::CurrentRenderer->Accelerated ? 3 : 2);
++
+     // color special effects
+     // can likely be optimized
+ 
+@@ -1861,14 +1866,25 @@
          64, 32, 64, 8
      };
  
@@ -32,7 +51,7 @@
  
              bool iswin = (((attrib[0] >> 10) & 0x3) == 2);
  
-@@ -1912,9 +1923,6 @@
+@@ -1912,9 +1928,6 @@
              }
              else
              {

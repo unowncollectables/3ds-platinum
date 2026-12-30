@@ -1,0 +1,24 @@
+--- a/field_battle_data_transfer.c
++++ b/field_battle_data_transfer.c
+@@ -251,6 +251,7 @@
+     } else {
+         dto->background = MapHeader_GetBattleBG(mapHeaderID);
+         dto->terrain = TERRAIN_BUILDING;
++        { extern void P3DS_BattleAreaNote(int, int); P3DS_BattleAreaNote(dto->background, dto->terrain); } /* SoulSilver 0340 Battle area */
+ 
+         GameTime *gameTime = SaveData_GetGameTime(saveData);
+         dto->timeOfDay = TimeOfDayForHour(gameTime->time.hour);
+@@ -506,11 +507,13 @@
+     }
+ 
+     dto->terrain = CalcTerrain(fieldSystem, dto->background);
++    { extern void P3DS_BattleAreaNote(int, int); P3DS_BattleAreaNote(dto->background, dto->terrain); } /* SoulSilver 0340 Battle area */
+ }
+ 
+ void FieldBattleDTO_SetWaterTerrain(FieldBattleDTO *dto)
+ {
+     dto->terrain = TERRAIN_WATER;
++    { extern void P3DS_BattleAreaNote(int, int); P3DS_BattleAreaNote(dto->background, dto->terrain); } /* SoulSilver 0340 Battle area */
+ }
+ 
+ BOOL CheckPlayerWonBattle(u32 battleResult)

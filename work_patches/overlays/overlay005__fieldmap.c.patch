@@ -1,6 +1,14 @@
 --- a/overlay005__fieldmap.c
 +++ b/overlay005__fieldmap.c
-@@ -217,6 +217,7 @@
+@@ -78,6 +78,7 @@
+ #include "system.h"
+ #include "unk_0202419C.h"
+ #include "unk_020559DC.h"
++#include "terrain_collision_manager.h"
+ #include "vram_transfer.h"
+ 
+ #define FIELD_MAP_INIT_STATE_RESET         0
+@@ -217,6 +218,7 @@
  
          if (fieldSystem->unk_04->unk_0C != NULL) {
              u16 weather = FieldOverworldState_GetWeather(SaveData_GetFieldOverworldState(fieldSystem->saveData));
@@ -8,7 +16,7 @@
              ov5_021D5F24(fieldSystem->unk_04->unk_0C, weather);
          }
  
-@@ -426,8 +427,9 @@
+@@ -426,8 +428,9 @@
      sub_0203A418(fieldSystem);
  
      if (fieldSystem->unk_04->unk_0C != NULL) {
@@ -19,7 +27,7 @@
      }
  
      int oldMapLabelTextID = MapHeader_GetMapLabelTextID(oldMapHeaderID);
-@@ -464,7 +466,8 @@
+@@ -464,7 +467,8 @@
      sub_0203A418(fieldSystem);
  
      if (fieldSystem->unk_04->unk_0C != NULL) {
@@ -29,17 +37,103 @@
      }
  }
  
-@@ -672,6 +675,9 @@
+@@ -672,12 +676,95 @@
      PlttTransfer_Free();
  }
  
 +#ifdef PLATINUM3DS
 +#include "p3ds_follower.h"
 +#endif
++/* SoulSilver 0340-0344 Battle area CAMERA / LIVE (platform battlearea.c): while encounter.c holds the overworld on black frames after an
++ * encounter effect, the map and its buildings are drawn from behind the player, looking the way they face, with nobody in the picture.
++ * p = back, up, look distance, half view angle, far plane, look target height, near plane (field units, 16 per tile). */
++extern int P3DS_BattleCamDraw3(int *p);
++extern void P3DS_BattleCamFacing(int dir);
++extern void P3DS_BattleCamPlaced(int back, int up, int clearTiles);
++extern void P3DS_BattleCamAim(int *p, int ahead);
++extern void P3DS_BattleCamDrew(void);
++static BOOL P3DS_BattleCamFrame(FieldSystem *fieldSystem)
++{
++    int p[8] = { 0 };
++
++    if (fieldSystem->camera == NULL || fieldSystem->playerAvatar == NULL || FieldMap_InDistortionWorld(fieldSystem) == TRUE || !P3DS_BattleCamDraw3(p)) {
++        return FALSE;
++    }
++
++    Camera *cam = fieldSystem->camera;
++    VecFx32 t = cam->lookAt.target;
++    int dir = PlayerAvatar_GetFacingDir(fieldSystem->playerAvatar); /* north 0, south 1, west 2, east 3 */
++    int px = PlayerAvatar_GetXPos(fieldSystem->playerAvatar), pz = PlayerAvatar_GetZPos(fieldSystem->playerAvatar);
++    int fx = dir == 2 ? -1 : (dir == 3 ? 1 : 0);
++    int fz = dir == 0 ? -1 : (dir == 1 ? 1 : 0);
++    int k, tiles = (p[0] + 15) / 16, clear = tiles, ahead = 12;
++
++    if (fx == 0 && fz == 0) {
++        fz = -1;
++    }
++
++    P3DS_BattleCamFacing(dir);
++
++    for (k = 1; k <= tiles; k++) { /* a wall, tree or cliff right behind you: stop short of it, and stand a little higher */
++        int bx = px - fx * k, bz = pz - fz * k;
++
++        if (bx < 0 || bz < 0 || TerrainCollisionManager_CheckCollision(fieldSystem, bx, bz)) {
++            clear = k - 1;
++            break;
++        }
++    }
++
++    if (clear < tiles) {
++        int back = clear * 16 + 8;
++
++        if (back < p[0]) {
++            p[1] += (p[0] - back) / 2;
++            p[0] = back;
++        }
++    }
++
++    P3DS_BattleCamPlaced(p[0], p[1], clear);
++
++    for (k = 1; k <= 12; k++) { /* open tiles ahead: the foe should stand on ground, not on a wall */
++        int ax = px + fx * k, az = pz + fz * k;
++
++        if (ax < 0 || az < 0 || TerrainCollisionManager_CheckCollision(fieldSystem, ax, az)) {
++            ahead = k - 1;
++            break;
++        }
++    }
++
++    P3DS_BattleCamAim(p, ahead);
++
++    VecFx32 pos = { t.x - fx * p[0] * FX32_ONE, t.y + p[1] * FX32_ONE, t.z - fz * p[0] * FX32_ONE };
++    VecFx32 at = { pos.x + fx * p[2] * FX32_ONE, t.y + p[5] * FX32_ONE, pos.z + fz * p[2] * FX32_ONE };
++    VecFx32 up = { 0, FX32_ONE, 0 };
++
++    NNS_G3dGlbPerspective(FX_SinIdx(p[3]), FX_CosIdx(p[3]), cam->perspective.aspectRatio, p[6] > 0 ? p[6] * FX32_ONE : cam->perspective.nearClip, p[4] * FX32_ONE);
++    NNS_G3dGlbLookAt(&pos, &up, &at);
++    gBufferMode = GX_BUFFERMODE_Z;
++    LandDataManager_RenderLoadedMaps(fieldSystem->landDataMan, fieldSystem->areaModelAttrs);
++    MapPropManager_Render2(fieldSystem->mapPropManager, fieldSystem->areaDataManager);
++    G3_RequestSwapBuffers(GX_SORTMODE_AUTO, gBufferMode);
++    Camera_ComputeProjectionMatrix(cam->projection, cam); /* back to the field's own view */
++    P3DS_BattleCamDrew();
++    return TRUE;
++}
++
  static void ov5_021D15F4(FieldSystem *fieldSystem)
  {
      MtxFx44 v0, v1;
-@@ -711,6 +717,11 @@
+ 
+     G3_ResetG3X();
+ 
++    if (P3DS_BattleCamFrame(fieldSystem)) { /* a hidden battle camera frame: nothing else is drawn */
++        return;
++    }
++
+     if (fieldSystem->unk_20 == 1) {
+         if (FieldMap_InDistortionWorld(fieldSystem) == TRUE) {
+             DistWorld_UpdateCameraAngle(fieldSystem);
+@@ -711,6 +798,11 @@
  
      FieldEffectManager_Render(fieldSystem->fieldEffMan);
      BillboardLists_Draw();
