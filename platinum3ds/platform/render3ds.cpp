@@ -1274,9 +1274,13 @@ extern "C" int P3DS_NativeEdges(u32*tex,int fading){
  }
  return out.dirty;
 }
+/* Battle area (gpucomp.c, battlearea.c) */
+extern "C" {extern int P3DS_GcCapShown,P3DS_GcCapDx,P3DS_GcCapStripOk;extern unsigned P3DS_GcCapGen;extern u32 P3DS_GcCapStrip[64*192];void P3DS_GcCapFrameStart(void);int P3DS_GcCapWide(const u8*,const u8*);void P3DS_GcCapCount(int);void P3DS_GcCapCpuFrame(const u8*,const u8*);int P3DS_GcCamGrabNative(void);
+ int P3DS_BaCamGrabNow(void);int P3DS_BaCamHolding(void);void P3DS_BaCamGrabCpu(const u32*,const u32*);const u32*P3DS_BaPicture(void);int P3DS_BaLiveOn(void);}
 static u8 wnUnres[64*192];static u32 wnClean[64*192];static int wnCleanOk;static unsigned wnRestores;static void wideNative(){const u64 t0=svcGetSystemTick();
  const u8*R=(const u8*)PSPNative_GfxRegisters;const u32 dc=*(const u32*)R;const unsigned mode=dc&7;
  const u8*vram=GPU::VRAMFlat_ABG;const u16*pal=(const u16*)GPU::Palette;const u8*ext=GPU::VRAMFlat_ABGExtPal;
+ const bool capW=P3DS_GcCapShown&&P3DS_GcCapStripOk;  /* Battle area: the centre shows the picture in BG3's place, so the strips do too */
  struct L{int on,prio,bpp8,w,h,extSlot,clamp;unsigned charb,mapb,hofs,vofs;u8 per[64][2];u8 src[64][2];};static L Ly[4];int order[4],no=0;
  auto ent=[&](const L&l,unsigned tx,unsigned ty)->u16{tx&=l.w-1;ty&=l.h-1;const unsigned ma=(l.mapb+((tx>>5)+(ty>>5)*(l.w>>5))*0x800+((ty&31)*32+(tx&31))*2)&0x7FFFF;return *(const u16*)(vram+ma);};
  for(int i=0;i<4;i++){L&l=Ly[i];l.on=0;l.clamp=0;if(!(dc&(0x100u<<i)))continue;if(i==0&&(dc&8))continue;
@@ -1303,7 +1307,7 @@ static u8 wnUnres[64*192];static u32 wnClean[64*192];static int wnCleanOk;static
    /* run 18 (wide_pokedex / wide_pc / wide_menu_screens on HGSS screens): their backgrounds are pictures, not repeating
       tiles, so no edge is periodic and the strips stayed black. Such a layer is kept in "clamp" mode: each row repeats
       the layer's outermost screen pixel (x 0 / 255), continuing the background's colours outwards. Menu screens only. */
-   if(!any){if(!(P3DS_InWideKind>0&&!P3DS_InBattle))continue;l.clamp=3;for(int r=0;r<64;r++){l.per[r][0]=l.per[r][1]=1;l.src[r][0]=l.src[r][1]=(u8)r;}}}
+   if(!any){if(!(P3DS_InWideKind>0&&!P3DS_InBattle)&&!(capW&&i==3))continue;l.clamp=3;for(int r=0;r<64;r++){l.per[r][0]=l.per[r][1]=1;l.src[r][0]=l.src[r][1]=(u8)r;}}}
   l.on=1;}
  for(int pr=0;pr<4;pr++)for(int i=0;i<4;i++)if(Ly[i].on&&Ly[i].prio==pr)order[no++]=i;
  /* run 73: only the back-most layer (the screen's background) continues into the strips; 32-wide front layers
@@ -1322,7 +1326,7 @@ static u8 wnUnres[64*192];static u32 wnClean[64*192];static int wnCleanOk;static
  if(no&&Ly[order[no-1]].w==32&&P3DS_InWideKind>0&&!P3DS_InBattle){L&b=Ly[order[no-1]];for(int side=0;side<2;side++){bool any=false;for(int r=0;r<25;r++)any|=b.per[r][side]!=0;
   if(!any){b.clamp|=1<<side;for(int r=0;r<25;r++){b.per[r][side]=1;b.src[r][side]=(u8)r;}}}}
  /* skip the redraw when nothing the strips use changed: registers, palette, the edge map entries and their tiles */
- {u32 h=2166136261u;auto H=[&](u32 v){h=(h^v)*16777619u;};H(dc);for(unsigned k=0x40;k<0x4C;k+=2)H(reg16(k));if(P3DS_InBattle)for(int y=0;y<192;y++)for(int sd=0;sd<2;sd++){u16 ec=0;const int tl=edgeBgTop(y,sd,4,&ec);H((u32)(tl+1)|((u32)ec<<8));} /* the black front-layer rows above */for(int k=0;k<0x20;k+=4)H(*(const u32*)(R+8+k));H(*(const u32*)(R+0x50));H(*(const u32*)(R+0x54));
+ {u32 h=2166136261u;auto H=[&](u32 v){h=(h^v)*16777619u;};H(dc);for(unsigned k=0x40;k<0x4C;k+=2)H(reg16(k));if(P3DS_InBattle)for(int y=0;y<192;y++)for(int sd=0;sd<2;sd++){u16 ec=0;const int tl=edgeBgTop(y,sd,4,&ec);H((u32)(tl+1)|((u32)ec<<8));} /* the black front-layer rows above */for(int k=0;k<0x20;k+=4)H(*(const u32*)(R+8+k));H(*(const u32*)(R+0x50));H(*(const u32*)(R+0x54));H(capW?P3DS_GcCapGen+1:0);
   {const u32*pp32=(const u32*)pal;for(int k=0;k<128;k++)H(pp32[k]);}
   for(int oi=0;oi<no;oi++){const L&l=Ly[order[oi]];if(l.extSlot>=0){const u32*e=(const u32*)(ext+l.extSlot*0x2000);for(int k=0;k<2048;k++)H(e[k]);}
    const unsigned E0=l.hofs>>3,E1=(l.hofs+255)>>3;
@@ -1345,7 +1349,9 @@ static u8 wnUnres[64*192];static u32 wnClean[64*192];static int wnCleanOk;static
   /* 2026-11-04: a black front layer at the picture's edge (battle intro band, black frames) continues into the strip row, like
      the field strips (edgeBgBlack); only the back-most layer is drawn into the strips otherwise */
   if(P3DS_InBattle&&no){u16 ec;const int tl=edgeBgTop(y,side,4,&ec);if(tl>=0&&tl!=order[no-1]&&(ec&0x7FFF)==0){for(int xi=0;xi<32;xi++){o[xi]=0x000000FFu;wnUnres[y*64+side*32+xi]=0;}continue;}}
-  for(int oi=0;oi<no&&done!=0xFFFFFFFFu;oi++){const L&l=Ly[order[oi]];if(!((wmE>>order[oi])&1))continue;const unsigned py=(unsigned)(y+l.vofs)&(l.h*8-1);const unsigned wm=l.w*8-1;
+  for(int oi=0;oi<no&&done!=0xFFFFFFFFu;oi++){const L&l=Ly[order[oi]];if(!((wmE>>order[oi])&1))continue;
+   if(capW&&order[oi]==3){const u32*cs=P3DS_GcCapStrip+y*64+side*32;for(int xi=0;xi<32;xi++)if(!(done&(1u<<xi))){o[xi]=cs[xi];done|=1u<<xi;lay[xi]=3;}continue;}
+   const unsigned py=(unsigned)(y+l.vofs)&(l.h*8-1);const unsigned wm=l.w*8-1;
    int pp=0;const int E0=(int)(l.hofs>>3),E1=(int)((l.hofs+255)>>3);
    unsigned pyU=py;if(l.w==32){const unsigned r=((unsigned)(y+(l.vofs&7)))>>3;pp=r<25?l.per[r][side]:0;if(!pp)continue;pyU=((((l.vofs>>3)+l.src[r][side])*8)+(py&7))&(l.h*8-1);}
    u16 me=0;const u8*trow=0;int hf=0;int lastT=0x7FFFFFFF;
@@ -1363,7 +1369,7 @@ static u8 wnUnres[64*192];static u32 wnClean[64*192];static int wnCleanOk;static
   for(int xi=0;xi<32;xi++){wnUnres[y*64+side*32+xi]=!(done&(1u<<xi));if(!(done&(1u<<xi))){o[xi]=bd;lay[xi]=5;}}
   if(bEff){for(int xi=0;xi<32;xi++)if(bc&(1u<<lay[xi])){u32 c=o[xi];unsigned r=c>>24,g=(c>>16)&255,b=(c>>8)&255;
     if(bEff==2){r+=(255-r)*bY/16;g+=(255-g)*bY/16;b+=(255-b)*bY/16;}else{r-=r*bY/16;g-=g*bY/16;b-=b*bY/16;}o[xi]=(r<<24)|(g<<16)|(b<<8)|0xFF;}}}
- if(P3DS_InBattle){if(no)battleGround(order[no-1]);battleEdges();}
+ if(P3DS_InBattle){if(no&&!capW)battleGround(order[no-1]);battleEdges();}
  memcpy(wnClean,P3DS_WideFillBuf,sizeof wnClean);wnCleanOk=1;
  wnUs+=(unsigned)((svcGetSystemTick()-t0)/CPU_TICKS_PER_USEC);if(++wnN==600){PSPNativeMemLog("[WIDE] wide_menus avg %u us/frame | layers in strips 0:%u 1:%u 2:%u 3:%u 4:%u",wnUs/600,wnLay[0],wnLay[1],wnLay[2],wnLay[3],wnLay[4]);wnUs=wnN=0;memset(wnLay,0,sizeof wnLay);}
 }
@@ -1620,6 +1626,9 @@ static const MItem mItems[]={
  {"BATTLE_MENU_ON_GPU","gpu_b_alpha",2,{"OFF","ON"}},{"3D_LOOK","stereo_look",3,{"CLASSIC","DEEP","POP"}},
  /* 144..145: SoulSilver 0319 Weather look (default NEW) and 0320 Wild mix (default OFF); the game side is in p3ds_follower.h / wild_encounters.c */
  {"WEATHER_LOOK","weather_fx",2,{"CLASSIC","NEW"}},{"WILD_MIX","wild_mix",2,{"OFF","ON"}},
+ /* 146..147: SoulSilver Battle area (battlearea.c, gpucomp.c; default OFF) and Battle camera (default WIDE). LIVE is saved as 3; a 2
+    (SoulSilver's retired ART) reads as CAMERA. */
+ {"BATTLE_AREA","battle_area",3,{"OFF","CAMERA","LIVE"}},{"BATTLE_CAMERA","battle_camera",3,{"CLOSE","WIDE","HIGH"}},
 };
 #define MENU_N ((int)(sizeof mItems/sizeof mItems[0]))
 extern "C" {int P3DS_B2Cfg(void);void P3DS_B2SetCfg(int);void P3DS_Slot2SetPak(int);}
@@ -1698,13 +1707,18 @@ extern "C" {int P3DS_GcBAlphaCfg(void);void P3DS_GcBAlphaSet(int);} /* gpucomp.c
 /* SoulSilver 0319/0320: read by the field code every frame / before every wild table; live from the menu */
 static int weatherFxV=-1;extern "C" int P3DS_WeatherFxCfg(void){if(weatherFxV<0){weatherFxV=P3DS_CfgInt("weather_fx",1)!=0;PSPNativeMemLog("[WEATHER] weather_fx=%d",weatherFxV);}return weatherFxV;}
 static int wildMixV=-1;extern "C" int P3DS_WildMixCfg(void){if(wildMixV<0){wildMixV=P3DS_CfgInt("wild_mix",0)!=0;PSPNativeMemLog("[WILDMIX] wild_mix=%d",wildMixV);}return wildMixV;}
+/* battle_area 0 OFF (default) / 1 CAMERA / 3 LIVE; battle_camera 0 CLOSE / 1 WIDE (default) / 2 HIGH: read by battlearea.c and gpucomp.c.
+   Live from the menu, used from the next battle on. P3DS_BattleAreaCfg is 1 for CAMERA and LIVE alike. */
+static int battleAreaV=-1,battleLiveV=0;extern "C" int P3DS_BattleAreaCfg(void){if(battleAreaV<0){const int v=P3DS_CfgInt("battle_area",0);battleAreaV=v>=1&&v<=3?1:0;battleLiveV=v==3;PSPNativeMemLog("[BATTLEBG] battle_area=%d%s",battleAreaV,battleLiveV?" (LIVE)":"");}return battleAreaV;}
+extern "C" int P3DS_BattleLiveCfg(void){return P3DS_BattleAreaCfg()&&battleLiveV;}
+static int battleCamV=-1;extern "C" int P3DS_BattleCameraCfg(void){if(battleCamV<0){const int v=P3DS_CfgInt("battle_camera",1);battleCamV=v>=0&&v<=2?v:1;PSPNativeMemLog("[BATTLEBG] battle_camera=%d (0 CLOSE, 1 WIDE, 2 HIGH)",battleCamV);}return battleCamV;}
 /* stereo_look 0 CLASSIC (default) / 1 DEEP / 2 POP: read by g3soft.cpp once per 3D frame (P3DS_G3BeginFrame); live from the menu */
 static int stereoLookV=-1;extern "C" int P3DS_StereoLookCfg(void){if(stereoLookV<0){int v=P3DS_CfgInt("stereo_look",0);stereoLookV=v<0||v>2?0:v;PSPNativeMemLog("[STEREO] stereo_look=%d (0 CLASSIC, 1 DEEP, 2 POP)",stereoLookV);}return stereoLookV;}
-static const int kGenDef[]={1,1,0,1,1,1,1,1,1,1,1,1,1,0,2,0,0,0,1,1024,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,0,0,1,1,1,1,1,0,1,0,1,0,1,0,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,3,1,7,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,0,0,0,1,0,1,1,0,1,0};static int genV[sizeof kGenDef/sizeof kGenDef[0]];static bool genInit;
+static const int kGenDef[]={1,1,0,1,1,1,1,1,1,1,1,1,1,0,2,0,0,0,1,1024,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,0,0,1,1,1,1,1,0,1,0,1,0,1,0,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,3,1,7,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,0,0,0,1,0,1,1,0,1,0,0,1};static_assert(sizeof kGenDef/sizeof kGenDef[0]==MENU_N-33,"one default per row from row 33 on");static int genV[sizeof kGenDef/sizeof kGenDef[0]];static bool genInit;
 static int genGet(int g){if(!genInit){genInit=true;for(int k=0;k<(int)(sizeof kGenDef/sizeof kGenDef[0]);k++){int v=P3DS_CfgInt(mItems[33+k].key,kGenDef[k]);if(!strcmp(mItems[33+k].key,"log_max_kb"))v=v<=0?0:v<=512?1:v<=1024?2:3;if(!strcmp(mItems[33+k].key,"fps_tweaks"))v=v<=0?0:v>=2&&v<=7?v-1:0;
    if(!strcmp(mItems[33+k].key,"audio_gain")){static const int kG[7]={4,5,6,7,8,9,10};int b=6;for(int t=0;t<7;t++)if(abs(kG[t]-v)<abs(kG[b]-v))b=t;v=b;}
    if(v<0)v=0;if(v>=mItems[33+k].n)v=mItems[33+k].n-1;genV[k]=v;}}return genV[g];}
-static int menuGet(int i){if(i>=33)return genGet(i-33);if(i>=27)return P3DS_Cheat(i-27);switch(i){case 0:return fpsOn?1:0;case 1:return wideCfg>0?1:0;case 2:return P3DS_ScaleMode();case 3:return P3DS_CstickMode();
+static int menuGet(int i){if(i>=33&&!strcmp(mItems[i].key,"battle_area"))return P3DS_BattleAreaCfg()?(battleLiveV?2:1):0;if(i>=33)return genGet(i-33);if(i>=27)return P3DS_Cheat(i-27);switch(i){case 0:return fpsOn?1:0;case 1:return wideCfg>0?1:0;case 2:return P3DS_ScaleMode();case 3:return P3DS_CstickMode();
  case 4:return P3DS_CtlZl>0?1:0;case 5:return P3DS_CtlZr>0?1:0;case 6:return P3DS_CtlCp>0?1:0;case 7:return P3DS_WideFxCfg()?1:0;case 8:return P3DS_LogLevel()>=2?1:0;
  case 9:return P3DS_CamZoom()+2;case 10:return stereoStr<0?0:stereoStr;case 11:return P3DS_GpuSwizzle()?1:0;case 12:return G3G_FastConv()?1:0;case 13:return splitCfg>0?1:0;case 14:return P3DS_FollowerCfg()?1:0;case 15:return P3DS_GpuComposeCfg();
  case 16:return P3DS_FollowerSlotCfg();case 17:return P3DS_FollowerTalkCfg();case 18:return menuAudioCfg();case 19:return gcStereoCfg();case 20:return stereo2dCfg();case 21:return P3DS_WideHazeCfg();case 22:return fastTextIdx(P3DS_FastTextCfg());case 23:return P3DS_ReusableTMsCfg();case 24:return P3DS_CheatNoEncCfg();case 25:return P3DS_RepelPromptCfg();case 26:return sumIvCfg();}return 0;}
@@ -1737,6 +1751,8 @@ static void menuSet(int i,int v){if(i>=33){genGet(0);genV[i-33]=v;static const i
   if(!strcmp(mItems[i].key,"stereo_look")){stereoLookV=v<0||v>2?0:v;PSPNativeMemLog("[STEREO] stereo_look=%d from settings (live, next 3D frame)",stereoLookV);return;}
   if(!strcmp(mItems[i].key,"weather_fx")){weatherFxV=v!=0;PSPNativeMemLog("[WEATHER] weather_fx=%d from settings (live)",weatherFxV);return;}
   if(!strcmp(mItems[i].key,"wild_mix")){wildMixV=v!=0;PSPNativeMemLog("[WILDMIX] wild_mix=%d from settings (live)",wildMixV);return;}
+  if(!strcmp(mItems[i].key,"battle_area")){battleAreaV=v==1||v==2?1:0;battleLiveV=v==2;P3DS_CfgWrite("battle_area",battleLiveV?3:battleAreaV);PSPNativeMemLog("[BATTLEBG] battle_area=%d%s from settings (from the next battle)",battleAreaV,battleLiveV?" (LIVE)":"");return;}
+  if(!strcmp(mItems[i].key,"battle_camera")){battleCamV=v>=0&&v<=2?v:1;PSPNativeMemLog("[BATTLEBG] battle_camera=%d from settings (from the next battle)",battleCamV);return;}
   if(!strcmp(mItems[i].key,"town_life")){PSPNativeMemLog("[TOWN] town_life=%d from settings (applies within 4 s)",v);return;}
   return;}if(i>=27&&i<33)cheatV[i-27]=v;switch(i){case 0:fpsOn=v!=0;break;case 1:wideCfg=v;break;case 2:P3DS_SetScaleMode(v);break;case 3:P3DS_SetCstickMode(v);break;
   case 4:P3DS_CtlZl=v;if(!v){extern volatile int P3DS_RunToggle;P3DS_RunToggle=0;}break;case 5:P3DS_CtlZr=v;break;case 6:P3DS_CtlCp=v;break;case 7:wideFxV=v;break;case 8:P3DS_SetLogLevel(v?2:1);break;
@@ -2258,7 +2274,9 @@ static const PAppTab kPTabs[kPTotalTabs]={
      {6,"Circle pad D-pad","The circle pad acts as the D-pad."},
      {113,"Volume","Overall loudness in percent. 100 is the normal level."},
      {18,"Menu music","The game's music keeps playing in this menu."}}},
- {63,{{0,"FPS counter","Shows the frame rate on screen."},
+ {65,{{0,"FPS counter","Shows the frame rate on screen."},
+     {146,"Battle area","Experimental. CAMERA: the real place you are in, seen from behind you, stands in for the battle background. LIVE: the same place drawn again by the 3DS, with a camera move as the battle opens. The platforms are hidden with the old background; move pictures stay. The Elite Four, the Frontier and the Distortion World keep the game's art. Default OFF."},
+     {147,"Battle camera","How Battle area frames the place. CLOSE: low and near. WIDE: from your trainer's eyes, the ground running under the Pokemon (default). HIGH: from above, more ground."},
      {51,"Save backups","Keeps 8 rotating copies of your save: at launch, after each save, at exit."},
      {132,"GTS server picker","The main menu's Wi-Fi settings row opens Online Settings: pick the GTS server (Poke Classic or StarMe)."},
      {57,"Battle Y screen","Y at the command menu: catch info for wild Pokemon, the foe's moves and team in trainer battles."},
@@ -2714,6 +2732,7 @@ static int PresentFrame(bool){
     widecomp's own compositor from the same VRAM / registers / OAM, after the normal melonDS pass (which stays as the fallback
     picture when the screen uses something widecomp does not do). No GPU compose on those frames. */
  WcPlan&wcPlan=wcPlanG;bool wlNow=false;
+ P3DS_GcCapFrameStart();int capWide=0;  /* Battle area: set again by whatever composes this frame */
  /* run 98 wide_dirty=1 (default): widecomp redraws only the lines whose inputs changed (see widecomp.c); 2 = verify against a full
     redraw and count mismatches; 0 = full redraw every changed frame (run 97). */
  {static int wd=-1;if(wd<0){wd=P3DS_CfgInt("wide_dirty",1);PSPNativeMemLog("[WIDE] wide_dirty=%d",wd);}WC_SetDirty(wd);{static int rf=-1;if(rf<0){rf=P3DS_CfgInt("wide_dirty_regs",1);PSPNativeMemLog("[WIDE] wide_dirty_regs=%d",rf);}WC_SetDirtyRegFilter(rf);}{static int a3=-1;if(a3<0){a3=P3DS_CfgInt("wide_3d_alpha",1);PSPNativeMemLog("[WIDE] wide_3d_alpha=%d",a3);}WC_Set3dAlpha(a3);}{static int ww=-1;if(ww<0){ww=P3DS_CfgInt("wide_windows",1)!=0;PSPNativeMemLog("[WIDE] wide_windows=%d",ww);}WC_SetWindows(ww);}
@@ -2721,7 +2740,11 @@ static int PresentFrame(bool){
  if(P3DS_WideLayoutsOn()&&!P3DS_DexNoWide&&P3DS_ScaleMode()==1&&(power&0x8000)&&engineA.Enabled&&!(G3G_Wide&&G3G_StripValid>=1&&P3DS_InField)){
   static short wlParts[WC_MAX_PARTS*8];const int n=P3DS_WideGetParts(0,wlParts);
   if(n>=0&&WC_Plan(&wcPlan,PSPNative_GfxRegisters,wlParts,n)){wlNow=true;
-   if(wcPlan.changed){wcPlan.changed=0;static unsigned nPl;if(++nPl<=20||nPl%600==0)PSPNativeMemLog("[WIDE] layout #%u: %d parts, %d sprite parts, 3D shift %d",nPl,wcPlan.n,wcPlan.objParts,wcPlan.dx3d);}}} P3DS_St[2]=svcGetSystemTick();
+   if(wcPlan.changed){wcPlan.changed=0;static unsigned nPl;if(++nPl<=20||nPl%600==0)PSPNativeMemLog("[WIDE] layout #%u: %d parts, %d sprite parts, 3D shift %d",nPl,wcPlan.n,wcPlan.objParts,wcPlan.dx3d);}}}
+ /* Battle area in the wide battle layout: both wide compositors (GPU and CPU) put the picture in BG3's place this frame */
+ if(wlNow&&engineA.Enabled)capWide=P3DS_GcCapWide((const u8*)PSPNative_GfxRegisters,GPU::VRAMFlat_ABG);
+ WC_SetCap(capWide?P3DS_BaPicture():nullptr,P3DS_GcCapGen);
+ P3DS_St[2]=svcGetSystemTick();
  /* run 76 display capture through the renderer's own DoCapture (melonDS): source A = 2D+3D composite or 3D, source B =
     VRAM, blend A/B. Motion blur at Spear Pillar (Dialga/Palkia) shows VRAM C fed by capture; ignored it was black. */
  {const u32 cc=reg32(0x64);const int cm=P3DS_CfgInt("display_capture",1);engineA.CaptureCnt=cm==1?cc:0;engineA.CaptureLatch=cm==1&&(cc&0x80000000u)&&engineA.Enabled;}
@@ -2748,7 +2771,7 @@ static int PresentFrame(bool){
     (path S, ~54 ms frames for the first ~6 s after launch with the slider up). Now it takes the CPU wide path as in Run 109. */
  static int wgPre=-1;if(wgPre<0){wgPre=P3DS_CfgInt("wide_gpu_precheck",1)!=0;PSPNativeMemLog("[WIDE] wide_gpu_precheck=%d",wgPre);}
  static int wgCfg=-1;if(wgCfg<0){wgCfg=P3DS_CfgInt("wide_gpu",1);if(wgCfg<0||wgCfg>2)wgCfg=1;PSPNativeMemLog("[WIDE] wide_gpu=%d (re-ported onto the SoulSilver compositor 2026-11-25)",wgCfg);}
- const bool wgNow=wgCfg&&wlNow&&(stereo?rightEye!=nullptr:wgCfg==2)&&gcMode0==2&&engineA.Enabled&&!engineA.CaptureLatch&&WC_Check(&wcPlan,PSPNative_GfxRegisters,1)==0&&gcEligible()&&(!wgPre||P3DS_GcBlendPredictOk((const u8*)PSPNative_GfxRegisters));
+ const bool wgNow=wgCfg&&wlNow&&(stereo?rightEye!=nullptr:(wgCfg==2||(capWide&&P3DS_BaLiveOn())))&&gcMode0==2&&engineA.Enabled&&!engineA.CaptureLatch&&WC_Check(&wcPlan,PSPNative_GfxRegisters,1)==0&&gcEligible()&&(!wgPre||P3DS_GcBlendPredictOk((const u8*)PSPNative_GfxRegisters));
  /* run 113: the run 110 stereo_gpu_battle 4:3 mode (default off since run 111, superseded by wide_gpu) is removed; the key is ignored. */
  if((wlNow&&!wgNow)||engineA.CaptureLatch)G3G_DirectResolveWhy(2);  /* gpu_direct3d: widecomp / display capture read NativeFrame */
  const bool gcSt=!hbOn&&!wlNow&&gcMode0==2&&stereo&&rightEye&&(P3DS_InField||gcStNfCfg())&&engineA.Enabled&&gcStereoCfg()&&gcEligible();
@@ -2817,6 +2840,8 @@ static int PresentFrame(bool){
  static int wdCfg=-1;if(wdCfg<0)wdCfg=P3DS_CfgInt("wide_dirty",1);
  const bool wmUse=wsplitCfg&&wdCfg==1&&wlEarlyWant&&(!stereo||flat3d)&&async;
  if(wmUse){wmRegs=PSPNative_GfxRegisters;wmSrc={GPU::VRAMFlat_ABG,GPU::VRAMFlat_AOBJ,GPU::VRAMFlat_ABGExtPal,GPU::VRAMFlat_AOBJExtPal,(const u16*)GPU::Palette,(const u16*)(GPU::Palette+512),(const u16*)GPU::OAM,GPU3D::NativeFrame};wmSp.n[0]=wmSp.n[1]=0;bWideM=true;}
+ /* Battle area: the lines melonDS draws take the picture too. Armed before the worker starts, which may draw half of them (split_top) */
+ P3DS_GcCapCpuFrame(!gcOK&&!wgNow&&!wlEarlyWant?(const u8*)PSPNative_GfxRegisters:nullptr,GPU::VRAMFlat_ABG);
  if(async)bPost();
  if(wlEarlyWant){WcSrc ws={GPU::VRAMFlat_ABG,GPU::VRAMFlat_AOBJ,GPU::VRAMFlat_ABGExtPal,GPU::VRAMFlat_AOBJExtPal,(const u16*)GPU::Palette,(const u16*)(GPU::Palette+512),(const u16*)GPU::OAM,GPU3D::NativeFrame};
   if(wmUse){const int n=WC_SplitPrepare(&wcPlan,PSPNative_GfxRegisters,&ws,&wmSp,24,0);
@@ -2840,11 +2865,12 @@ static int PresentFrame(bool){
     for(int i=1;i<4;i++){if(!(dc2&(0x100u<<i)))continue;const bool text=i<2||bgm==0||(i==2&&bgm==1);if(!text)continue;
      const int pr=reg16(8+i*2)&3,d=cfg==1?(pr==3?2*sd2:pr==2?(3*sd2)/2:0):cfg==4?(pr>=2?(sd2+1)/2:0):(pr==3?(sd2+1)/2:pr==2?(sd2+2)/4:0);
      const int bdE=(d&&pr>=2)?P3DS_BattleSideExtra(sd2):0;
+     if(i==3)P3DS_GcCapDx=d;  /* Battle area: the picture moves with BG3 */
      if(d)*(u16*)(regsCopy+0x10+i*4)=(u16)((reg16(0x10+i*4)-d)&0x1FF);
      if(bdE){P3DS_GcRowSd=sd2;P3DS_GcRowOn[i]=1;{static unsigned bdLg;if(bdLg++%300==0)PSPNativeMemLog("[BATTLE] foe deeper ground plane, BG layer %d prio %d: total right-eye px backdrop y20 %d / foe feet y96 %d / your feet y160 %d / bottom y188 %d",i,pr,d+P3DS_BattleRowExtra(20,sd2),d+P3DS_BattleRowExtra(96,sd2),d+P3DS_BattleRowExtra(160,sd2),d+P3DS_BattleRowExtra(188,sd2));}}}}
    {static unsigned nfN;if(!P3DS_InField&&++nfN%300==1)PSPNativeMemLog("[GPUC] stereo outside the overworld: both eyes GPU-composed (%u frames so far, battle %d)",nfN,P3DS_InBattle);}
    {const u64 tq=svcGetSystemTick();P3DS_GcEye(1,0);P3DS_GcDeferOut=gDfDec;gcStR=P3DS_GcComposeA(regsR,GPU::VRAMFlat_ABG,GPU::VRAMFlat_AOBJ,(const u16*)GPU::Palette,(const u16*)(GPU::Palette+512),(const u16*)GPU::OAM,rightEye,rawR,f60L?G3G_MidTex(1):nullptr,&f60R,&f60CompUs)!=0;P3DS_GcDeferOut=0;
-    P3DS_GcRowSd=-1;memset(P3DS_GcRowOn,0,sizeof P3DS_GcRowOn);
+    P3DS_GcRowSd=-1;memset(P3DS_GcRowOn,0,sizeof P3DS_GcRowOn);P3DS_GcCapDx=0;
     pfT[PF_GCR]+=svcGetSystemTick()-tq;pfU[PU_RB]+=P3DS_GcBeginUs;pfU[PU_RE]+=P3DS_GcEndUs;pfU[PU_RS]+=P3DS_GcSyncUs;pfR++;
    }if(gcStR)gcStN++;}}
  P3DS_GcFinish();  /* fps_tweaks 6 overlap: a left eye still pending is converted before anything reads display[0] */
@@ -2865,6 +2891,8 @@ static int PresentFrame(bool){
      static int dumped;if(bc>200&&dumped<2){dumped++;dumpBmp(dumped==1?"sdmc:/3ds/platinum3ds/wgv_gpu.bmp":"sdmc:/3ds/platinum3ds/wgv_gpu2.bmp",display[0],false);dumpBmp(dumped==1?"sdmc:/3ds/platinum3ds/wgv_cpu.bmp":"sdmc:/3ds/platinum3ds/wgv_cpu2.bmp",vc,false);}}}}
   else if(!async){/* engine B already drawn above; the CPU fallback below must not draw it again */}}
  if(!gcDone||(gcSt&&!gcStR))G3G_DirectResolveWhy(4);  /* gpu_direct3d: GPU compose rejected the frame, fall back to the CPU pixels */
+ if(!gcDone&&!wlEarly&&(gcOK||wgNow||wlEarlyWant))P3DS_GcCapCpuFrame((const u8*)PSPNative_GfxRegisters,GPU::VRAMFlat_ABG);  /* a compositor declined after all */
+ P3DS_GcCapCount(gcDone||wlEarly);
  {const u64 ta=svcGetSystemTick();
  if(!gcDone&&!wlEarly)for(unsigned line=0;line<192;line++){if(line>=aEnd&&async)break;GPU::VCount=line;hbLine(engineA,line);engineA.CheckWindows(line);renderer.DrawSprites(line,&engineA);renderer.DrawScanline(line,&engineA);if(!line)line0Done=true;
   if(!async&&!gcOK&&!wgNow&&!bGpuFrame){engineB.CheckWindows(line);renderer.DrawSprites(line,&engineB);renderer.DrawScanline(line,&engineB);}}
@@ -3063,7 +3091,12 @@ static int PresentFrame(bool){
   const u32 dc=reg32(0);const bool act=wideCfg&&P3DS_InField&&mode==1&&gpuOk==1&&(dc&8)&&(dc&0x100)&&((dc>>16)&3)==1&&engineA.Enabled;
   {static int lastAct=-1;if((int)act!=lastAct){lastAct=act;PSPNativeMemLog("[WIDE] active=%d (cfg %d field %d mode %d 3Dbg0 %d)",(int)act,wideCfg,P3DS_InField,mode,(int)((dc&0x108)==0x108));}}
   {const u64 tds=svcGetSystemTick();G3G_DirectStrips();pfT[PF_DSTRIP]+=svcGetSystemTick()-tds;}/* gpu_direct3d wide: convert this frame's side strips from the readback G3G_End queued */
-  P3DS_WideStrip[0]=act&&G3G_Wide&&G3G_StripValid>=1?G3G_Strip[0]:nullptr;P3DS_WideStrip[1]=act&&G3G_Wide&&G3G_StripValid>=2?G3G_Strip[1]:nullptr;
+  /* Battle area: the camera's frames are drawn while the screen is black, when the game may have BG0 off (act false), and still need
+     their side strips: they only feed the picture. */
+  const bool camWide=wideCfg&&P3DS_InField&&mode==1&&gpuOk==1&&P3DS_BaCamHolding();
+  P3DS_WideStrip[0]=(act||camWide)&&G3G_Wide&&G3G_StripValid>=1?G3G_Strip[0]:nullptr;P3DS_WideStrip[1]=(act||camWide)&&G3G_Wide&&G3G_StripValid>=2?G3G_Strip[1]:nullptr;
+  if(P3DS_BaCamGrabNow()){/* this hidden black frame's 3D layer is the battle camera's picture; empty pixels become sky in battlearea.c */
+   if(G3G_NativeEyes>0)P3DS_GcCamGrabNative();else{G3G_DirectResolve();P3DS_BaCamGrabCpu(GPU3D::NativeFrame,P3DS_WideStrip[0]);}}
   if(act&&P3DS_WideStrip[0]){/* window-aware 3D strips (see winEdge): rows where the DS hides BG0 (the 3D) at the edge get the backdrop; rows where a black BG covers the edge (edgeBgBlack) go black */
    const u16 bp=*(const u16*)GPU::Palette;const u32 r=bp&31,g=(bp>>5)&31,b=(bp>>10)&31;const u32 bdc=(((r<<3)|(r>>2))<<24)|(((g<<3)|(g>>2))<<16)|(((b<<3)|(b>>2))<<8)|0xFF;
    static u32 wcp[2][64*192];bool cp=false;unsigned rows=0;for(int y=0;y<192;y++)for(int side=0;side<2;side++){const bool hid=!(winEdge(y,side)&1);if(!hid&&!edgeBgBlack(y,side))continue;rows++;
@@ -3075,12 +3108,12 @@ static int PresentFrame(bool){
   /* 2026-11-05: only the real wide_fx pass fills P3DS_WideFxBuf; the edge fill also sets WideFxOn (= fades already in the picture),
      and this swap used to replace its strips with the empty wide_fx buffer: edge fill always showed black bars */
   if(wideFxCfg()&&wideFxReal>=1&&P3DS_WideStrip[0])P3DS_WideStrip[0]=P3DS_WideFxBuf[0];if(wideFxCfg()&&wideFxReal>=2&&P3DS_WideStrip[1])P3DS_WideStrip[1]=P3DS_WideFxBuf[1];
-  if(act){static bool retried;if(P3DS_GcWideRelease()||!retried){retried=true;G3G_WideRetry();}} /* run 112: the field wide view gets the VRAM back from wide_gpu */
-  G3G_Wide=act;
+  if(act||camWide){static bool retried;if(P3DS_GcWideRelease()||!retried){retried=true;G3G_WideRetry();}} /* run 112: the field wide view gets the VRAM back from wide_gpu */
+  G3G_Wide=act||camWide;
   /* run 45 wide_cull=1 (default; only while wideview is active): the game's box test (map props / buildings) uses a
      1.25x wider view so the side strips are populated. 0 = DS culling (edge pop-in). */
   static int wideCull=-1;if(wideCull<0){wideCull=1;FILE*f=fopen("sdmc:/3ds/platinum3ds/config.txt","r");char l[64];int x;if(f){while(fgets(l,sizeof l,f))if(sscanf(l,"wide_cull=%d",&x)==1)wideCull=x!=0;fclose(f);}PSPNativeMemLog("[WIDE] wide_cull=%d",wideCull);}
-  P3DS_WideCull=act&&wideCull?(nativeMode?2:1):0; /* 2 = native field: the 400x240 box test (pspoke 0316) */
+  P3DS_WideCull=(act||camWide)&&wideCull?(nativeMode?2:1):0; /* 2 = native field: the 400x240 box test (pspoke 0316) */
   showNative=act&&nativeMode&&G3G_NativeEyes>0&&(power&0x8000)&&!P3DS_InBattle;
   /* run 47 land_fastload=1 (default: only while wideview is active; 2 = always, 0 = off): the game's lazy map-block
      loader reads a new block's model in 56 KiB chunks, one per frame, then binds/initialises it on later frames; with

@@ -225,8 +225,8 @@ Wild mix check (host test over the ROM-free encounter data of the decomp, 154 ma
 Fame): 115 maps get something, never over the budget, never a slot whose Pokemon would disappear, nothing in the Great Marsh.
 
 Not ported, on purpose:
-* **Battle area** (CAMERA / LIVE), **Battle camera** and the NATIVE **Battle layout** (hooks 0340-0347): still changing after every
-  hardware test on SoulSilver and in its DEBUG tab, default OFF. The biggest thing Platinum is still missing.
+* The NATIVE **Battle layout** (hook 0346): Nathan does not use it ("it shrinks stuff"). Battle area and Battle camera are in, see below.
+* SoulSilver 663 (Valentine's Day) and 664 (Global Terminal), merged after c38618d: not looked at yet.
 * **Christmas in Johto** (0348-0353): built around Johto's maps.
 * Task list page: Platinum's own page already shows the whole title.
 * Encounter finder / Pokegear pages: Johto only (see phase 2).
@@ -234,3 +234,30 @@ Not ported, on purpose:
 Nothing went back to SoulSilver in this sync. Still Platinum only: Exp. Share for the whole party, Swap catch into party, RNG info.
 The Black 2 back sprite size (`b2_sprites` 1-3) was a Platinum fix. SoulSilver's back sprites are fine as they are (Nathan,
 2026-12-29), so it is not a gap to close there.
+
+### Battle area and Battle camera (2026-12-29, SoulSilver hooks 0340-0345 and 0347)
+
+L+R+Y > DEBUG. `battle_area` 0 OFF (default), 1 CAMERA, 3 LIVE (2 reads as CAMERA). `battle_camera` 0 CLOSE, 1 WIDE (default), 2 HIGH.
+Used from the next battle on. Never touches the save.
+
+| Piece | Where on Platinum |
+|---|---|
+| Notes the place, holds the field a few black frames | `field_battle_data_transfer.c`, `encounter.c` (wild, trainer, Safari, Pal Park, catching tutorial) |
+| Camera behind the player during those frames | `overlay005/fieldmap.c` |
+| Picture, sky, haze, log | `platform/battlearea.c` |
+| LIVE: keeps the camera frame's triangles, draws them each battle frame | `g3gpu.c`, `g3soft.cpp` |
+| Shows it: wide layout on the GPU / on the CPU / 4:3 GPU / 4:3 CPU | `gpucomp.c` (`P3DS_GcCapWide`, tag blend) / `widecomp.c` (`WC_SetCap`) / `gpucomp.c` / `GPU2D_Soft.cpp` hook |
+| Soft shadow under the foe | `pokemon_sprite.c`, `g3soft.cpp` `shLookup` |
+| Upright flat trees and signs turn to the camera | `full/sbc_bby_port.py`, `build/p3ds_sbc.o` |
+
+Different from SoulSilver, because Platinum's battles use its own 320-wide layouts:
+* The wide compositors draw the picture across all 320 columns themselves. SoulSilver adds it to the side strips afterwards.
+* With LIVE on, `wide_gpu` also runs with the 3D slider down, because LIVE is drawn by the GPU. A frame the GPU cannot take (window
+  effects such as the ball throw) shows the still picture.
+* The platforms are part of the same background layer, so they are hidden with it. SoulSilver's platform recolouring is not ported.
+
+Limits:
+* With the slider up, the wide layouts show the place at one depth in both eyes. Only the 4:3 view moves it back per eye.
+* Native wide ALL: the margins outside the 320 px battle keep the edge colour.
+* The Elite Four, Battle Frontier, Distortion World and Giratina keep the game's art, and so do link battles.
+* LIVE needs 512 KB of video memory. Without it the still picture stays (log `[BATTLEBG] live: no VRAM`).

@@ -1545,3 +1545,9 @@ MAP -> Bag on Key Items; wide_dirty mismatch localised (battler sprite pixel, li
   Hall of Fame, Native wide edges, DS RAM window guard. Details and test card: docs/SOULSILVER_SYNC.md, docs/HANDOFF.md.
 - Compiled and linked from a clean tree with the new tools/compile_check.sh (text 6.27 MB, bss 32.2 MB, end 0x025b82b4). No hardware
   numbers yet: from the first log compare battle frame time with gpu_b_alpha 1 and 0, and field frame time with weather_fx 1 and 0.
+
+## Battle area and Battle camera from SoulSilver (2026-12-29)
+- CAMERA and LIVE, default OFF, L+R+Y > DEBUG. Platinum's wide battle layouts draw the picture themselves (gpucomp.c, widecomp.c). NATIVE
+  battle layout left out (Nathan does not use it). Details and limits: docs/SOULSILVER_SYNC.md; test steps 9-12: docs/HANDOFF.md.
+- Compiles and links (tools/compile_check.sh); host test tools/battle_camera_test.c passes (camera pass, CPU lines, wide compositor at all
+  320 columns). Not run on a 3DS: LIVE's frame cost and video memory in wide battles are unknown, look at `[BATTLEBG]` in the first log.

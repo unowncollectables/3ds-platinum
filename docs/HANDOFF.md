@@ -1,9 +1,10 @@
 # 2026-12-29 — Third SoulSilver sync: same settings menu, everything since Dec 14 (branch claude/project-thread-v9ivfu, not built for the 3DS)
 
 - What came over, what did not and why: docs/SOULSILVER_SYNC.md "Third sync"
-- Changed defaults (only when config.txt has no line): town_life, daily_tasks, dexnav now ON, gpu_b_alpha ON, weather_fx NEW. New and off: stereo_look CLASSIC, wild_mix OFF
+- Changed defaults (only when config.txt has no line): town_life, daily_tasks, dexnav now ON, gpu_b_alpha ON, weather_fx NEW. New and off: stereo_look CLASSIC, wild_mix OFF, battle_area OFF (battle_camera WIDE does nothing while it is OFF)
 - `bash tools/compile_check.sh` (Docker, no ROM) applies every patch to a clean tree, compiles all of it and links platinum3ds_full.elf: passes. Use it before every PR, so "not compiled here" is no longer needed. The .elf is not playable (dummy overlay table)
-- Changed game files: overlay005__field_control.c.patch, overlay006__wild_encounters.c.patch, p3ds_follower.h (fieldmap.c must be recompiled: the builder only recompiles files whose patch changed, so list overlay005/fieldmap.c in rebuild_pending.txt or remove its applied mark; also delete the platform .o files)
+- Battle area / Battle camera: new platform/battlearea.c and full/sbc_bby_port.py (the Makefile now builds build/p3ds_sbc.o), work_patches/native/native-render-opt_GPU2D_Soft.cpp.patch changed (GPU2D_Soft.o must be rebuilt), host test tools/battle_camera_test.c
+- Changed game files: overlay005__field_control.c.patch, overlay005__fieldmap.c.patch, encounter.c.patch, field_battle_data_transfer.c.patch (new), pokemon_sprite.c.patch, overlay006__wild_encounters.c.patch, p3ds_follower.h (fieldmap.c must be recompiled: the builder only recompiles files whose patch changed, so list overlay005/fieldmap.c in rebuild_pending.txt or remove its applied mark; also delete the platform .o files)
 - Not run on hardware or in an emulator
 
 Test steps (back up platinum.sav first):
@@ -15,6 +16,10 @@ Test steps (back up platinum.sav first):
 6. PLAY > Wild mix ON: "Wild Pokemon here" lists the extra ones, battle one, save, reload; log `[WILDMIX]`
 7. Mobile PC ON on a save before the Hall of Fame: Quick menu > Boxes opens and returns
 8. PALS > Town life and PLAY > Daily tasks are ON on a config.txt without those lines
+9. DEBUG > Battle area CAMERA: wild battle in grass, facing each of the four ways: the place you stood in is behind the Pokemon, right up to both sides, no platforms, a soft shadow under the foe. Then a trainer battle, a cave, surfing
+10. Same battles with LIVE: the camera eases in and sways a little; run away, then two more battles in a row (log `[BATTLEBG] live: the battle's scene freed`)
+11. In both: throw a ball, use a move that changes the background (Surf, Psychic), open Bag and Pokemon in battle: the picture comes back each time and nothing flickers. Also with the 3D slider up
+12. DEBUG > Battle camera CLOSE and HIGH once each. Battle area OFF: battles look exactly as before
 
 # 2026-12-16 — Naming keyboard: letters drawn off their keys (branch claude/project-thread-mvhyv0, not built)
 

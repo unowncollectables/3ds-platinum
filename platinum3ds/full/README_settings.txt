@@ -319,6 +319,11 @@ wild_mix=0           (2026-12-29, SoulSilver 0320/0321. L+R+Y > PLAY > Wild mix.
                       (5% surf/rod), 15% (10%/20%) after the Hall of Fame. Only slots whose own Pokemon also lives in another slot,
                       so nothing goes missing. Never the Great Marsh, Trophy Garden, Unown rooms, Old Chateau or Poke Radar patches.
                       The "Wild Pokemon here" list, visible wilds and DexNav show them too. Live. Log [WILDMIX])
+battle_area=0        (2026-12-29, SoulSilver 0340-0347, experimental. L+R+Y > DEBUG > Battle area. 1 CAMERA: the place you are in, seen
+                      from behind you, stands in for the battle background; 3 LIVE: the same place drawn again by the 3DS each
+                      frame with a slow camera sway. The platforms are hidden with the old background. Elite Four, Battle Frontier,
+                      Distortion World and link battles keep the game's art. 2 = 1. From the next battle on. Log [BATTLEBG])
+battle_camera=1      (L+R+Y > DEBUG > Battle camera: 0 CLOSE, 1 WIDE (your trainer's eyes), 2 HIGH. Only with battle_area on)
 gpu_b_alpha=1        (2026-12-29, from SoulSilver. L+R+Y > BATTLE > Battle menu on GPU: the see-through battle menu on the touch screen
                       is blended by the GPU, same colours as the CPU. 0 = CPU as before)
 town_life=1          (default 1 since 2026-12-29, SoulSilver's default; 2026-12-14, SoulSilver 0309-0311. L+R+Y > PALS > Town life. 0 OFF, 1 ALL, 2 SHOPS, 3 PARTNER, 4 FESTIVALS.

@@ -432,6 +432,8 @@ static const struct { const char *key; int def; } kCfgDefaults[] = {
     { "zr_item", 0 }, /* SoulSilver default */
     { "log_level", 1 }, /* SoulSilver default */
     { "battle_anim_speed", 0 }, /* SoulSilver default */
+    /* Battle area (battlearea.c): OFF (0) is the game's own background; 1 CAMERA, 3 LIVE. Battle camera: 1 WIDE */
+    { "battle_area", 0 }, { "battle_camera", 1 },
     { "dmg_check", 1 }, /* SoulSilver default */
     { "reusable_tms", 1 }, /* SoulSilver default */
     { "stereo_2d", 4 }, /* SoulSilver default */

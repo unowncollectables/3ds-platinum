@@ -18,13 +18,23 @@ A      := $(W)/native-audio-app
 DEFS   := -O2 -DSDK_PORT -DSDK_X86 -DSDK_TS -DSDK_4M -DSDK_FINALROM -DNNS_FINALROM -DSDK_VERSION_MAJOR=4 -DSDL_MAIN_HANDLED -DMELONDS_PSP -DPSP_NATIVE_RGBA_OUTPUT=1 -DPOKEPLATINUM_GENERATED_ENUM -ffunction-sections -fdata-sections
 INC    := -I$(W)/native-probe/backing/include -I$(W)/native-graphics/alias-proof/include -I$(W)/native-probe/generated -I$(W)/native-graphics/libntr/include -I$(W)/../melon -I$(W)/native-render-opt -I$(A)/overlays/include
 PLAT   := ../platform
-POBJS  := build/heapwait3ds.o build/p3ds_ssglue.o build/ss3ds_gametext.o build/g3packet.o build/g3thr.o build/dcskip.o build/g3k_shbin.o build/g3s_shbin.o build/heapfast.o build/lowermenu.o build/main3ds.o build/logring.o build/psp_ctru.o build/sdl_ctru.o build/stubs3ds.o build/render3ds.o build/g3soft.o $(if $(filter 1,$(CRUMBS)),build/ov5crumbs.o) $(if $(filter 1,$(PROF)),build/ov5prof.o build/ov5profc.o) build/gpuscale.o build/blit_shbin.o build/g3gpu.o build/g3_shbin.o build/gpucomp.o build/par.o build/romcache3ds.o build/p3ds_gamefont.o build/p3ds_foltalk.o build/wideapi.o build/widecomp.o build/speedcheck.o build/hunt.o build/ribbons.o build/celebrate.o build/achievements.o build/tasks.o build/tracker.o build/wm_uds.o build/uds_ctru.o build/p3ds_net.o build/p3ds_dwcstub.o build/b2sprites.o build/p3ds_slot2.o
+POBJS  := build/heapwait3ds.o build/p3ds_ssglue.o build/ss3ds_gametext.o build/g3packet.o build/g3thr.o build/dcskip.o build/g3k_shbin.o build/g3s_shbin.o build/heapfast.o build/lowermenu.o build/main3ds.o build/logring.o build/psp_ctru.o build/sdl_ctru.o build/stubs3ds.o build/render3ds.o build/g3soft.o $(if $(filter 1,$(CRUMBS)),build/ov5crumbs.o) $(if $(filter 1,$(PROF)),build/ov5prof.o build/ov5profc.o) build/gpuscale.o build/blit_shbin.o build/g3gpu.o build/g3_shbin.o build/gpucomp.o build/par.o build/romcache3ds.o build/p3ds_gamefont.o build/p3ds_foltalk.o build/wideapi.o build/widecomp.o build/speedcheck.o build/hunt.o build/ribbons.o build/celebrate.o build/achievements.o build/tasks.o build/tracker.o build/wm_uds.o build/uds_ctru.o build/p3ds_net.o build/p3ds_dwcstub.o build/b2sprites.o build/p3ds_slot2.o build/battlearea.o build/p3ds_sbc.o
 # wireless M1: pspoke's wm_absent.o is replaced by build/wm_uds.o (same behaviour with wireless=0; docs/WIRELESS.md).
 APPOBJS:= sas_out.o vram_dirty.o stackprobe.o ctrdg_absent.o search_disabled.o fx_mtx_native.o cadence.o audio_bank.o audio_loader.o audio_out.o audio_backend.o audio_seq.o audio_exchannel.o audio_channel.o audio_engine.o mic_pm.o os_sync.o offline.o gx_dma.o frame.o owner_lock.o threads.o alarms.o overlay.o config.o platform.o input.o romfs.o backup.o backing.o graphics_registers.o trainer_ai.o mi_memory.o mi_dma.o memprobe.o power.o
 RENDER := $(W)/native-render-opt/native_gpu.o $(W)/native-render-opt/GPU2D_Soft.o $(W)/native-stack-render/g3_handler.o $(W)/native-stack-render/frontend.o
 LIBS   := -Wl,--start-group $(A)/overlays/libplatinum-overlays.a $(A)/overlays/libinternal-overlays.a $(W)/native-probe/libnetwork-probe.a $(A)/libsdk-filtered.a -Wl,--end-group
 ARCH   := -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft
 all: platinum3ds_full.3dsx
+# Battle area (SoulSilver sync 2026-12-29): the 3D library's sbc.c with the Y-billboard command sent to the port's 3D engine, so upright
+# flat trees and signs face the battle camera; see sbc_bby_port.py. Linked before libsdk-filtered.a, so these definitions are used.
+LNS    := $(W)/native-probe/libntrsystem
+LNTR   := $(W)/native-graphics/libntr
+SBCSRC := $(A)/sdk-g3stack/g3d/sbc.c
+SBCINC := -I$(A)/sdk-g3stack/include -I$(W)/native-probe/generated -I$(LNTR)/include -I$(LNS)/include $(addprefix -I,$(wildcard $(LNTR)/libraries/*/include) $(wildcard $(LNS)/libraries/*/include))
+build/p3ds_sbc.c: $(SBCSRC) sbc_bby_port.py
+	@mkdir -p build; python3 sbc_bby_port.py $< $@
+build/p3ds_sbc.o: build/p3ds_sbc.c
+	@mkdir -p build; $(CC) -O2 -std=gnu99 -ffunction-sections -fdata-sections -DSDK_VERSION_MAJOR=4 -include $(LNTR)/include/pch/nitro_pch.h -DSDK_PORT -DSDK_X86 -DSDK_TS -DSDK_4M -DSDK_FINALROM -DNNS_FINALROM -D_NITRO -DSDL_MAIN_HANDLED -DOPT_CMDLIST_BORROW $(SBCINC) -c $< -o $@
 build/%.o: $(PLAT)/%.c
 	@mkdir -p build; $(CC) $(DEFS) -Ibuild $(INC) -c $< -o $@
 build/main3ds.o build/stubs3ds.o: DEFS += -DPLATINUM3DS_APP

@@ -40,7 +40,7 @@
 > the second sync (native wide, bottom size, 60 fps battles, town life, DexNav, daily tasks, the doubles type hint), the
 > whole-port bug sweep, and the naming keyboard fix were checked with syntax checks, patch checks, and host tests. As of
 > 21 December 2026, main (`9cbdf4a`) also builds to a `.3dsx` and boots and plays in the Azahar emulator, but it has not
-> been run on real hardware. The **third sync of 29 December** (settings menu, 3D look, Weather look, Wild mix and more) has
+> been run on real hardware. The **third sync of 29 December** (settings menu, 3D look, Weather look, Wild mix, Battle area and more) has
 > only been compiled and linked. Keep a copy of your save off the SD card before trying a build from current main.
 
 ## Contents
@@ -102,6 +102,7 @@ rest start **off**. Details and the switch for each are under [New from SoulSilv
 - **Native wide, Bottom size, and 60 fps battles** *(December)*.
 - **Town life, DexNav, and Daily tasks** *(December, on)*.
 - **3D look, Weather look, and Wild mix** *(December)*. New overworld depth for the 3D slider, a soft rainbow and seasonal petals, leaves and snow, and optional Kanto, Johto and Hoenn Pokémon in the wild.
+- **Battle area** *(December, experimental, off)*. Battles in front of the real place you are standing in, as a picture or as a live 3D scene.
 
 ## About
 
@@ -484,7 +485,7 @@ Six tabs, in SoulSilver's layout. **Debug** is hidden until you press <kbd>SELEC
 | Play | Reusable TMs, Field moves w/o HM, Repel prompt, No wild battles, Event Pokémon w/o event, Ribbon checklist (X), Achievement toasts, Fast text, Hold B skips text, Auto-advance text, Daily tasks, Task list, Wild mix, Hidden item ping, Infinite money, Always catch, Shiny wild, Fast eggs, EXP boost, Rare Candy 99, Infinite PP, Fast running (B), Walls: hold R, Time of day |
 | Pals | Town life, Following Pokémon, Follower slot, Follower talk, Follower cry, Finds items, Emote bubbles, Ball pop-out, Area talk, Friendship talk, Idle look-around, Follower gap, Behind player |
 | System | Bottom icon menu, Auto run, Export save, Mobile PC, GBA SLOT, GBA pak, Quick menu, Touch quick menu, Bottom button strip, C-stick, ZL run toggle, ZR = item (Y), Circle pad D-pad, Volume, Menu music |
-| Debug | FPS counter, Save backups, GTS server picker, rows whose standard look is already the default (visible wilds, type hint, damage check, IV/EV, sharp text ...), and speed, compose and logging switches |
+| Debug | FPS counter, Battle area, Battle camera, Save backups, GTS server picker, rows whose standard look is already the default (visible wilds, type hint, damage check, IV/EV, sharp text ...), and speed, compose and logging switches |
 
 Since 29 December the tabs, row names, order and explanations are the same as in the SoulSilver port. Rows SoulSilver no longer
 shows moved to the hidden Debug tab (press SELECT). No key was renamed, so an existing `config.txt` keeps working.
@@ -510,6 +511,7 @@ off.
 | Native wide (`native_wide`), 60 fps battles (`fps60_battle`), Bottom size (`bottom_1x`) | OFF, OFF, FULL |
 | Town life (`town_life`), DexNav search (`dexnav`), Daily tasks (`daily_tasks`), Weather look (`weather_fx`) | ON |
 | 3D look (`stereo_look`) | CLASSIC |
+| Battle area (`battle_area`), Battle camera (`battle_camera`) | OFF, WIDE |
 | Sharp game text (`sharp_game_text`), Sharp panel text (`sharp_text`), Wide menu layouts (`wide_layouts`) | ON |
 | Battle Y screen, Damage check, Move type hint, Hunt stats (ZR), Encounter counter, Shiny hunt suite | ON |
 | Visible wild Pokémon (up to 4 at once), Wild Pokémon behave, Wild Pokémon call, Visible shiny sparkle | ON |

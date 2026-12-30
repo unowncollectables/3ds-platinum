@@ -1,6 +1,6 @@
 --- a/pokemon_sprite.c
 +++ b/pokemon_sprite.c
-@@ -450,6 +450,74 @@
+@@ -450,6 +450,102 @@
      return monSpriteMan;
  }
  
@@ -72,10 +72,38 @@
 +    return TRUE;
 +}
 +
++/* SoulSilver 0345 / 0347: a soft shadow under the foe while the Battle area picture is shown (platform battlearea.c, texture in
++   g3soft.cpp: 64x16 A5I3 at an address no real texture uses). The oval is about 0.8 of the game's for each shadow size. */
++extern int SS3DS_SoftShadowOn(void);
++static BOOL p3dsSoftShadow(PokemonSpriteManager *m, const PokemonSpriteShadow *s, int width, int height)
++{
++    static const u8 sizeW[4] = { 33, 33, 46, 64 }, sizeH[4] = { 36, 36, 41, 51 };
++    int w, h;
++
++    if (!SS3DS_SoftShadowOn()) {
++        return FALSE;
++    }
++
++    w = width * sizeW[s->size & 3] / 128;
++    h = height * sizeH[s->size & 3] / 128;
++    w += w / 4;
++    h += h / 4;
++
++    if (w <= 0 || h <= 0) {
++        return TRUE;
++    }
++
++    G3_TexImageParam(GX_TEXFMT_A5I3, GX_TEXGEN_TEXCOORD, GX_TEXSIZE_S64, GX_TEXSIZE_T16, GX_TEXREPEAT_NONE, GX_TEXFLIP_NONE, GX_TEXPLTTCOLOR0_USE, 0x7FFA8);
++    G3_TexPlttBase(0x1FE80, GX_TEXFMT_A5I3);
++    NNS_G2dDrawSpriteFast(s->x - w / 2, s->y - h / 2, -1000, w, h, 0, 0, 64, 16);
++    G3_TexImageParam(m->imageProxy.attr.fmt, GX_TEXGEN_TEXCOORD, m->imageProxy.attr.sizeS, m->imageProxy.attr.sizeT, GX_TEXREPEAT_NONE, GX_TEXFLIP_NONE, m->imageProxy.attr.plttUse, m->charBaseAddr);
++    return TRUE;
++}
++
  void PokemonSpriteManager_DrawSprites(PokemonSpriteManager *monSpriteMan)
  {
      int width, height;
-@@ -489,7 +557,9 @@
+@@ -489,7 +585,9 @@
              G3_MaterialColorSpecEmi(GX_RGB(16, 16, 16), GX_RGB(0, 0, 0), FALSE);
              G3_PolygonAttr(GX_LIGHTMASK_NONE, GX_POLYGONMODE_MODULATE, GX_CULL_NONE, monSpriteMan->sprites[i].polygonID, monSpriteMan->sprites[i].transforms.alpha, 0);
  
@@ -86,7 +114,18 @@
                  u0 = sMonSpriteTextureCoords[i][monSpriteMan->sprites[i].currSpriteFrame][0] + monSpriteMan->sprites[i].transforms.drawXOffset;
                  u1 = sMonSpriteTextureCoords[i][monSpriteMan->sprites[i].currSpriteFrame][0] + monSpriteMan->sprites[i].transforms.drawXOffset + monSpriteMan->sprites[i].transforms.drawWidth;
                  v0 = sMonSpriteTextureCoords[i][monSpriteMan->sprites[i].currSpriteFrame][1] + monSpriteMan->sprites[i].transforms.drawYOffset;
-@@ -1448,6 +1518,15 @@
+@@ -557,7 +655,9 @@
+                 u1 = sShadowTextureCoords[monSpriteMan->sprites[i].shadow.size][2];
+                 v1 = sShadowTextureCoords[monSpriteMan->sprites[i].shadow.size][3];
+ 
+-                NNS_G2dDrawSpriteFast(monSpriteMan->sprites[i].shadow.x - width / 2, monSpriteMan->sprites[i].shadow.y - height / 2, -1000, width, height, u0, v0, u1, v1);
++                if (!p3dsSoftShadow(monSpriteMan, &monSpriteMan->sprites[i].shadow, width, height)) { /* SoulSilver 0345 */
++                    NNS_G2dDrawSpriteFast(monSpriteMan->sprites[i].shadow.x - width / 2, monSpriteMan->sprites[i].shadow.y - height / 2, -1000, width, height, u0, v0, u1, v1);
++                }
+             }
+         }
+     }
+@@ -1448,6 +1548,15 @@
                  monSpriteMan->plttRawDataUnfaded[j + PALETTE_SIZE * i] = rawPlttData[j];
              }
  
